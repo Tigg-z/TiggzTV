@@ -1,0 +1,33 @@
+name: Something does not work
+description: A problem with TiggzTV
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post passwords, keys, server addresses or playlist (M3U) links, and check screenshots for them.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Phone, Tablet, Android TV or Google TV, Windows PC, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TiggzTV version
+      description: In the app under Settings, TiggzTV.
+      placeholder: "86"
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server type
+      options: [Silo, Jellyfin, Plex, I do not know]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+name: Idea or wish
+description: Something TiggzTV could do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Do not post passwords, keys, server addresses or playlist (M3U) links.
+        TiggzTV has no channels, films or series of its own, and requests for them are closed.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Say what you want to do, and on which device.
+    validations:
+      required: true

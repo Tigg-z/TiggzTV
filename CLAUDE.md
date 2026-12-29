@@ -1,0 +1,219 @@
+# TiggzTV: guide for Claude and for people who build it
+
+TiggzTV is a changed version of [Silo for Android](https://github.com/Silo-Server/silo-android) (Kotlin and Jetpack Compose),
+for Android phones, tablets and Android TV. Licence: AGPL-3.0-or-later. It is not an official Silo, Jellyfin or Plex app.
+
+This file describes version 86. If the code and this file differ, the code is right.
+
+It has two parts: **help for a person who uses the app**, and **the source for a person who changes it**.
+
+**Claude: if somebody asks for help with the app,** ask which device they have, then take them through one step at a time, in
+plain words. Never ask them to paste a password, a key or a playlist address into the chat: they type those into the app. Do not
+suggest sources of channels, films or series. If this guide does not say something, say that you do not know.
+
+## Help for users
+
+Which file: `TiggzTV.apk` for a phone or tablet, `TiggzTV-for-TV.apk` for an Android TV or Google TV. There is no version for
+iPhone, Samsung or LG TVs, or Windows yet. Download page: <https://tigg-z.github.io/TiggzTV/>
+
+### What you need
+
+| | What for | Where to get it | Cost |
+|---|---|---|---|
+| **An account on a server** (Silo, Jellyfin or Plex) | Films and series | The person who runs the server | Ask them |
+| MDBList key | Lists, recommendations, your own ratings | [mdblist.com/preferences](https://mdblist.com/preferences/) | Free (1,000 requests a day) |
+| M3U playlist | Live TV | Your TV provider | Depends on the provider |
+| RPDB key | Ratings on the posters | [ratingposterdb.com](https://ratingposterdb.com/api-key) | Paid, from $2 a month |
+
+Only the server account is necessary. You can add the others at any time, or never.
+
+### Install
+
+**Phone or tablet** (Android 7 or newer)
+
+1. Open the [download page](https://tigg-z.github.io/TiggzTV/) on the phone and tap **Download TiggzTV**.
+2. Open the file. Android asks if your browser may install apps: say yes, go back, and tap **Install**.
+3. Open TiggzTV and sign in to your **main server**. For Silo or Jellyfin, type its address. For Plex, pick Plex and sign in with
+   your Plex account. If a friend sent you a link, the address is filled in for you.
+
+**TV** (Android TV or Google TV, Android 7 or newer)
+
+1. Install the app **Downloader** from the TV's app store.
+2. Type the code `4603250` in it, or this address: `github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-for-TV.apk`
+3. Open TiggzTV and sign in: type your server's address, or pick **Plex account** and follow the code on the screen.
+4. For Live TV and rating posters, set up your phone first. Then on the TV open **Settings**, the TiggzTV part, **Set up with
+   your phone**, and scan the code with the phone. You can also type the addresses on the TV.
+
+### Use it
+
+**Phone and tablet.** The bar at the bottom has Home, Collections, For You, Live TV and Calendar.
+
+- At the top of **Home** you switch between Movies, Series, Cartoons, Documentaries and, if you turn it on, Anime.
+- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes".
+- **For You** is made from what you watched, and from your MDBList lists if you added a key.
+- In **Live TV**, tap a channel to see what is on now and later, and set a reminder. Hold it to play at once. Swipe sideways on
+  the picture to change the channel.
+- After a film or an episode the app can ask for your rating (with an MDBList key).
+
+**TV.** The top bar has Cartoons, Live TV and, if you turn it on, Anime. In Live TV, the channel that you stand on shows what is
+on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
+TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
+
+**Updates**: the app tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+
+### Add the extras
+
+Everything below is in the app under **Settings, TiggzTV**.
+
+#### More than one server
+
+On the phone, **Settings, TiggzTV, More servers** adds Jellyfin servers or a Plex account next to your main server. There is no
+"which server" button: the main server is asked first, and the others fill in what it does not have. This part is new, so some
+things may not work with each server. Plex has its own rules for playing away from home.
+
+#### Lists and ratings: MDBList
+
+1. Make a free account on [mdblist.com](https://mdblist.com).
+2. Open [Preferences](https://mdblist.com/preferences/), then **API Access**, and copy the key.
+3. In the app, open **Your lists (MDBList)** and paste the key. The app then makes your lists.
+
+Each profile has its own key, so your ratings and somebody else's stay apart.
+
+#### Live TV: M3U and guide
+
+You need one thing from your TV provider: the **M3U address**. It is usually in the welcome email or on your account page, and
+often looks like this:
+
+```
+http://provider.example:8080/get.php?username=NAME&password=PASSWORD&type=m3u_plus
+```
+
+1. In the app, go to **Live TV** and paste it in **Playlist address (M3U)**.
+2. Leave **Guide address (XMLTV)** empty at first. With an address like the one above, the app finds the guide itself. If
+   there is no guide, ask your provider for the "XMLTV" or "EPG" address and paste it there.
+3. Tap **Save and load channels**.
+
+Good to know:
+
+- **Did your provider give you a server, a username and a password instead?** Put them into the example address above.
+- **Do you have a file (`.m3u`)?** Tap **Use a playlist file**.
+- The address contains your login. Do not share it or post it.
+- Many providers allow one stream at a time. If the app says that your login is in use, stop Live TV on the other device.
+
+#### Ratings on the posters: RPDB
+
+1. Choose a plan on [Patreon](https://www.patreon.com/rpdb). The key comes by email.
+2. Paste it in **Rating posters (RPDB)** and tap **Save and check the key**.
+
+Without a key you see the normal posters.
+
+#### A second phone or tablet
+
+Tap **Save this device's setup**, send the file to the other device, and tap **Load a setup file** there. The file holds your
+playlist login and your RPDB key, so share it only with your family. The MDBList key is not in it.
+
+### If something does not work
+
+| Problem | Try this |
+|---|---|
+| "App not installed" | Remove an older TiggzTV first, then install again. |
+| "The server refused the login" in Live TV | Copy the M3U address again. Your subscription may have ended. |
+| Live TV does not load on Wi-Fi | Try mobile data. If that works, your network or a blocker (ad blocker, private DNS, VPN) stops it. |
+| Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
+| Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
+| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
+
+### Your data
+
+Keys, playlist addresses and logins stay on your device. The app sends them only to the service they belong to, or to your own
+TV when you ask for it.
+
+
+## For people who change the app
+
+### Get the source
+
+The public repository holds the download page and this guide. The source of each version is `TiggzTV-source.zip` in its
+[release](https://github.com/Tigg-z/TiggzTV/releases/latest). Download it, unzip it, and open the `TiggzTV` folder in your
+editor or start Claude Code in it. The zip has no git history, so run `git init` and make one commit before you change things.
+
+If you pasted this file into a chat, Claude cannot see the code. Give it the files that it asks for.
+
+### Modules
+
+| Folder | Holds |
+|---|---|
+| `androidApp/` | Phone and tablet app |
+| `androidTvApp/` | TV app, with its own app id |
+| `android-shared/` | Android code that both apps use: playback, common UI, settings |
+| `shared/` | Kotlin Multiplatform: network, models, view models. The Jellyfin and Plex bridge is in `shared/src/androidMain/kotlin/org/siloserver/silo/bridge` |
+| `libass-bridge/` | Subtitle drawing |
+| `baselineprofile*/` | Start-up speed profiles |
+| `tigztv/` | Name and texts (`brand/`), starter lists (`catalogue/`), download page (`site/`), version number |
+| `docs/` | Silo's notes on its API and on playback |
+
+Folders, packages and class names say `tigz` or `TigzTV`. The name on screen is TiggzTV.
+
+### What TiggzTV adds, and where
+
+Most of it is in a `tigz` package, so that updates from Silo merge with less work.
+
+Both apps (`android-shared/src/androidMain/kotlin/org/siloserver/silo/android/tigz`):
+`TigzSettings.kt` (settings, encrypted on the device), `RpdbPosters.kt` (rating posters), `MdbList.kt` and `RatingQuestion.kt`
+(ratings), `PosterMarks.kt` (icons on posters), `SetupFile.kt`, `livetv/` (M3U, XMLTV guide, search, reminders), `foryou/`
+(For You and taste), `tv/` (phone-to-TV setup), `update/` (update check and install).
+
+Phone only (`androidApp/src/androidMain/kotlin/org/siloserver/silo/android/tigz`):
+`TigzSettingsActivity.kt` (the settings page), `setup/` and `builder/` and `silolists/` (first-time setup, friend link),
+`livetv/` (screens), `explore/` (Pick for me, search in plain words), `calendar/`, `alerts/` (new episodes), `servers/`
+(more servers), `widget/`, `ProblemReports.kt`.
+
+TV only (`androidTvApp/src/androidMain/kotlin/org/siloserver/silo/tv/tigz`):
+`livetv/`, `home/` (home screen mode and rows), `TvHub.kt` (top bar), `TvRating.kt`, `TvUpdate.kt`,
+`TigzTvSetupActivity.kt`.
+
+### How the main parts work
+
+- **Server.** The app speaks Silo's `/api/v2`. For Jellyfin and Plex, a bridge under the network client answers those calls
+  from the other server, so screens and player stay the same. The main server is asked first.
+- **MDBList.** Optional, one key per profile. Without a key the app works as Silo does.
+- **Live TV.** The viewer types an M3U address (or picks a file) and, if needed, an XMLTV address. The app has no channels.
+- **Updates.** `update/AppUpdate.kt` reads `version.json` from the latest public release once a day, downloads the APK and
+  hands it to Android. There is no login or token in the app.
+
+### Build
+
+You need JDK 21, the Android SDK with platform 37.1 (Android Studio can install it), and internet for the first build.
+Set `ANDROID_HOME`, or put `sdk.dir=...` in `local.properties`.
+
+```bash
+./gradlew :androidApp:assembleDebug      # phone and tablet
+./gradlew :androidTvApp:assembleDebug    # TV
+```
+
+The APKs are in `<module>/build/outputs/apk/`. Android does not install your build over the official app, because the
+signature differs: remove the official app first. Save the setup file before you do that.
+
+Tests that cover what TiggzTV adds:
+
+```bash
+./gradlew :shared:testDebugUnitTest :androidApp:testDebugUnitTest --tests 'org.siloserver.silo.android.tigz.*'
+```
+
+For a release build, set `SILO_RELEASE_KEYSTORE`, `SILO_RELEASE_KEYSTORE_PASSWORD` and `SILO_RELEASE_KEY_ALIAS` to your own key.
+The file `tigztv/sideload.jks` that the workflow names is not in the zip.
+
+`.github/workflows/tigztv.yml` is the build on GitHub, and `tigztv-publish.yml` copies a chosen version to the public
+repository. In your own copy, change `PUBLIC` there and `Downloads` in `update/AppUpdate.kt` to your repository, or your app
+will take its updates from the official one and refuse to install them.
+
+### Rules when you change it
+
+- Keep it fast. No new work before Home shows, no network or disk read for each card, heavy work off the main thread.
+- Keys, playlist addresses, logins and server addresses are typed into the app. Never put them in code, logs or git.
+- Problem reports stay on the device until the viewer shares them. Do not add tracking.
+- Keep new code in the `tigz` packages where you can.
+- `tigztv/brand/make_strings.py` puts the app's name into Silo's texts. Run it again after an update from Silo.
+- If you share your version: the AGPL asks you to share its source. The Silo name and logo are not yours to use
+  (`TRADEMARK.md`), and please pick a name other than TiggzTV.
+- The app is not for piracy. Do not add channel lists, playlists or sources of content.

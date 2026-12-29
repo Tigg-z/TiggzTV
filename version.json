@@ -1,0 +1,15 @@
+{
+  "build": 86,
+  "version": "1.2.0",
+  "notes": "For phones and tablets. First public version. Early version: tell me what does not work.",
+  "files": {
+    "TiggzTV-for-TV.apk": {
+      "size": 60034257,
+      "sha256": "81fc92d04ce7e06f7eb799620ffd229f96bb4aefef0c1d9d7fcefb601624881b"
+    },
+    "TiggzTV.apk": {
+      "size": 63601660,
+      "sha256": "6cae5a520b2c77dae754beee9dc96b6009da4f3e9d62eb436fa4b6dc9c7d4526"
+    }
+  }
+}

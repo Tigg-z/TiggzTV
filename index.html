@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get TiggzTV</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 17px/1.5 system-ui, sans-serif; color: #f4f5f6;
+         background: linear-gradient(150deg, #000, #111215 45%, #20262a); }
+  main { max-width: 520px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -.5px; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; color: #b9bec3; }
+  ol { list-style: none; padding: 0; margin: 28px 0; }
+  li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+  .button { display: block; text-align: center; text-decoration: none; font-weight: 600; padding: 15px; border-radius: 14px;
+            background: #fff; color: #000; }
+  .button.second { background: rgba(255,255,255,.14); color: #fff; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 3px; }
+  code { color: #fff; word-break: break-all; }
+  details { margin-top: 14px; color: #b9bec3; }
+  summary { cursor: pointer; padding: 8px 0; color: #f4f5f6; }
+  a { color: #9fd3ff; }
+  small { color: #8d9399; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TiggzTV</h1>
+  <p id="intro">For Android phones and tablets. You need an account on a Silo server.</p>
+  <ol>
+    <li>
+      <h2>1. Download</h2>
+      <p>Tap the button, then open the file when it is ready.</p>
+      <a class="button" href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV.apk">Download TiggzTV</a>
+    </li>
+    <li>
+      <h2>2. Install</h2>
+      <p style="margin:0">Android asks if your browser may install apps. Say yes, go back, and tap Install.</p>
+    </li>
+    <li>
+      <h2>3. Open</h2>
+      <p id="open-text">Open TiggzTV, type the address of your server, and sign in.</p>
+      <a class="button second" id="open" href="tiggztv://start" hidden>Open TiggzTV</a>
+    </li>
+  </ol>
+  <details>
+    <summary>On a TV</summary>
+    <p>Install the app "Downloader" from the TV's app store. Type this address in it:</p>
+    <p><code>github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-for-TV.apk</code></p>
+  </details>
+  <details id="windows" hidden>
+    <summary>On a Windows PC</summary>
+    <p><a class="button second" href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-Windows.exe">Download for Windows</a></p>
+    <p>Windows shows a blue warning, because this app has no paid certificate. Tap "More info", then "Run anyway".</p>
+  </details>
+  <details>
+    <summary>If something does not work</summary>
+    <p>"App not installed": remove an older TiggzTV first, then install again.</p>
+    <p>The Open button does nothing: install TiggzTV first, then come back to this page.</p>
+  </details>
+  <p style="margin-top:28px"><small>TiggzTV is an unofficial app for Silo, and is not made by the Silo team. It is free software (AGPL-3.0):
+    the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.</small></p>
+</main>
+<script>
+  // The Windows app is not in each version.
+  fetch('version.json').then(function (r) { return r.json(); }).then(function (news) {
+    document.getElementById('windows').hidden = !(news.files && news.files['TiggzTV-Windows.exe']);
+  }).catch(function () {});
+
+  // The server's address comes after the #, which a browser never sends to this site.
+  (function () {
+    var value = new URLSearchParams(location.hash.slice(1)).get('server');
+    var server;
+    try { server = new URL(value); } catch (e) { return; }
+    if (server.protocol !== 'https:' && server.protocol !== 'http:') return;
+    var address = (server.origin + server.pathname).replace(/\/+$/, '');
+    document.getElementById('intro').textContent = 'You are invited to ' + server.host + '. You need an account there.';
+    document.getElementById('open-text').textContent = 'Come back to this page and tap the button. It fills in the server for you. Then sign in.';
+    var open = document.getElementById('open');
+    open.href = 'tiggztv://start?server=' + encodeURIComponent(address);
+    open.hidden = false;
+  })();
+</script>
+</body>
+</html>

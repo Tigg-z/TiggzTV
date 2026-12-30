@@ -1,7 +1,7 @@
-20:58:22 start
-20:58:27 building
-21:13:34 built
-21:14:45 test stream made
-21:14:47 TV boot 67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58
-21:15:46 TV install
-21:17:15 job success, run 5
+23:28:36 start
+23:28:41 building
+23:42:25 built
+23:43:38 test stream made
+23:43:41 TV boot 67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58
+23:44:35 TV install
+23:45:54 job success, run 6

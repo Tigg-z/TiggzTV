@@ -10,14 +10,17 @@ TiggzTV has no films, series or channels of its own. It shows what is on your se
 ## What it looks like
 
 <p>
-<img src="shots/pick-for-me-phone.jpg" width="200" alt="Pick for me">
-<img src="shots/wish-all-phone.jpg" width="200" alt="Search in plain words">
-<img src="shots/setup-welcome.jpg" width="200" alt="One page to set up">
+<img src="shots/tv-home.jpg" width="620" alt="TiggzTV on a TV">
+</p>
+<p>
+<img src="shots/phone-home.jpg" width="200" alt="Home on a phone">
+<img src="shots/phone-films.jpg" width="200" alt="Films on a phone">
+<img src="shots/phone-live-tv.jpg" width="200" alt="Live TV on a phone">
 </p>
 
-- **Pick for me** and a search that reads plain words.
-- **Live TV** from your own playlist, next to your films and series.
 - **Silo, Jellyfin and Plex** in one app, on phone and TV.
+- **Live TV** from your own playlist, next to your films and series.
+- **Pick for me** and a search that reads plain words (with a Silo server).
 
 **[All features, more pictures, and which app is right for you](https://tigg-z.github.io/TiggzTV/features.html)**
 
@@ -33,6 +36,8 @@ TiggzTV has no films, series or channels of its own. It shows what is on your se
 Only the server account is necessary. You can add the others at any time, or never.
 
 ## Install
+
+For Windows there is a first version on the [download page](https://tigg-z.github.io/TiggzTV/). It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**.
 
 **Phone or tablet** (Android 7 or newer)
 
@@ -54,13 +59,14 @@ Only the server account is necessary. You can add the others at any time, or nev
 **Phone and tablet.** The bar at the bottom has Home, Collections, For You, Live TV and Calendar.
 
 - At the top of **Home** you switch between Movies, Series, Cartoons, Documentaries and, if you turn it on, Anime.
-- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes".
+- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes". Today both need a Silo server.
 - **For You** is made from what you watched, and from your MDBList lists if you added a key.
 - In **Live TV**, tap a channel to see what is on now and later, and set a reminder. Hold it to play at once. Swipe sideways on
   the picture to change the channel.
 - After a film or an episode the app can ask for your rating (with an MDBList key).
+- The player can skip the intro and go to the next episode. A Live TV channel that drops is connected again, and a backup is tried.
 
-**TV.** The top bar has Cartoons, Live TV and, if you turn it on, Anime. In Live TV, the channel that you stand on shows what is
+**TV.** The top bar has Cartoons, Docs, Live TV and, if you turn it on, Anime. In Live TV, the channel that you stand on shows what is
 on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
 
@@ -116,6 +122,35 @@ Without a key you see the normal posters.
 
 Tap **Save this device's setup**, send the file to the other device, and tap **Load a setup file** there. The file holds your
 playlist login and your RPDB key, so share it only with your family. The MDBList key is not in it.
+
+### Lock, offline and the look of the app
+
+- **Lock settings** (off at first): settings and sign-out ask for your PIN first. It is the same PIN as for venue
+  adverts, and you choose it when you switch the lock on.
+- **Without your server** your watchlist and favourites stay on the screen. On a phone you can also download from Jellyfin and
+  Plex, if the server allows it.
+- **Name, icon and widgets** (phone): pick another name and icon under **Settings, TiggzTV**, and add widgets for Continue
+  watching, Watchlist and search to the home screen.
+- **On the TV's Apps page** you can move and hide apps.
+
+### Venue adverts (TV app, for hotels and restaurants)
+
+The TV shows your own pictures when nobody uses it. Open **Settings, TiggzTV, Venue adverts**.
+
+**The PIN.** The PIN of a new TV is `0000`. When you switch the adverts on, the TV asks you for your own PIN of 4 digits; you
+can change it later under **Change the PIN**. After a new PIN the TV shows a recovery code of 6 digits once. Write it down:
+if you forget the PIN, type the code in its place. The code works on that TV only. Without the PIN and the code, clear the
+app's data in the TV's settings and set TiggzTV up again.
+
+**Where the adverts come from.** Send pictures from a phone with the code on the TV, or link a place that you change from
+anywhere: a Google Drive folder shared with "Anyone with the link", or a text file on a web server with one address on each
+line. Pictures (JPG, PNG, WebP, GIF, HEIC, and the first page of a PDF) and short videos (MP4, MOV, MKV, WebM, up to about
+100 MB each). The TV looks there every hour and keeps a copy, so the adverts still show without internet. The Drive link uses
+Google's public folder page and can stop working if Google changes it; the text file always works.
+
+**Adverts that can't be skipped.** A switch of its own, off at first. One picture for 5 to 10 seconds when TiggzTV starts,
+before a film or a show starts, and every 5 to 30 minutes on Home. No button closes it. It never shows over live TV or over a
+film that runs.
 
 ## If something does not work
 

@@ -1,0 +1,118 @@
+name: TiggzTV for iPhone, iPad and Apple TV
+
+# Unsigned IPA files for sideloading. No Apple account or secret is used.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-xz4g1o]
+    paths: ['apple/**', '!apple/results/**', '.github/workflows/tiggztv-apple.yml']
+
+concurrency:
+  group: tiggztv-apple
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: iOS, scheme: Silo, lane: ipa_ios_unsigned, ipa: build/ios-unsigned/Silo-unsigned.ipa, sim: iOS Simulator, sdk: iphonesimulator, app: Silo.app }
+          - { platform: tvOS, scheme: SiloTV, lane: ipa_tvos_unsigned, ipa: build/tvos-unsigned/SiloTV-unsigned.ipa, sim: tvOS Simulator, sdk: appletvsimulator, app: SiloTV.app }
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: ref
+        run: echo "sha=$(cat apple/UPSTREAM)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Silo-Server/silo-apple
+          ref: ${{ steps.ref.outputs.sha }}
+          path: upstream
+          persist-credentials: false
+      - name: Turn it into TiggzTV
+        run: python3 -I apple/apply.py upstream
+      - name: Pack the source of this build
+        run: tar -czf "TiggzTV-${{ matrix.platform }}-source-${GITHUB_RUN_NUMBER}.tar.gz" --exclude=upstream/.git apple .github/workflows/tiggztv-apple.yml upstream
+      - run: sudo xcode-select -s /Applications/Xcode_27.1.app
+      - uses: ./upstream/.github/actions/install-xcodegen
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with: { bundler-cache: true, working-directory: upstream }
+      - name: Build the unsigned IPA
+        working-directory: upstream
+        env:
+          MARKETING_VERSION: '1.0.0'
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          bundle exec fastlane ios ${{ matrix.lane }} 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+      - name: Drop the extensions and name the file
+        run: |
+          # A free Apple account allows few app ids; extensions use them up.
+          out="$PWD/TiggzTV-${{ matrix.platform }}-${GITHUB_RUN_NUMBER}.ipa"
+          cp "upstream/${{ matrix.ipa }}" "$out"
+          zip -q -d "$out" 'Payload/*.app/PlugIns/*' || true
+          ls -l "$out"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TiggzTV-${{ matrix.platform }}
+          path: |
+            TiggzTV-${{ matrix.platform }}-*.ipa
+            TiggzTV-${{ matrix.platform }}-source-*.tar.gz
+      - name: Play a test channel in the simulator
+        working-directory: upstream/iosApp
+        run: |
+          set -o pipefail
+          r="$GITHUB_WORKSPACE/results"; mkdir -p "$r" /tmp/tv
+          command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440 \
+            -t 240 -c:v libx264 -preset veryfast -g 50 -pix_fmt yuv420p -c:a aac -f mpegts /tmp/tv/one.ts
+          printf '#EXTM3U\n#EXTINF:-1 group-title="Test",Test pattern\nhttp://127.0.0.1:8765/one.ts\n#EXTINF:-1 group-title="Test",Second test channel\nhttp://127.0.0.1:8765/one.ts\n' > /tmp/tv/list.m3u
+          (cd /tmp && python3 -I -m http.server 8765 --bind 127.0.0.1 --directory /tmp/tv > /tmp/http.log 2>&1 &)
+          xcodebuild -project Silo.xcodeproj -scheme ${{ matrix.scheme }} -configuration Debug \
+            -destination 'generic/platform=${{ matrix.sim }}' -derivedDataPath /tmp/dd build 2>&1 | tail -200 > "$r/sim-build.log"
+          want='${{ matrix.platform == 'iOS' && 'iPhone|iPad' || 'Apple TV' }}'
+          for kind in $(echo "$want" | tr '|' ' ' | sed 's/Apple TV/AppleTV/'); do
+            udid=$(xcrun simctl list devices available | grep -E "^ +${kind/AppleTV/Apple TV}" | head -1 | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b >/dev/null
+            xcrun simctl install "$udid" "/tmp/dd/Build/Products/Debug-${{ matrix.sdk }}/${{ matrix.app }}"
+            xcrun simctl launch "$udid" tech.tiggz.tiggztv -tzTestPlaylist http://127.0.0.1:8765/list.m3u
+            sleep 45
+            xcrun simctl io "$udid" screenshot "$r/$kind-playing.png"
+            xcrun simctl terminate "$udid" tech.tiggz.tiggztv || echo "the app was not running: it may have crashed" > "$r/$kind-crash.txt"
+            xcrun simctl shutdown "$udid"
+          done
+          cp /tmp/http.log "$r/http.log"
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p results
+          [ -f build.log ] && { grep -E 'error:|warning: .*TiggzTV|TiggzTV/.*(error|warning)' build.log | head -60; tail -80 build.log; } > results/build.log || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: results-${{ matrix.platform }}
+          path: results
+
+  # The results go on the branch too, where they can be read without signing in to Actions.
+  results:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@v5
+        with: { pattern: results-*, path: apple/results }
+      - run: |
+          git config user.name "tiggztv-build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "run ${GITHUB_RUN_NUMBER}: build ${{ needs.build.result }}" > apple/results/status.txt
+          git add apple/results
+          git commit -m "Apple build ${GITHUB_RUN_NUMBER} results [skip ci]" && git push || true

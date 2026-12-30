@@ -3,7 +3,7 @@
 TiggzTV is a changed version of [Silo for Android](https://github.com/Silo-Server/silo-android) (Kotlin and Jetpack Compose),
 for Android phones, tablets and Android TV. Licence: AGPL-3.0-or-later. It is not an official Silo, Jellyfin or Plex app.
 
-This file describes version 95. If the code and this file differ, the code is right.
+This file describes version 95. Whole numbers are main releases with features; 95.1, 95.2 are bug fixes. If the code and this file differ, the code is right.
 
 It has two parts: **help for a person who uses the app**, and **the source for a person who changes it**.
 

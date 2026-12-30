@@ -15,6 +15,8 @@ server, with film and series lists, Live TV, and ratings on the posters.
 
 Apps for Linux, Mac, Samsung and LG TVs and Fire TVs with Vega OS (not Fire OS) are early. When one is ready to try, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**, and faults can be [reported here](https://github.com/Tigg-z/TiggzTV/issues/new/choose). There is no app yet for iPhone, iPad or Apple TV.
 
+**Versions:** whole numbers (95, 96) are main releases with new features. A number with a point (95.1) holds only bug fixes and comes out as soon as it is ready.
+
 TiggzTV has no films, series or channels of its own. It shows what is on your server and in your playlist.
 
 ## What it looks like

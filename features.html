@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What TiggzTV can do</title>
+<style>
+  body { margin: 0; background: #111315; color: #f4f5f6; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 34px; margin: 0 0 6px; } h2 { font-size: 22px; margin: 40px 0 12px; }
+  p, li, td, th { color: #c9ced3; }
+  a { color: #9fd3ff; }
+  .button { display: inline-block; background: #fff; color: #111315; font-weight: 600; padding: 13px 22px; border-radius: 14px; text-decoration: none; }
+  .shots { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .shots.tv { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  figure { margin: 0; } img { width: 100%; height: auto; border-radius: 14px; border: 1px solid #2b2f33; display: block; }
+  figcaption { font-size: 14px; color: #9aa1a8; margin-top: 8px; } figcaption b { display: block; color: #f4f5f6; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 10px; border-top: 1px solid #2b2f33; }
+  th { color: #f4f5f6; }
+  small { color: #8d9399; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TiggzTV</h1>
+  <p>One app for your own films and series on Silo, Jellyfin or Plex, plus your own Live TV. For Android phones, tablets and
+  Android TV. Free, open source, and made to help you find something to watch fast.</p>
+  <p><a class="button" href="./">Get the app</a></p>
+
+  <h2>Find something to watch</h2>
+  <div class="shots">
+    <figure><img src="shots/pick-for-me-phone.jpg" alt="Pick for me" loading="lazy"><figcaption><b>Pick for me</b> Choose a mood and a length, get an answer.</figcaption></figure>
+    <figure><img src="shots/wish-all-phone.jpg" alt="Search in plain words" loading="lazy"><figcaption><b>Search in plain words</b> Say what you want. Remove any word it read wrong.</figcaption></figure>
+    <figure><img src="shots/search-ideas-phone.jpg" alt="Ideas when you are stuck" loading="lazy"><figcaption><b>Ideas when you are stuck</b> One tap on a wish.</figcaption></figure>
+    <figure><img src="shots/calendar-phone.jpg" alt="Calendar" loading="lazy"><figcaption><b>Calendar</b> What comes out, also what your server does not have yet.</figcaption></figure>
+  </div>
+
+  <h2>Easy to start, easy to use</h2>
+  <div class="shots">
+    <figure><img src="shots/setup-welcome.jpg" alt="One page to set up" loading="lazy"><figcaption><b>One page to set up</b> Every extra is optional.</figcaption></figure>
+    <figure><img src="shots/next-up-phone.jpg" alt="Rate while it rolls" loading="lazy"><figcaption><b>Rate while it rolls</b> Out of 10 with halves, saved to your MDBList account.</figcaption></figure>
+    <figure><img src="shots/setup-send-to-tv.jpg" alt="Send to TV" loading="lazy"><figcaption><b>Send to TV</b> Your phone sets up the TV over your own Wi-Fi.</figcaption></figure>
+  </div>
+
+  <h2>On the TV</h2>
+  <div class="shots tv">
+    <figure><img src="shots/tv-setup-code.jpg" alt="No typing with a remote" loading="lazy"><figcaption><b>No typing with a remote</b> Scan the code with your phone.</figcaption></figure>
+    <figure><img src="shots/tv-rating.jpg" alt="Rate with the remote" loading="lazy"><figcaption><b>Rate with the remote</b> Left and right, then OK.</figcaption></figure>
+    <figure><img src="shots/tv-home-rows.jpg" alt="The TV's home screen" loading="lazy"><figcaption><b>The TV's home screen</b> Rows and the home button, where the TV allows it.</figcaption></figure>
+  </div>
+
+  <h2>Also in the app</h2>
+  <ul>
+    <li><b>Live TV</b> from your own M3U playlist, with a guide, reminders and a search such as "darts tonight".</li>
+    <li><b>Several servers at once</b> (set up on the phone). Your main server is asked first and the others fill the gaps. This part is new.</li>
+    <li><b>For You</b>, made from what you watch and, if you like, your MDBList lists.</li>
+    <li>Rating posters (RPDB, paid key), watched and watchlist icons on posters, new-episode messages.</li>
+    <li>Keys and logins stay on your device.</li>
+  </ul>
+
+  <h2>Which app is right for you?</h2>
+  <p>These are all good. Pick by what you need.</p>
+  <table>
+    <tr><th>App</th><th>Choose it when</th></tr>
+    <tr><td><b>TiggzTV</b></td><td>You have Android, you use Silo, Jellyfin or Plex, and you want search, picks, Live TV and ratings in one app.</td></tr>
+    <tr><td><a href="https://jellyfin.org/downloads/clients/all/">Jellyfin apps</a></td><td>You need iPhone, Apple TV, Roku, LG, Samsung or Xbox. Free and open source, with its own server.</td></tr>
+    <tr><td><a href="https://www.plex.tv/plans/">Plex</a></td><td>You want apps on many kinds of screen and recording of broadcast TV (paid). Watching away from home also needs a paid pass in many of its apps.</td></tr>
+    <tr><td><a href="https://kodi.wiki/view/Introduction">Kodi</a></td><td>You want to change everything, on a computer or a TV box, with a large add-on system.</td></tr>
+    <tr><td><a href="https://stremio-docs.pages.dev/start-here/what-is-stremio/">Stremio</a></td><td>You want a library built from add-ons, on Windows, Mac, Linux or Android.</td></tr>
+  </table>
+  <p><b>What TiggzTV does not do:</b> iPhone and non-Android TVs, recording, and it has no years of testing behind it. It is new.</p>
+
+  <p>Problem or idea? <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">Post it here</a> (GitHub account). Never post logins, keys or playlist links.</p>
+<p style="margin-top:36px"><small>The pictures are drawn by the app's own tests with made-up content, so posters are blank. They show the
+  newest public version. TiggzTV is unofficial and is not made or endorsed by Silo, Jellyfin, Plex, Kodi, Stremio, MDBList or RPDB.
+  Other apps checked in December 2026. They change, so follow the links.</small></p>
+</main>
+</body>
+</html>

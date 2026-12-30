@@ -1,15 +1,19 @@
 {
-  "build": 86,
+  "build": 94,
   "version": "1.2.0",
-  "notes": "For phones and tablets. First public version. Early version: tell me what does not work.",
+  "notes": "",
   "files": {
+    "TiggzTV-Windows.exe": {
+      "size": 245807104,
+      "sha256": "648b6be7f6c68aa4b714f447ef84995ce4b809c6ac6b9503871f9caf89e50986"
+    },
     "TiggzTV-for-TV.apk": {
-      "size": 60034257,
-      "sha256": "81fc92d04ce7e06f7eb799620ffd229f96bb4aefef0c1d9d7fcefb601624881b"
+      "size": 60195838,
+      "sha256": "fac039cc5940d90fdf375bcff80305eae68d6bf644807c8b3a4e007a6fe2beb4"
     },
     "TiggzTV.apk": {
-      "size": 63601660,
-      "sha256": "6cae5a520b2c77dae754beee9dc96b6009da4f3e9d62eb436fa4b6dc9c7d4526"
+      "size": 63641818,
+      "sha256": "07d47f054b034246bc4aef917dbd77a7610b6caeb0932e46d677accb1ff4754b"
     }
   }
 }

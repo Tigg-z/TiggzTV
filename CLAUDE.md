@@ -204,7 +204,7 @@ For a release build, set `SILO_RELEASE_KEYSTORE`, `SILO_RELEASE_KEYSTORE_PASSWOR
 The file `tigztv/sideload.jks` that the workflow names is not in the zip.
 
 `.github/workflows/tigztv.yml` is the build on GitHub, and `tigztv-publish.yml` copies a chosen version to the public
-repository. In your own copy, change `PUBLIC` there and `Downloads` in `update/AppUpdate.kt` to your repository, or your app
+repository. In your own copy, change `PUBLIC` there and `Downloads` in `update/AppUpdate.kt` to your repository (for a PC app also the key in `UpdateSeal.kt`), or your app
 will take its updates from the official one and refuse to install them.
 
 ### Rules when you change it

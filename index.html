@@ -25,12 +25,13 @@
   summary { cursor: pointer; padding: 8px 0; color: #f4f5f6; }
   a { color: #9fd3ff; }
   small { color: #8d9399; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
   <h1>TiggzTV</h1>
-  <p id="intro">For Android phones and tablets. You need an account on a Silo server.</p>
+  <p id="intro">For Android phones and tablets. You need an account on a Silo, Jellyfin or Plex server.</p>
   <ol>
     <li>
       <h2>1. Download</h2>
@@ -47,9 +48,10 @@
       <a class="button second" id="open" href="tiggztv://start" hidden>Open TiggzTV</a>
     </li>
   </ol>
+  <p><a href="features.html">See what TiggzTV can do</a></p>
   <details>
     <summary>On a TV</summary>
-    <p>Install the app "Downloader" from the TV's app store. Type this address in it:</p>
+    <p>Install the app "Downloader" from the TV's app store. Type the code <strong>4603250</strong> in it, or this address:</p>
     <p><code>github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-for-TV.apk</code></p>
   </details>
   <details id="windows" hidden>
@@ -62,7 +64,7 @@
     <p>"App not installed": remove an older TiggzTV first, then install again.</p>
     <p>The Open button does nothing: install TiggzTV first, then come back to this page.</p>
   </details>
-  <p style="margin-top:28px"><small>TiggzTV is an unofficial app for Silo, and is not made by the Silo team. It is free software (AGPL-3.0):
+  <p style="margin-top:28px"><small>TiggzTV is an unofficial app, based on Silo for Android, and is not made by the Silo team. It is free software (AGPL-3.0):
     the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.</small></p>
 </main>
 <script>

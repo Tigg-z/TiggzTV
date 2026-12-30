@@ -7,6 +7,20 @@ server, with film and series lists, Live TV, and ratings on the posters.
 
 TiggzTV has no films, series or channels of its own. It shows what is on your server and in your playlist.
 
+## What it looks like
+
+<p>
+<img src="shots/pick-for-me-phone.jpg" width="200" alt="Pick for me">
+<img src="shots/wish-all-phone.jpg" width="200" alt="Search in plain words">
+<img src="shots/setup-welcome.jpg" width="200" alt="One page to set up">
+</p>
+
+- **Pick for me** and a search that reads plain words.
+- **Live TV** from your own playlist, next to your films and series.
+- **Silo, Jellyfin and Plex** in one app, on phone and TV.
+
+**[All features, more pictures, and which app is right for you](https://tigg-z.github.io/TiggzTV/features.html)**
+
 ## What you need
 
 | | What for | Where to get it | Cost |
@@ -113,6 +127,8 @@ playlist login and your RPDB key, so share it only with your family. The MDBList
 | Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
 | Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
+
+Problems and ideas can be [posted here](https://github.com/Tigg-z/TiggzTV/issues/new/choose) with a GitHub account. Never post logins, keys or playlist links.
 
 ## Your data
 

@@ -1,0 +1,4 @@
+19:27:13 start
+19:59:29 ipa built
+TiggzTV-iOS-3.ipa 39078450 bytes
+19:59:44 job success, run 3

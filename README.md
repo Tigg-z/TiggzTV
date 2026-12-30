@@ -168,7 +168,9 @@ Problems and ideas can be [posted here](https://github.com/Tigg-z/TiggzTV/issues
 ## Your data
 
 Keys, playlist addresses and logins stay on your device. The app sends them only to the service they belong to, or to your own
-TV when you ask for it.
+TV when you ask for it. More in the [privacy page](https://tigg-z.github.io/TiggzTV/privacy.html).
+
+TiggzTV uses Trakt but is not endorsed or certified by Trakt. Trakt is optional and arrives in a version after 94.
 
 ## The honest bit
 

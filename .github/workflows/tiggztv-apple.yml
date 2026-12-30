@@ -8,7 +8,7 @@ on:
     paths: ['apple/**', '!apple/results/**', '.github/workflows/tiggztv-apple.yml']
 
 concurrency:
-  group: tiggztv-apple
+  group: tiggztv-apple-2
   cancel-in-progress: true
 
 permissions:

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TiggzTV privacy</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 17px/1.6 system-ui, sans-serif; color: #f4f5f6;
+         background: linear-gradient(150deg, #000, #111215 45%, #20262a) fixed; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.5px; }
+  h2 { font-size: 19px; margin: 28px 0 6px; }
+  p, li { color: #b9bec3; }
+  a { color: #9fd3ff; }
+  a:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 3px; }
+  .notice { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); border-radius: 14px; padding: 14px 18px; color: #f4f5f6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TiggzTV privacy</h1>
+  <p>Last changed: 30 December 2026. This covers the TiggzTV apps and this download page.</p>
+  <p class="notice">TiggzTV uses Trakt but is not endorsed or certified by Trakt.</p>
+
+  <h2>The short version</h2>
+  <p>TiggzTV has no accounts of its own. The developer does not collect your data. The app has no usage tracking.
+  It talks to the services that you set up, and to GitHub to look for updates.</p>
+
+  <h2>What stays on your device</h2>
+  <p>Your server sign-ins, keys, playlist and guide addresses, and settings. Android's cloud backup is off for the app.
+  A problem report is a file that leaves your device only if you share it yourself.</p>
+
+  <h2>What goes where</h2>
+  <ul>
+    <li><strong>Your server</strong> (Silo, Jellyfin or Plex): your sign-in, what you browse and play, and your progress.</li>
+    <li><strong>Your live TV provider</strong>: requests for your playlist, guide and channels.</li>
+    <li><strong>RPDB</strong>, if you add a key: your key and the titles whose posters are shown.</li>
+    <li><strong>MDBList</strong>, if you add a key: your key, your ratings, your lists, and, if the switch is on, what you finished watching.
+      The first-time setup also makes your account follow the developer's account, "tiggz". The setup screen says so before you agree.</li>
+    <li><strong>GitHub</strong>: the app checks for a new version and downloads it. This page is hosted there too.</li>
+    <li><strong>Google Drive or a web address</strong>, if you link one for venue adverts: requests for your pictures.</li>
+    <li><strong>Google Cast</strong>, if you send video to a Cast device.</li>
+  </ul>
+  <p>Each of these services has its own privacy policy, and can see your IP address when the app talks to it.</p>
+
+  <h2>Trakt</h2>
+  <p>Trakt is optional. It is off until a profile connects its own Trakt account. It arrives in a version after 94.</p>
+  <ul>
+    <li>The app sends Trakt what you play and how far you got, the ratings you give in the app, and changes to your watchlist.</li>
+    <li>The app reads your Trakt watchlist and lists, to show them to you.</li>
+    <li>The Trakt sign-in is stored encrypted on your device and is sent only to Trakt. The app does not see your Trakt password.</li>
+    <li>The app does not pass what it reads from Trakt on to another service.</li>
+    <li><strong>Disconnect</strong> in the app removes the sign-in from the device. You can also remove TiggzTV from your Trakt account settings.
+      To delete data that is already on Trakt, use Trakt.</li>
+    <li>The sign-in stays on your device until you disconnect, uninstall the app or clear its data. The developer holds no copy, so there is nothing to ask the developer to delete.</li>
+  </ul>
+
+  <h2>Removing your data</h2>
+  <p>Uninstall the app, or clear its data, to remove what is on the device. For data held by a service above, use that service.</p>
+
+  <h2>Questions</h2>
+  <p><a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">Ask on GitHub</a>. Never post logins, keys or playlist links.</p>
+
+  <p><a href="./">Back to the download page</a></p>
+</main>
+</body>
+</html>

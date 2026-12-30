@@ -1,2 +1,4 @@
-20:31:12 start
-20:57:46 job cancelled, run 4
+20:58:21 start
+21:33:34 ipa built
+TiggzTV-iOS-5.ipa 39078454 bytes
+21:33:48 job success, run 5

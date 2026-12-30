@@ -1,16 +1,16 @@
 [0m
-[19:59:27]: [32mUnsigned IPA written to /Users/runner/work/TiggzTV/TiggzTV/upstream/build/ios-unsigned/Silo-unsigned.ipa[0m
-[19:59:27]: [32m-----------------------------[0m
-[19:59:27]: [32m--- Step: delete_keychain ---[0m
-[19:59:27]: [32m-----------------------------[0m
-[19:59:27]: [32m--------------------------------------------------------------------[0m
-[19:59:27]: [32mStep: security default-keychain -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
-[19:59:27]: [32m--------------------------------------------------------------------[0m
-[19:59:27]: [36m$ security default-keychain -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
-[19:59:27]: [32m--------------------------------------------------------------------[0m
-[19:59:27]: [32mStep: security list-keychains   -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
-[19:59:27]: [32m--------------------------------------------------------------------[0m
-[19:59:27]: [36m$ security list-keychains   -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
+[20:33:54]: [32mUnsigned IPA written to /Users/runner/work/TiggzTV/TiggzTV/upstream/build/ios-unsigned/Silo-unsigned.ipa[0m
+[20:33:54]: [32m-----------------------------[0m
+[20:33:54]: [32m--- Step: delete_keychain ---[0m
+[20:33:54]: [32m-----------------------------[0m
+[20:33:54]: [32m--------------------------------------------------------------------[0m
+[20:33:54]: [32mStep: security default-keychain -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
+[20:33:54]: [32m--------------------------------------------------------------------[0m
+[20:33:54]: [36m$ security default-keychain -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
+[20:33:54]: [32m--------------------------------------------------------------------[0m
+[20:33:54]: [32mStep: security list-keychains   -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
+[20:33:54]: [32m--------------------------------------------------------------------[0m
+[20:33:54]: [36m$ security list-keychains   -d user -s /Users/runner/Library/Keychains/login.keychain-db[0m
 
 +------------------------------------------------------------------------------------+
 |                                  [32mfastlane summary[0m                                  |
@@ -20,21 +20,21 @@
 | 1    | default_platform                                              | 0           |
 | 2    | is_ci                                                         | 0           |
 | 3    | xcodegen generate --spec '/Users/runner/work/TiggzTV/TiggzTV/ | 2           |
-| 4    | xcodebuild -project /Users/runner/work/TiggzTV/TiggzTV/upstre | 174         |
-| 5    | xcodebuild                                                    | 1737        |
+| 4    | xcodebuild -project /Users/runner/work/TiggzTV/TiggzTV/upstre | 144         |
+| 5    | xcodebuild                                                    | 1848        |
 | 6    | python3 /Users/runner/work/TiggzTV/TiggzTV/upstream/scripts/c | 0           |
-| 7    | set -euo pipefail                                             | 8           |
+| 7    | set -euo pipefail                                             | 7           |
 |      | cd /Users/runner/work/TiggzTV/TiggzTV/upstr                   |             |
 | 💥   | [31mdelete_keychain[0m                                               | 0           |
 | 9    | security default-keychain -d user -s /Users/runner/Library/Ke | 0           |
 | 10   | security list-keychains   -d user -s /Users/runner/Library/Ke | 0           |
 +------+---------------------------------------------------------------+-------------+
 
-[19:59:27]: [32mfastlane.tools just saved you 32 minutes! 🎉[0m
+[20:33:54]: [32mfastlane.tools just saved you 33 minutes! 🎉[0m
 
 #######################################################################
 # fastlane 2.243.1 is available. You are on 2.243.0.
 # You should use the latest version.
 # Please update using `bundle update fastlane`.
 #######################################################################
-[19:59:29]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m
+[20:33:56]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m

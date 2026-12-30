@@ -1,0 +1,10 @@
+19:27:04 start
+19:27:08 building
+19:36:33 built
+19:37:15 test stream made
+19:37:16 iPhone boot 60A4A74A-640F-4600-ABC5-2D85354622DE
+19:38:05 iPhone install
+19:40:42 iPhone launch failed
+19:44:40 iPhone no screenshot
+19:47:09 iPhone the app was not running: it may have crashed
+19:49:57 job failure, run 2

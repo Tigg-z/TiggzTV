@@ -230,7 +230,7 @@ film that runs.
 | Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
 | The phone remote does not find the TV | Use the same Wi-Fi, keep TiggzTV open on the TV, and check that **Phone remote** is on. |
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
-| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
+| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. From version 96 the button is **Settings, TiggzTV, Report a problem**. |
 
 **Testing it for us?** Look at the [known issues](https://tigg-z.github.io/TiggzTV/known-issues.html) first: what is broken, what is being worked on and what nobody has tried yet.
 

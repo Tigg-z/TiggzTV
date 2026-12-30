@@ -184,7 +184,7 @@ First check the known issues: <https://tigg-z.github.io/TiggzTV/known-issues.htm
 | Live TV does not load on Wi-Fi | Try mobile data. If that works, your network or a blocker (ad blocker, private DNS, VPN) stops it. |
 | Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
-| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
+| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. From version 96 the button is **Settings, TiggzTV, Report a problem**. |
 
 ### Your data
 

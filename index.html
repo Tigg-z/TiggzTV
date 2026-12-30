@@ -31,7 +31,8 @@
 <body>
 <main>
   <h1>TiggzTV</h1>
-  <p id="intro">For Android phones and tablets. You need an account on a Silo, Jellyfin or Plex server.</p>
+  <p id="intro">For Android phones and tablets, Android TV and Windows. You need an account on a Silo, Jellyfin or Plex server.</p>
+  <p><strong>Version 95 is new and has not been tried on a real device yet. Known fault on Windows: moving things in a video can show bands; the next version fixes this.</strong></p>
   <ol>
     <li>
       <h2>1. Download</h2>
@@ -57,7 +58,61 @@
   <details id="windows" hidden>
     <summary>On a Windows PC</summary>
     <p><a class="button second" href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-Windows.exe">Download for Windows</a></p>
-    <p>Windows shows a blue warning, because this app has no paid certificate. Tap "More info", then "Run anyway".</p>
+    <p>Windows shows a blue warning, because this app has no paid certificate. Click "More info", then "Run anyway".</p>
+    <p>Then open TiggzTV from the Start menu and sign in to your server. It is a first version, for 64-bit Windows.</p>
+  </details>
+  <details id="tests" hidden>
+    <summary>Test versions (Linux, Mac, Samsung, LG, Fire TV with Vega OS)</summary>
+    <p>These are early. Expect faults, and please <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">report them</a>
+      with your device and its system version (GitHub account). Never post logins, keys or playlist links.</p>
+    <div data-file="TiggzTV-Linux.deb" hidden>
+      <h2>Linux (Ubuntu 24.04 or Mint 22, or newer)</h2>
+      <p><a data-get href="#">Download the .deb</a>, then run <code>sudo apt install ./TiggzTV-Linux.deb</code>.</p>
+      <p><small>Not tried on a real Linux PC: sound, sign-in, films from a server, updates and notifications.</small></p>
+    </div>
+    <div data-file="TiggzTV-Linux.tar.xz" hidden>
+      <h2>Linux (other distributions)</h2>
+      <p><a data-get href="#">Download the .tar.xz</a>. Install mpv's library (<code>libmpv2</code>), unpack it and run <code>tiggztv/bin/tiggztv</code>.</p>
+      <p><small>Not tried on a real Linux PC or on other distributions.</small></p>
+    </div>
+    <div data-file="TiggzTV-Mac-arm64.tar.gz" hidden>
+      <h2>Mac with an Apple chip</h2>
+      <p>Apple menu, About This Mac, shows "Apple M...". <a data-get href="#">Download</a>, double-click the file and drag
+        TiggzTV to Applications. The app is not signed by Apple, so run this once in Terminal, then open TiggzTV:</p>
+      <p><code>xattr -dr com.apple.quarantine /Applications/TiggzTV.app</code></p>
+      <p><small>macOS 12 or newer, tried only on 15.8 on a test machine. Not tried: a real Mac, sound, sign-in, server films,
+        Live TV and updates.</small></p>
+    </div>
+    <div data-file="TiggzTV-Mac-x64.tar.gz" hidden>
+      <h2>Mac with an Intel chip</h2>
+      <p>About This Mac shows "Intel". <a data-get href="#">Download</a> and install as above.</p>
+      <p><small>Tried only on a virtual test machine, where video stuttered at times. The other limits above apply too.</small></p>
+    </div>
+    <div data-file="TiggzTV-Samsung.wgt" hidden>
+      <h2>Samsung TV (2020 or newer)</h2>
+      <p><a data-get href="#">Download the .wgt</a>. You need a computer on the same network and a free Samsung account.
+        On the TV open Apps, type 12345, switch Developer mode on, enter your computer's IP address and restart the TV.
+        Then install the file with <a href="https://github.com/Apps2Samsung/Apps2Samsung">Apps2Samsung</a>, which signs it for your TV.</p>
+      <p><small>Never run on a real TV.</small></p>
+    </div>
+    <div data-file="TiggzTV-LG.ipk" hidden>
+      <h2>LG TV (2020 or newer)</h2>
+      <p><a data-get href="#">Download the .ipk</a>. You need a computer on the same network and a free LG developer account.
+        Install "Developer Mode" on the TV, sign in, switch Dev Mode and then Key Server on, and add the TV in
+        <a href="https://github.com/webosbrew/dev-manager-desktop">webOS Dev Manager</a> to install the file.
+        The developer session lasts 1000 hours: <a href="https://www.webosbrew.org/devmode/">renew it</a>, or the TV removes the app.</p>
+      <p><small>Never run on a real TV.</small></p>
+    </div>
+    <div data-file="TiggzTV-Vega.vpkg" hidden>
+      <h2>Fire TV with Vega OS</h2>
+      <p>Not for Fire TVs that run Fire OS: use the Android TV app there. <a data-get href="#">Download the .vpkg</a>. You need a
+        free Amazon developer account and the Vega SDK on a Mac, Linux or Windows (WSL 2) computer
+        (<a href="https://developer.amazon.com/docs/vega/2.0/developer-mode">Amazon's guide</a>). Switch on Developer Mode on the
+        TV (press OK 7 times on the device name under My Fire TV, About), then run:</p>
+      <p><code>vega devmode login</code><br><code>vega devmode enable-device --code YOUR-CODE</code><br>
+        <code>vega device install-app --packagePath TiggzTV-Vega.vpkg</code></p>
+      <p><small>This app has never started on a Fire TV, real or virtual.</small></p>
+    </div>
   </details>
   <details>
     <summary>If something does not work</summary>
@@ -70,7 +125,16 @@
 <script>
   // The Windows app is not in each version.
   fetch('version.json').then(function (r) { return r.json(); }).then(function (news) {
-    document.getElementById('windows').hidden = !(news.files && news.files['TiggzTV-Windows.exe']);
+    var box = document.getElementById('windows');
+    box.hidden = !(news.files && news.files['TiggzTV-Windows.exe']);
+    if (/Windows NT/.test(navigator.userAgent)) box.open = true;
+    // A test version shows only when this release holds its file.
+    document.querySelectorAll('[data-file]').forEach(function (entry) {
+      var name = entry.getAttribute('data-file');
+      if (!news.files || !news.files[name]) return;
+      entry.querySelector('[data-get]').href = 'https://github.com/Tigg-z/TiggzTV/releases/latest/download/' + name;
+      entry.hidden = document.getElementById('tests').hidden = false;
+    });
   }).catch(function () {});
 
   // The server's address comes after the #, which a browser never sends to this site.

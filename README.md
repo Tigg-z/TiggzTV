@@ -1,9 +1,19 @@
 # TiggzTV
 
-An app for Android phones, tablets and TVs to watch from your own [Silo](https://github.com/Silo-Server), Jellyfin or Plex
+An app for Android phones, tablets, Android TV and Windows PCs to watch from your own [Silo](https://github.com/Silo-Server), Jellyfin or Plex
 server, with film and series lists, Live TV, and ratings on the posters.
 
 **[Get the app](https://tigg-z.github.io/TiggzTV/)**
+
+> Version 95 is new and has not been tried on a real device yet. Known fault on Windows: moving things in a video can show bands; the next version fixes this.
+
+| Your device | Get | How |
+|---|---|---|
+| Android phone or tablet | `TiggzTV.apk` | [Install on a phone](#phone-or-tablet) |
+| Android TV or Google TV | `TiggzTV-for-TV.apk` | [Install on a TV](#tv) |
+| Windows PC (first version) | `TiggzTV-Windows.exe` | [Install on Windows](#windows) |
+
+Apps for Linux, Mac, Samsung and LG TVs and Fire TVs with Vega OS (not Fire OS) are early. When one is ready to try, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**, and faults can be [reported here](https://github.com/Tigg-z/TiggzTV/issues/new/choose). There is no app yet for iPhone, iPad or Apple TV.
 
 TiggzTV has no films, series or channels of its own. It shows what is on your server and in your playlist.
 
@@ -18,9 +28,10 @@ TiggzTV has no films, series or channels of its own. It shows what is on your se
 <img src="shots/phone-live-tv.jpg" width="200" alt="Live TV on a phone">
 </p>
 
-- **Silo, Jellyfin and Plex** in one app, on phone and TV.
+- **Silo, Jellyfin and Plex** in one app, with the same watch progress on all of them.
 - **Live TV** from your own playlist, next to your films and series.
-- **Pick for me** and a search that reads plain words (with a Silo server).
+- **Pick for me** and a search that reads plain words.
+- **Watch together** with friends who have their own servers, **Trakt** if you want it, and your phone as the TV's remote.
 
 **[All features, more pictures, and which app is right for you](https://tigg-z.github.io/TiggzTV/features.html)**
 
@@ -37,16 +48,18 @@ Only the server account is necessary. You can add the others at any time, or nev
 
 ## Install
 
-For Windows there is a first version on the [download page](https://tigg-z.github.io/TiggzTV/). It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**.
+### Phone or tablet
 
-**Phone or tablet** (Android 7 or newer)
+Android 7 or newer.
 
 1. Open the [download page](https://tigg-z.github.io/TiggzTV/) on the phone and tap **Download TiggzTV**.
 2. Open the file. Android asks if your browser may install apps: say yes, go back, and tap **Install**.
 3. Open TiggzTV and sign in to your **main server**. For Silo or Jellyfin, type its address. For Plex, pick Plex and sign in with
    your Plex account. If a friend sent you a link, the address is filled in for you.
 
-**TV** (Android TV or Google TV, Android 7 or newer)
+### TV
+
+Android TV or Google TV, Android 7 or newer.
 
 1. Install the app **Downloader** from the TV's app store.
 2. Type the code `4603250` in it, or this address: `github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-for-TV.apk`
@@ -54,13 +67,24 @@ For Windows there is a first version on the [download page](https://tigg-z.githu
 4. For Live TV and rating posters, set up your phone first. Then on the TV open **Settings**, the TiggzTV part, **Set up with
    your phone**, and scan the code with the phone. You can also type the addresses on the TV.
 
+### Windows
+
+A 64-bit Windows PC. This is a first version: it has had much less testing than the phone and TV apps.
+
+1. Open the [download page](https://tigg-z.github.io/TiggzTV/) on the PC, open **On a Windows PC**, and click **Download for Windows**.
+2. Open `TiggzTV-Windows.exe`. Windows shows a blue warning, because the app has no paid certificate: click **More info**, then **Run anyway**.
+3. Open TiggzTV from the Start menu and sign in to your main server, as on a phone.
+
+The PC app is the phone app in a window. It has no home screen widgets, no casting and no phone remote.
+
 ## Use it
 
 **Phone and tablet.** The bar at the bottom has Home, Collections, For You, Live TV and Calendar.
 
 - At the top of **Home** you switch between Movies, Series, Cartoons, Documentaries and, if you turn it on, Anime.
-- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes". Today both need a Silo server.
-- **For You** is made from what you watched, and from your MDBList lists if you added a key.
+- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes". Each suggestion says why it is there.
+- **For You** is made from what you watched, and from your MDBList lists and Trakt if you added them. A title page shows **More Like This**.
+- **Your Home:** hold a row title, or tap **Customise Home**, to move, hide or add rows. With Jellyfin or Plex you can move and hide them.
 - In **Live TV**, tap a channel to see what is on now and later, and set a reminder. Hold it to play at once. Swipe sideways on
   the picture to change the channel.
 - After a film or an episode the app can ask for your rating (with an MDBList key).
@@ -69,6 +93,7 @@ For Windows there is a first version on the [download page](https://tigg-z.githu
 **TV.** The top bar has Cartoons, Docs, Live TV and, if you turn it on, Anime. In Live TV, the channel that you stand on shows what is
 on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
+Hold a card on Home to move its row to the top or to hide it. **Settings, Home layout** has the rest.
 
 **Updates**: the app tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
 
@@ -79,8 +104,49 @@ Everything below is in the app under **Settings, TiggzTV**.
 ### More than one server
 
 On the phone, **Settings, TiggzTV, More servers** adds Jellyfin servers or a Plex account next to your main server. There is no
-"which server" button: the main server is asked first, and the others fill in what it does not have. This part is new, so some
-things may not work with each server. Plex has its own rules for playing away from home.
+"which server" button: the main server is asked first, and the others fill in what it does not have.
+
+- **Same watch progress on all servers:** watched marks and where you stopped are copied between them. The switch is in
+  **More servers** and is on at first. Children's profiles are left alone.
+- **One title, every copy:** a film that is on more than one server shows the other copies on its page.
+
+This part is new, so some things may not work with each server. Plex has its own rules for playing away from home.
+Downloads work from the main server only.
+
+### People in your home
+
+- **Silo** profiles work as before.
+- **Jellyfin:** add each person with **Add an account**. Each one has their own watchlist.
+- **Plex:** the people of your Plex Home show as profiles, with their PIN and limits.
+
+A child's profile gets no settings or sign-out (if a grown-up's profile or a PIN exists) and no channels marked as adult.
+
+### Watch together
+
+Each person plays their own copy from their own server, and play, pause and jumps stay together.
+
+1. Open the profile menu and pick **Watch together**, then **Start a party**.
+2. Give the code to the others. They pick **Watch together**, type the code and tap **Join**.
+3. Pick something to watch.
+
+It works with films and episodes that your servers have recognised, not with Live TV. The apps send only the title's id, the
+position, play or pause, and the name that you type, through a small relay. No video and no logins go through it.
+
+### Trakt (optional)
+
+Off at first, and each profile connects by itself. In **Settings, TiggzTV**, under **Trakt**, tap **Connect Trakt** and
+type the code on Trakt's page. What you watch and rate, and your watchlist, then go to your Trakt account. If your server or
+another app already sends what you watch, switch off **Send what I watch to Trakt**.
+
+### Your phone as the TV's remote
+
+1. On the TV, open **Settings, TiggzTV**, switch on **Phone remote** and pick **Pair a phone**.
+2. Scan the code with the phone's camera and check that both show the same number.
+3. After that, open **Settings, TiggzTV, Open the TV remote** on the phone.
+
+Both need the same Wi-Fi, TiggzTV must be open on the TV, and to play a title on the TV both must use the same server.
+Silo's own cast button is now **off** on the TV at first, because it asks for no pairing. To use it, switch on
+**Silo casting, without pairing** on the TV.
 
 ### Lists and ratings: MDBList
 
@@ -160,6 +226,7 @@ film that runs.
 | "The server refused the login" in Live TV | Copy the M3U address again. Your subscription may have ended. |
 | Live TV does not load on Wi-Fi | Try mobile data. If that works, your network or a blocker (ad blocker, private DNS, VPN) stops it. |
 | Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
+| The phone remote does not find the TV | Use the same Wi-Fi, keep TiggzTV open on the TV, and check that **Phone remote** is on. |
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
 | Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
 
@@ -168,9 +235,9 @@ Problems and ideas can be [posted here](https://github.com/Tigg-z/TiggzTV/issues
 ## Your data
 
 Keys, playlist addresses and logins stay on your device. The app sends them only to the service they belong to, or to your own
-TV when you ask for it. More in the [privacy page](https://tigg-z.github.io/TiggzTV/privacy.html).
+TV when you ask for it. **Watch together** is the one part that uses a relay of this app, as described above. More in the [privacy page](https://tigg-z.github.io/TiggzTV/privacy.html).
 
-TiggzTV uses Trakt but is not endorsed or certified by Trakt. Trakt is optional and arrives in a version after 94.
+TiggzTV uses Trakt but is not endorsed or certified by Trakt.
 
 ## The honest bit
 

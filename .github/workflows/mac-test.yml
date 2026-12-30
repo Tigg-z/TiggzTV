@@ -1,0 +1,92 @@
+# A test of the Mac app on a free GitHub Mac. Not for main. It builds the public source of version 94 with the
+# Mac changes (mac-test/mac.patch), starts the app, plays a free film and puts pictures and logs in mac-test/results.
+name: Mac test
+on:
+  push:
+    branches: [claude/project-thread-ef4b3p]
+    paths: [mac-test/mac.patch, .github/workflows/mac-test.yml]
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILM: https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Get the source of version 94 and add the Mac changes
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release download v94 -R "$GITHUB_REPOSITORY" -p TiggzTV-source.zip
+          unzip -q TiggzTV-source.zip
+          cd TiggzTV
+          git init -q
+          git apply -v "$GITHUB_WORKSPACE/mac-test/mac.patch"
+      - name: Build the jars
+        run: |
+          cd "$RUNNER_TEMP/TiggzTV"
+          ./gradlew -p desktopApp :app:macLibs -PtargetOs=mac -PbuildNumber=94 --console=plain
+      - name: Get the video engine (checked against GitHub's own checksum)
+        run: |
+          cd "$RUNNER_TEMP"
+          name=libmpv-libs_v0.7.3_macos-arm64-video-full
+          want=$(gh api repos/media-kit/libmpv-darwin-build/releases/tags/v0.7.3 --jq ".assets[]|select(.name==\"$name.tar.gz\")|.digest")
+          curl -fsSL --retry 3 -o mpv.tar.gz "https://github.com/media-kit/libmpv-darwin-build/releases/download/v0.7.3/$name.tar.gz"
+          echo "${want#sha256:}  mpv.tar.gz" | shasum -a 256 -c -
+          tar -xzf mpv.tar.gz
+          mv "$name" mpv
+      - name: Make the app and unpack it as a person would
+        run: |
+          cd "$RUNNER_TEMP/TiggzTV"
+          java desktopApp/PackageMac.java desktopApp/app/build/mac-libs-arm64 "$JAVA_HOME" "$RUNNER_TEMP/mpv" 94 arm64 "$RUNNER_TEMP/out"
+          mkdir -p "$RUNNER_TEMP/Apps"
+          tar -xzf "$RUNNER_TEMP/out/TiggzTV-Mac-arm64.tar.gz" -C "$RUNNER_TEMP/Apps"
+      - name: Test
+        run: |
+          set +e
+          results=$RUNNER_TEMP/results
+          mkdir -p "$results"
+          app=$RUNNER_TEMP/Apps/TiggzTV.app
+          { sw_vers; uname -m; ls -l "$RUNNER_TEMP/out"; plutil -lint "$app/Contents/Info.plist"; } >"$results/system.txt" 2>&1
+          limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+
+          # 1. The first page, drawn by the app itself.
+          TIGGZTV_HOME=$RUNNER_TEMP/home1 TIGGZTV_SHOT="$results/sign-in;10,25" \
+              limit 90 "$app/Contents/MacOS/TiggzTV" >"$results/sign-in-output.txt" 2>&1
+          echo "sign-in exit $?" >>"$results/system.txt"
+          cp "$RUNNER_TEMP/home1/logs/tiggztv.log" "$results/sign-in.log"
+
+          # 2. A free film (Big Buck Bunny) through the video engine, without sound.
+          TIGGZTV_HOME=$RUNNER_TEMP/home2 TIGGZTV_PLAY=$FILM TIGGZTV_SHOT="$results/film;20,40" \
+              TIGGZTV_QUIET=1 TIGGZTV_MPV_DEBUG=1 TIGGZTV_MPV_LOG=info \
+              limit 120 "$app/Contents/MacOS/TiggzTV" >"$results/film-output.txt" 2>&1
+          echo "film exit $?" >>"$results/system.txt"
+          cp "$RUNNER_TEMP/home2/logs/tiggztv.log" "$results/film.log"
+
+          # 3. Opened the way a double click opens it, with a real window.
+          open -n "$app" >>"$results/system.txt" 2>&1
+          sleep 60
+          pgrep -fl tigz.windows.MainKt | cut -c1-80 >>"$results/system.txt"
+          screencapture -x "$results/screen.png" >>"$results/system.txt" 2>&1
+          cp "$HOME/Library/Application Support/TiggzTV/logs/tiggztv.log" "$results/window.log"
+          pkill -f tigz.windows.MainKt
+          # Small enough to keep.
+          [ -f "$results/screen.png" ] && sips -Z 1600 "$results/screen.png" >/dev/null
+          true
+      - name: Keep the results in this branch
+        if: always()
+        run: |
+          rm -rf mac-test/results
+          mkdir -p mac-test/results
+          cp "$RUNNER_TEMP"/results/* mac-test/results/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mac-test/results
+          git commit -qm "Mac test results"
+          git push -q

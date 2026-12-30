@@ -1,0 +1,774 @@
+diff --git a/desktopApp/PackageMac.java b/desktopApp/PackageMac.java
+new file mode 100644
+index 0000000..92b1106
+--- /dev/null
++++ b/desktopApp/PackageMac.java
+@@ -0,0 +1,254 @@
++import java.io.ByteArrayOutputStream;
++import java.io.DataOutputStream;
++import java.io.IOException;
++import java.io.OutputStream;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.FileVisitResult;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.SimpleFileVisitor;
++import java.nio.file.StandardCopyOption;
++import java.nio.file.attribute.BasicFileAttributes;
++import java.util.Arrays;
++import java.util.List;
++import java.util.spi.ToolProvider;
++import java.util.stream.Stream;
++import java.util.zip.GZIPOutputStream;
++import java.util.zip.ZipEntry;
++import java.util.zip.ZipInputStream;
++import java.util.zip.ZipOutputStream;
++
++/**
++ * Makes TiggzTV.app for a Mac from the jars of `gradlew -p desktopApp :app:macLibs -PtargetOs=mac`, on any system:
++ * no Mac is needed to make it.
++ *
++ *   java desktopApp/PackageMac.java jars macJdk mpv number arm64|x64 out
++ *
++ * jars:   desktopApp/app/build/mac-libs-arm64 (or -x64)
++ * macJdk: the "Contents/Home" folder of a JDK for macOS and that chip, of the same version as the Java that runs this
++ * mpv:    a folder with libmpv for macOS and that chip, and every .dylib it needs
++ * out:    where TiggzTV-Mac-CHIP.tar.gz goes
++ *
++ * The app is a .tar.gz and not a .dmg: a .dmg can only be made on a Mac. It has no signature of Apple's.
++ */
++public class PackageMac {
++    /** The Linux list (package-linux.sh). Keep the three lists in step. */
++    private static final String MODULES = "java.base,java.desktop,java.logging,java.compiler,java.instrument,java.naming,"
++        + "java.sql,jdk.httpserver,jdk.management,jdk.unsupported,jdk.crypto.ec,jdk.zipfs,jdk.localedata,jdk.accessibility,java.net.http";
++
++    public static void main(String[] args) throws IOException {
++        if (args.length != 6) stop("Use: java PackageMac.java <jars> <macJdk> <mpv> <number> <arm64|x64> <out>");
++        Path jars = Path.of(args[0]), jdk = Path.of(args[1]), mpv = Path.of(args[2]);
++        int number = Integer.parseInt(args[3]);
++        String chip = args[4];
++        if (!chip.equals("arm64") && !chip.equals("x64")) stop("The chip is arm64 (Apple) or x64 (Intel).");
++        Path out = Files.createDirectories(Path.of(args[5]));
++        Path icon = Path.of(System.getProperty("tiggztv.icon", "tigztv/brand/logo/icon-512.png"));
++
++        if (!Files.isDirectory(jdk.resolve("jmods"))) stop(jdk + " has no jmods folder: give the JDK's Contents/Home.");
++        String names = String.join(" ", fileNames(jars));
++        if (!names.contains("skiko-awt-runtime-macos-" + chip) && !names.contains("skiko-awt-runtime-all"))
++            stop("The jars are not for this Mac: build with -PtargetOs=mac -PmacArch=" + chip + ".");
++        if (!Files.isRegularFile(mpv.resolve("libmpv.2.dylib")) && !Files.isRegularFile(mpv.resolve("libmpv.dylib")))
++            stop(mpv + " holds no libmpv.dylib.");
++
++        Path work = Files.createTempDirectory("tiggztv-mac");
++        try {
++            Path app = work.resolve("TiggzTV.app");
++            Path contents = app.resolve("Contents");
++            Path runtime = contents.resolve("runtime");
++            Files.createDirectories(contents.resolve("MacOS"));
++
++            // Java's own jlink builds the Mac's runtime from the Mac JDK's parts, on any system.
++            int result = ToolProvider.findFirst("jlink").orElseThrow().run(System.out, System.err,
++                "--module-path", jdk.resolve("jmods").toString(), "--add-modules", MODULES,
++                "--strip-java-debug-attributes", "--no-header-files", "--no-man-pages", "--output", runtime.toString());
++            if (result != 0) stop("jlink failed. The Mac JDK must be the same Java version as this one (" + Runtime.version() + ").");
++            delete(runtime.resolve("legal"));
++
++            copy(jars, contents.resolve("app"), ".jar");
++            dropOtherSystems(contents.resolve("app"), chip);
++            copy(mpv, contents.resolve("Resources/mpv"), ".dylib");
++            Files.write(contents.resolve("Resources/TiggzTV.icns"), icns(Files.readAllBytes(icon)));
++            Files.writeString(contents.resolve("Info.plist"), plist(number, chip));
++            Files.writeString(contents.resolve("MacOS/TiggzTV"), starter(number));
++
++            Path archive = out.resolve("TiggzTV-Mac-" + chip + ".tar.gz");
++            try (OutputStream file = new GZIPOutputStream(Files.newOutputStream(archive))) {
++                tar(file, work);
++            }
++            System.out.println(archive + ": " + Files.size(archive) / 1_000_000 + " MB");
++        } finally {
++            delete(work);
++        }
++    }
++
++    private static void stop(String why) {
++        System.err.println(why);
++        System.exit(1);
++    }
++
++    private static List<String> fileNames(Path folder) throws IOException {
++        try (Stream<Path> files = Files.list(folder)) {
++            return files.map(file -> file.getFileName().toString()).sorted().toList();
++        }
++    }
++
++    /** The files of one kind; a link is followed, so the copy holds what it points to. */
++    private static void copy(Path from, Path to, String end) throws IOException {
++        Files.createDirectories(to);
++        for (String name : fileNames(from)) {
++            if (name.endsWith(end)) Files.copy(from.resolve(name), to.resolve(name));
++        }
++    }
++
++    /** One drawing jar holds the libraries of all systems; only this Mac's stay. */
++    private static void dropOtherSystems(Path app, String chip) throws IOException {
++        for (String name : fileNames(app)) {
++            if (!name.contains("skiko-awt-runtime-all")) continue;
++            Path jar = app.resolve(name), slim = app.resolve(name + ".part");
++            try (ZipInputStream in = new ZipInputStream(Files.newInputStream(jar));
++                 ZipOutputStream out = new ZipOutputStream(Files.newOutputStream(slim))) {
++                for (ZipEntry entry = in.getNextEntry(); entry != null; entry = in.getNextEntry()) {
++                    String file = entry.getName();
++                    boolean other = file.contains(".dll") || file.contains(".so")
++                        || (file.contains(".dylib") && !file.contains("macos-" + chip + "."));
++                    if (other) continue;
++                    out.putNextEntry(new ZipEntry(file));
++                    in.transferTo(out);
++                }
++            }
++            Files.move(slim, jar, StandardCopyOption.REPLACE_EXISTING);
++        }
++    }
++
++    private static String starter(int number) {
++        return """
++            #!/bin/sh
++            # Starts TiggzTV. TIGGZTV_JAVA_OPTIONS adds options for Java, for a test.
++            contents=$(cd "$(dirname "$0")/.." && pwd)
++            jars=
++            for jar in "$contents"/app/*.jar; do jars=$jars:$jar; done
++            # The libraries of mpv name each other by places of the machine that built them; this says where they are.
++            export DYLD_FALLBACK_LIBRARY_PATH="$contents/Resources/mpv"
++            exec "$contents/runtime/bin/java" -Xdock:name=TiggzTV "-Xdock:icon=$contents/Resources/TiggzTV.icns" \\
++                -Xmx768m -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8 -Dtiggztv.build=%d \\
++                "-Dtiggztv.bundle=${contents%%/Contents}" "-Dcompose.application.resources.dir=$contents/Resources" \\
++                $TIGGZTV_JAVA_OPTIONS -cp "${jars#:}" tigz.windows.MainKt
++            """.formatted(number);
++    }
++
++    private static String plist(int number, String chip) {
++        // Without the two keys about the chip, an Apple Mac may offer to install Rosetta for a script.
++        return """
++            <?xml version="1.0" encoding="UTF-8"?>
++            <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++            <plist version="1.0"><dict>
++                <key>CFBundleName</key><string>TiggzTV</string>
++                <key>CFBundleDisplayName</key><string>TiggzTV</string>
++                <key>CFBundleIdentifier</key><string>tech.tiggz.tiggztv.mac</string>
++                <key>CFBundleExecutable</key><string>TiggzTV</string>
++                <key>CFBundleIconFile</key><string>TiggzTV</string>
++                <key>CFBundlePackageType</key><string>APPL</string>
++                <key>CFBundleShortVersionString</key><string>1.0.%d</string>
++                <key>CFBundleVersion</key><string>%d</string>
++                <key>LSMinimumSystemVersion</key><string>12.0</string>
++                <key>LSApplicationCategoryType</key><string>public.app-category.entertainment</string>
++                <key>LSArchitecturePriority</key><array><string>%s</string></array>
++                <key>LSRequiresNativeExecution</key><true/>
++                <key>NSHighResolutionCapable</key><true/>
++                <key>NSLocalNetworkUsageDescription</key><string>To reach a server or a TV on your home network.</string>
++                <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
++            </dict></plist>
++            """.formatted(number, number, chip.equals("arm64") ? "arm64" : "x86_64");
++    }
++
++    /** An icon file with the one 512 pixel picture, as itself and as the sharp form of 256. */
++    private static byte[] icns(byte[] png) throws IOException {
++        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
++        DataOutputStream data = new DataOutputStream(bytes);
++        data.writeBytes("icns");
++        data.writeInt(8 + 2 * (8 + png.length));
++        for (String kind : new String[] {"ic09", "ic14"}) {
++            data.writeBytes(kind);
++            data.writeInt(8 + png.length);
++            data.write(png);
++        }
++        return bytes.toByteArray();
++    }
++
++    // A tar file written here, because Windows keeps no "may run" mark on a file for its own tar to read.
++
++    private static void tar(OutputStream out, Path root) throws IOException {
++        Files.walkFileTree(root, new SimpleFileVisitor<>() {
++            @Override public FileVisitResult preVisitDirectory(Path folder, BasicFileAttributes about) throws IOException {
++                if (!folder.equals(root)) header(out, name(root, folder) + "/", 0755, 0, '5');
++                return FileVisitResult.CONTINUE;
++            }
++
++            @Override public FileVisitResult visitFile(Path file, BasicFileAttributes about) throws IOException {
++                String name = name(root, file);
++                boolean runs = name.contains("/Contents/MacOS/") || name.contains("/runtime/bin/")
++                    || name.endsWith("/jspawnhelper") || name.endsWith(".dylib");
++                byte[] content = Files.readAllBytes(file);
++                header(out, name, runs ? 0755 : 0644, content.length, '0');
++                out.write(content);
++                pad(out, content.length);
++                return FileVisitResult.CONTINUE;
++            }
++        });
++        // Two empty blocks end the file.
++        out.write(new byte[1024]);
++    }
++
++    private static String name(Path root, Path file) {
++        return root.relativize(file).toString().replace('\\', '/');
++    }
++
++    private static void header(OutputStream out, String name, int mode, long size, char type) throws IOException {
++        byte[] full = name.getBytes(StandardCharsets.UTF_8);
++        if (full.length > 100 && type != 'L') {
++            // GNU's way for a long name: an entry before the file that holds it.
++            header(out, "././@LongLink", 0644, full.length + 1, 'L');
++            out.write(full);
++            out.write(0);
++            pad(out, full.length + 1);
++        }
++        byte[] block = new byte[512];
++        System.arraycopy(full, 0, block, 0, Math.min(full.length, 100));
++        octal(block, 100, 8, mode);
++        octal(block, 108, 8, 0);
++        octal(block, 116, 8, 0);
++        octal(block, 124, 12, size);
++        octal(block, 136, 12, System.currentTimeMillis() / 1000);
++        Arrays.fill(block, 148, 156, (byte) ' ');
++        block[156] = (byte) type;
++        byte[] magic = "ustar  ".getBytes(StandardCharsets.US_ASCII);
++        System.arraycopy(magic, 0, block, 257, magic.length);
++        long sum = 0;
++        for (byte b : block) sum += b & 0xff;
++        octal(block, 148, 7, sum);
++        out.write(block);
++    }
++
++    private static void octal(byte[] block, int at, int length, long value) {
++        String text = Long.toOctalString(value);
++        String full = "0".repeat(length - 1 - text.length()) + text;
++        System.arraycopy(full.getBytes(StandardCharsets.US_ASCII), 0, block, at, length - 1);
++        block[at + length - 1] = 0;
++    }
++
++    private static void pad(OutputStream out, long size) throws IOException {
++        out.write(new byte[(int) ((512 - size % 512) % 512)]);
++    }
++
++    private static void delete(Path folder) throws IOException {
++        if (!Files.exists(folder)) return;
++        try (Stream<Path> files = Files.walk(folder)) {
++            for (Path file : files.sorted(java.util.Comparator.reverseOrder()).toList()) {
++                file.toFile().setWritable(true);
++                Files.delete(file);
++            }
++        }
++    }
++}
+diff --git a/desktopApp/android-shared/src/main/kotlin/tigz/windows/update/WindowsAppUpdate.kt b/desktopApp/android-shared/src/main/kotlin/tigz/windows/update/WindowsAppUpdate.kt
+index 6f0d6ef..a8d918f 100644
+--- a/desktopApp/android-shared/src/main/kotlin/tigz/windows/update/WindowsAppUpdate.kt
++++ b/desktopApp/android-shared/src/main/kotlin/tigz/windows/update/WindowsAppUpdate.kt
+@@ -33,7 +33,12 @@ object Downloads {
+     const val PAGE = "https://tigg-z.github.io/TiggzTV/"
+     private const val LATEST = "https://github.com/Tigg-z/TiggzTV/releases/latest/download/"
+     const val NEWS = LATEST + "version.json"
+-    val INSTALLER = if (tigz.desktop.Os.linux) "TiggzTV-Linux.deb" else "TiggzTV-Windows.exe"
++    val INSTALLER = when {
++        tigz.desktop.Os.linux -> "TiggzTV-Linux.deb"
++        // Apple's own chips and Intel need their own files.
++        tigz.desktop.Os.mac -> "TiggzTV-Mac-" + (if (System.getProperty("os.arch") == "aarch64") "arm64" else "x64") + ".tar.gz"
++        else -> "TiggzTV-Windows.exe"
++    }
+     val INSTALLER_ADDRESS = LATEST + INSTALLER
+ 
+     fun of(which: AppFile): String = LATEST + which.fileName
+@@ -157,6 +162,14 @@ object AppUpdate {
+                     // The system's own software installer takes the .deb and asks for the password. The app stays.
+                     tigz.desktop.Os.start("xdg-open", file.path) ?: throw IOException("xdg-open is missing")
+                     _state.value = UpdateState.Ready(newest)
++                } else if (tigz.desktop.Os.mac) {
++                    if (withContext(Dispatchers.IO) { replaceMacApp(file) }) {
++                        delay(500)
++                        kotlin.system.exitProcess(0)
++                    }
++                    // Not in a folder that this user can change: the viewer moves the new app in place.
++                    tigz.desktop.Os.start("/usr/bin/open", "-R", file.path) ?: throw IOException("open is missing")
++                    _state.value = UpdateState.Ready(newest)
+                 } else {
+                     withContext(Dispatchers.IO) { ProcessBuilder(file.path).start() }
+                     delay(1_000)
+@@ -171,6 +184,29 @@ object AppUpdate {
+         }
+     }
+ 
++    /**
++     * Unpacks the new app beside the downloaded file and puts it where this one is. A file that the app fetched
++     * itself carries no quarantine mark, so macOS asks nothing again. False when this one was left as it was.
++     */
++    private fun replaceMacApp(archive: File): Boolean {
++        val bundle = System.getProperty("tiggztv.bundle")?.let(::File)?.takeIf { it.isDirectory } ?: return false
++        val parent = bundle.parentFile?.takeIf { it.canWrite() } ?: return false
++        val fresh = File(parent, ".tiggztv-new").apply { deleteRecursively() }
++        val old = File(parent, ".tiggztv-old").apply { deleteRecursively() }
++        fun run(vararg words: String) = ProcessBuilder(*words).inheritIO().start().waitFor() == 0
++        if (!fresh.mkdir() || !run("/usr/bin/tar", "-xzf", archive.path, "-C", fresh.path)) return false
++        val app = fresh.listFiles()?.singleOrNull { it.name.endsWith(".app") } ?: return false
++        if (!bundle.renameTo(old)) return false
++        if (!app.renameTo(bundle)) {
++            old.renameTo(bundle)
++            return false
++        }
++        fresh.delete()
++        // Opens the new one after this program has let go of its lock, then clears the old one away.
++        ProcessBuilder("/bin/sh", "-c", "sleep 2; rm -rf \"$2\"; open \"$1\"", "sh", bundle.path, old.path).start()
++        return true
++    }
++
+     private suspend fun latest(): Newest? = withContext(Dispatchers.IO) {
+         try {
+             val news = get(Downloads.NEWS).use { it.peekBody(MOST_NEWS).bytes() }
+diff --git a/desktopApp/androidApp/src/main/kotlin/org/siloserver/silo/android/tigz/DesktopFaceSettings.kt b/desktopApp/androidApp/src/main/kotlin/org/siloserver/silo/android/tigz/DesktopFaceSettings.kt
+index fe6080e..cb42c8c 100644
+--- a/desktopApp/androidApp/src/main/kotlin/org/siloserver/silo/android/tigz/DesktopFaceSettings.kt
++++ b/desktopApp/androidApp/src/main/kotlin/org/siloserver/silo/android/tigz/DesktopFaceSettings.kt
+@@ -49,11 +49,19 @@ internal fun FaceSection() {
+             }
+         }
+     }
+-    val where = if (Os.linux) "in the app menu" else "on the desktop and in the Start menu"
++    val where = when {
++        Os.mac -> "in the window and as its Dock picture"
++        Os.linux -> "in the app menu"
++        else -> "on the desktop and in the Start menu"
++    }
+     SettingsSection(
+         title = "Name and icon",
+         footer = note ?: ("What this computer shows for the app $where." +
+-            if (Os.linux) "" else " An icon on the taskbar stays as it was: unpin it and pin the new one."),
++            when {
++                Os.windows -> " An icon on the taskbar stays as it was: unpin it and pin the new one."
++                Os.mac -> " In Finder the app stays TiggzTV."
++                else -> ""
++            }),
+     ) {
+         Column(Modifier.padding(12.dp)) {
+             MarqueeTextField(
+diff --git a/desktopApp/app/build.gradle.kts b/desktopApp/app/build.gradle.kts
+index 4cd7eaf..1ef6c0f 100644
+--- a/desktopApp/app/build.gradle.kts
++++ b/desktopApp/app/build.gradle.kts
+@@ -11,18 +11,34 @@ dependencies {
+     implementation(project(":android-shared"))
+     implementation(project(":androidApp"))
+     implementation(libs.coil.compose)
+-    // -PtargetOs=linux puts Linux's drawing library in place of this PC's, so a Windows PC can prepare the Linux app.
+-    implementation(if (findProperty("targetOs") == "linux") compose.desktop.linux_x64 else compose.desktop.currentOs)
++    // -PtargetOs=linux or mac puts that system's drawing library in place of this PC's, so a Windows PC can prepare
++    // the Linux and Mac apps. For a Mac, -PmacArch=x64 is an Intel one; without it, Apple's own chips.
++    implementation(
++        when (findProperty("targetOs")) {
++            "linux" -> compose.desktop.linux_x64
++            "mac" -> if (findProperty("macArch") == "x64") compose.desktop.macos_x64 else compose.desktop.macos_arm64
++            else -> compose.desktop.currentOs
++        },
++    )
+ }
+ 
+ // Android's jar and the icon jar are cut to the classes the program can reach (buildSrc SlimJars): about 120 MB less.
+ // -Pslim=false leaves them whole, to find out if a fault comes from the cutting.
+ val slimNames = listOf("android.jar", "material-icons-extended")
+ // C libraries for other systems, which two jars carry for all of them.
+-val forLinux = findProperty("targetOs") == "linux"
+-val otherSystems = (listOf("linux_arm64", "osx_") + if (forLinux) "windows_" else "linux_x64").map { "sqlite-bundled-jvm=natives/$it" } +
+-    listOf("aix", "darwin", "sunos", "freebsd", "openbsd", "dragonflybsd", "win32-x86/", "win32-aarch64", "linux-x86/", "linux-arm", "linux-ppc", "linux-mips", "linux-loong", "linux-s390", "linux-riscv", if (forLinux) "win32-x86-64" else "linux-x86-64", if (forLinux) "win32-x86-64" else "linux-aarch64")
+-        .map { "jna-5=com/sun/jna/$it" }
++val target = findProperty("targetOs") as String? ?: "windows"
++val macArch = findProperty("macArch") as String? ?: "arm64"
++val sqliteOthers = listOf("linux_arm64", "linux_x64", "osx_arm64", "osx_x64", "windows_").filterNot {
++    it == when (target) { "linux" -> "linux_x64"; "mac" -> "osx_$macArch"; else -> "windows_" }
++}
++val jnaKept = when (target) {
++    "linux" -> listOf("linux-x86-64/")
++    "mac" -> listOf(if (macArch == "x64") "darwin-x86-64/" else "darwin-aarch64/")
++    else -> listOf("win32-x86-64/")
++}
++val jnaOthers = (listOf("aix", "sunos", "freebsd", "openbsd", "dragonflybsd", "win32-x86/", "win32-aarch64", "linux-x86/", "linux-arm", "linux-ppc", "linux-mips", "linux-loong", "linux-s390", "linux-riscv") +
++    listOf("win32-x86-64/", "linux-x86-64/", "linux-aarch64/", "darwin-x86-64/", "darwin-aarch64/")).filterNot { it in jnaKept }
++val otherSystems = sqliteOthers.map { "sqlite-bundled-jvm=natives/$it" } + jnaOthers.map { "jna-5=com/sun/jna/$it" }
+ val wholeClasspath = files(tasks.named("jar"), configurations.named("runtimeClasspath"))
+ val slimJars = tasks.register<SlimJars>("slimJars") {
+     classpath.from(wholeClasspath)
+@@ -53,6 +69,18 @@ tasks.register<Sync>("linuxLibs") {
+     eachFile { name = "%03d-%s".format(place++, name) }
+ }
+ 
++// The jars of the Mac app in build/mac-libs-<arch>; desktopApp/PackageMac.java makes the app from them.
++tasks.register<Sync>("macLibs") {
++    var place = 0
++    from(programClasspath)
++    into(layout.buildDirectory.dir("mac-libs-$macArch"))
++    doFirst {
++        check(target == "mac") { "Run with -PtargetOs=mac, or the jars are Windows ones." }
++        place = 0
++    }
++    eachFile { name = "%03d-%s".format(place++, name) }
++}
++
+ // The number of the build, the same as the phone app's test number: -PbuildNumber=78 gives TiggzTV 1.0.78.
+ val buildNumber = (findProperty("buildNumber") as String?)?.toIntOrNull() ?: 0
+ 
+diff --git a/desktopApp/app/src/main/kotlin/tigz/windows/Main.kt b/desktopApp/app/src/main/kotlin/tigz/windows/Main.kt
+index 294f33f..83a19c2 100644
+--- a/desktopApp/app/src/main/kotlin/tigz/windows/Main.kt
++++ b/desktopApp/app/src/main/kotlin/tigz/windows/Main.kt
+@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.input.key.Key
+ import androidx.compose.ui.input.key.KeyEventType
+ import androidx.compose.ui.input.key.isAltPressed
++import androidx.compose.ui.input.key.isCtrlPressed
++import androidx.compose.ui.input.key.isMetaPressed
+ import androidx.compose.ui.input.key.key
+ import androidx.compose.ui.input.key.type
+ import androidx.compose.ui.unit.DpSize
+@@ -46,6 +48,8 @@ internal fun sinceStart(): Long =
+ 
+ fun main() {
+     openLog()
++    // The name in the Mac's menu bar; it must be set before the first window part is made.
++    if (tigz.desktop.Os.mac) System.setProperty("apple.awt.application.name", DesktopFace.read().name)
+     Log.i("TiggzTV", "Start: program code runs after ${sinceStart()} ms")
+     val shots = System.getenv("TIGGZTV_SHOT")
+     // A test run takes pictures without a window and may run beside the real app.
+@@ -76,8 +80,10 @@ fun main() {
+             // An update's installer puts its own shortcut back.
+             kotlin.concurrent.thread(isDaemon = true) { DesktopFace.afterUpdate() }
+         }
++        if (tigz.desktop.Os.mac) LaunchedEffect(face) { macDock(face) }
+         LaunchedEffect(Unit) {
+             Activities.onEmpty = ::exitApplication
++            if (tigz.desktop.Os.mac) macQuit(::exitApplication)
+             // A test of the window itself: it closes again after so many seconds.
+             System.getenv("TIGGZTV_CLOSE_AFTER")?.toLongOrNull()?.let { seconds ->
+                 kotlinx.coroutines.delay(seconds * 1000)
+@@ -95,7 +101,9 @@ fun main() {
+                 when {
+                     event.type != KeyEventType.KeyDown -> false
+                     // F11, or Alt and Enter: the whole screen and back.
+-                    event.key == Key.F11 || (event.key == Key.Enter && event.isAltPressed) -> {
++                    // A Mac: Control, Command and F.
++                    event.key == Key.F11 || (event.key == Key.Enter && event.isAltPressed) ||
++                        (tigz.desktop.Os.mac && event.key == Key.F && event.isCtrlPressed && event.isMetaPressed) -> {
+                         state.placement = if (full) WindowPlacement.Floating else WindowPlacement.Fullscreen
+                         true
+                     }
+@@ -134,6 +142,23 @@ fun main() {
+     }
+ }
+ 
++/** The Dock shows the viewer's own picture; without one it keeps the icon of the app's bundle. */
++private fun macDock(face: DesktopFace.Face) {
++    val bytes = DesktopFace.picture(face) ?: return
++    runCatching { java.awt.Taskbar.getTaskbar().iconImage = javax.imageio.ImageIO.read(bytes.inputStream()) }
++        .onFailure { Log.w("TiggzTV", "The Dock picture stayed", it) }
++}
++
++/** Command and Q ends the app the way closing its window does, so the phone's pages get to save. */
++private fun macQuit(leave: () -> Unit) {
++    runCatching {
++        java.awt.Desktop.getDesktop().setQuitHandler { _, answer ->
++            answer.cancelQuit()
++            SwingUtilities.invokeLater(leave)
++        }
++    }.onFailure { Log.w("TiggzTV", "No quit handler", it) }
++}
++
+ /** The app's pages; in a test of the player alone, only a video. */
+ @androidx.compose.runtime.Composable
+ fun Content() {
+diff --git a/desktopApp/app/src/main/kotlin/tigz/windows/Tray.kt b/desktopApp/app/src/main/kotlin/tigz/windows/Tray.kt
+index 4e7ce82..f2f1f23 100644
+--- a/desktopApp/app/src/main/kotlin/tigz/windows/Tray.kt
++++ b/desktopApp/app/src/main/kotlin/tigz/windows/Tray.kt
+@@ -16,6 +16,14 @@ fun trayNotice(notice: Desktop.Notice) {
+         tigz.desktop.Os.start("notify-send", "--app-name=TiggzTV", "--", notice.title.toString(), notice.text.toString())
+         return
+     }
++    if (tigz.desktop.Os.mac) {
++        // The words go in as arguments, never as part of the script.
++        tigz.desktop.Os.start(
++            "/usr/bin/osascript", "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)",
++            "-e", "end run", "--", notice.title.toString(), notice.text.toString(),
++        )
++        return
++    }
+     if (!SystemTray.isSupported()) return
+     EventQueue.invokeLater {
+         val shown = icon ?: TrayIcon(BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB), "TiggzTV").also { made ->
+diff --git a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/LibMpv.kt b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/LibMpv.kt
+index 112bf8f..6f5bb81 100644
+--- a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/LibMpv.kt
++++ b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/LibMpv.kt
+@@ -56,9 +56,14 @@ internal interface LibMpv : Library {
+         /** Null with the reason in [failure] when the library is not there. */
+         val library: LibMpv? by lazy {
+             runCatching {
+-                // Linux takes the system's own mpv (package libmpv2). Windows carries the library with the app.
+-                val name = if (Os.linux) "mpv" else "libmpv-2"
+-                if (Os.linux) plainNumbers() else folder()?.let { NativeLibrary.addSearchPath(name, it.absolutePath) }
++                // Linux takes the system's own mpv (package libmpv2). Windows and macOS carry the library with the app.
++                val name = when {
++                    Os.mac -> macLibrary()
++                    Os.linux -> "mpv"
++                    else -> "libmpv-2"
++                }
++                if (!Os.windows) plainNumbers()
++                if (Os.windows) folder("libmpv-2.dll")?.let { NativeLibrary.addSearchPath(name, it.absolutePath) }
+                 Native.load(name, LibMpv::class.java, mapOf(Library.OPTION_STRING_ENCODING to "UTF-8"))
+             }.onFailure { failure = it }.getOrNull()
+         }
+@@ -68,15 +73,40 @@ internal interface LibMpv : Library {
+ 
+         /** mpv refuses to start unless numbers are written with a point, whatever the PC's language. */
+         private fun plainNumbers() {
+-            // 1 is LC_NUMERIC in Linux's C library.
+-            NativeLibrary.getInstance("c").getFunction("setlocale").invokePointer(arrayOf<Any>(1, "C"))
++            // LC_NUMERIC is 1 in Linux's C library and 4 in the Mac's.
++            NativeLibrary.getInstance("c").getFunction("setlocale").invokePointer(arrayOf<Any>(if (Os.mac) 4 else 1, "C"))
++        }
++
++        /** The Mac builds of mpv differ in the file's name, so it is taken by its full path. */
++        private fun macLibrary(): String {
++            val names = listOf("libmpv.2.dylib", "libmpv.dylib")
++            val folder = folder(*names.toTypedArray()) ?: throw UnsatisfiedLinkError("libmpv is missing from the app")
++            preload(folder)
++            return names.map { File(folder, it) }.first { it.isFile }.absolutePath
++        }
++
++        /**
++         * Loads mpv's other libraries first, so it finds them already there. A library that needs one that is
++         * not loaded yet gets another turn.
++         */
++        private fun preload(folder: File) {
++            var left = folder.listFiles { file -> file.name.endsWith(".dylib") && !file.name.startsWith("libmpv") }.orEmpty().toList()
++            while (left.isNotEmpty()) {
++                val failed = left.filter { runCatching { NativeLibrary.getInstance(it.absolutePath) }.isFailure }
++                if (failed.size == left.size) return
++                left = failed
++            }
+         }
+ 
+         /** TIGGZTV_MPV names the folder in a test; an installed app has it beside the program. */
+-        private fun folder(): File? = sequenceOf(
+-            System.getenv("TIGGZTV_MPV"),
+-            System.getProperty("compose.application.resources.dir"),
+-            System.getProperty("user.dir")?.let { "$it${File.separator}mpv" },
+-        ).filterNotNull().map(::File).firstOrNull { File(it, "libmpv-2.dll").isFile }
++        private fun folder(vararg names: String): File? {
++            val resources = System.getProperty("compose.application.resources.dir")
++            return sequenceOf(
++                System.getenv("TIGGZTV_MPV"),
++                resources,
++                resources?.let { "$it${File.separator}mpv" },
++                System.getProperty("user.dir")?.let { "$it${File.separator}mpv" },
++            ).filterNotNull().map(::File).firstOrNull { folder -> names.any { File(folder, it).isFile } }
++        }
+     }
+ }
+diff --git a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
+index f0371ea..6869daf 100644
+--- a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
++++ b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
+@@ -36,7 +36,14 @@ internal class Mpv(private val listener: Listener) {
+         fun failed(reason: String)
+     }
+ 
+-    private val lib = LibMpv.library ?: throw IllegalStateException(if (tigz.desktop.Os.linux) "The video engine is missing: install the package libmpv2" else "The video engine (libmpv-2.dll) is missing", LibMpv.failure)
++    private val lib = LibMpv.library ?: throw IllegalStateException(
++        when {
++            tigz.desktop.Os.linux -> "The video engine is missing: install the package libmpv2"
++            tigz.desktop.Os.mac -> "The video engine (libmpv) is missing"
++            else -> "The video engine (libmpv-2.dll) is missing"
++        },
++        LibMpv.failure,
++    )
+     private val handle: Pointer = lib.mpv_create() ?: error("The video engine did not start")
+     private val gate = ReentrantReadWriteLock()
+     @Volatile private var closed = false
+diff --git a/desktopApp/shim/src/main/java/android/os/SystemProperties.java b/desktopApp/shim/src/main/java/android/os/SystemProperties.java
+index db4e836..6a651ff 100644
+--- a/desktopApp/shim/src/main/java/android/os/SystemProperties.java
++++ b/desktopApp/shim/src/main/java/android/os/SystemProperties.java
+@@ -12,7 +12,7 @@ public class SystemProperties {
+             Map.entry("ro.build.version.release", "11"),
+             Map.entry("ro.build.version.release_or_codename", "11"),
+             Map.entry("ro.build.version.codename", "REL"),
+-            Map.entry("ro.product.model", tigz.desktop.Os.getName() + " PC"),
++            Map.entry("ro.product.model", tigz.desktop.Os.getModel()),
+             Map.entry("ro.product.manufacturer", tigz.desktop.Os.getName()),
+             Map.entry("ro.product.brand", tigz.desktop.Os.getName()),
+             Map.entry("ro.product.device", tigz.desktop.Os.getName().toLowerCase(java.util.Locale.ROOT)),
+diff --git a/desktopApp/shim/src/main/java/android/provider/Settings.java b/desktopApp/shim/src/main/java/android/provider/Settings.java
+index 345ba77..4d15972 100644
+--- a/desktopApp/shim/src/main/java/android/provider/Settings.java
++++ b/desktopApp/shim/src/main/java/android/provider/Settings.java
+@@ -45,7 +45,7 @@ public final class Settings {
+                         pc = null;
+                     }
+                 }
+-                return pc == null || pc.isEmpty() ? tigz.desktop.Os.getName() + " PC" : pc;
++                return pc == null || pc.isEmpty() ? tigz.desktop.Os.getModel() : pc;
+             }
+             return null;
+         }
+diff --git a/desktopApp/shim/src/main/kotlin/androidx/security/crypto/Crypto.kt b/desktopApp/shim/src/main/kotlin/androidx/security/crypto/Crypto.kt
+index 6beb072..c5ea47f 100644
+--- a/desktopApp/shim/src/main/kotlin/androidx/security/crypto/Crypto.kt
++++ b/desktopApp/shim/src/main/kotlin/androidx/security/crypto/Crypto.kt
+@@ -13,7 +13,7 @@ import javax.crypto.Cipher
+ import javax.crypto.spec.GCMParameterSpec
+ import javax.crypto.spec.SecretKeySpec
+ 
+-/** Windows keeps the key: only this Windows user on this PC can open the file. Linux: see [LinuxSeal]. */
++/** Windows keeps the key: only this Windows user on this PC can open the file. Linux and macOS: see [FileSeal]. */
+ class MasterKey private constructor() {
+     enum class KeyScheme { AES256_GCM }
+ 
+@@ -40,18 +40,19 @@ object EncryptedSharedPreferences {
+         opened.getOrPut(fileName) {
+             FilePreferences(
+                 File(context.dataDir, "secure/$fileName.bin"),
+-                seal = if (Os.linux) LinuxSeal(context.dataDir)::seal else { bytes -> Crypt32Util.cryptProtectData(bytes) },
+-                open = if (Os.linux) LinuxSeal(context.dataDir)::open else { bytes -> Crypt32Util.cryptUnprotectData(bytes) },
++                seal = if (!Os.windows) FileSeal(context.dataDir)::seal else { bytes -> Crypt32Util.cryptProtectData(bytes) },
++                open = if (!Os.windows) FileSeal(context.dataDir)::open else { bytes -> Crypt32Util.cryptUnprotectData(bytes) },
+             )
+         }
+     }
+ }
+ 
+ /**
+- * Linux has no key store that every desktop has, so the key is a file that only this user can read. It keeps
+- * sign-ins away from other users of the PC, not from a program that runs as this user.
++ * The key is a file that only this user can read. It keeps sign-ins away from other users of the computer,
++ * not from a program that runs as this user. Linux has no key store that every desktop has. The Mac's
++ * keychain would ask for the password again after each update of an app without Apple's signature.
+  */
+-private class LinuxSeal(private val folder: File) {
++private class FileSeal(private val folder: File) {
+     private val key: SecretKeySpec by lazy { SecretKeySpec(keyBytes(folder), "AES") }
+ 
+     fun seal(plain: ByteArray): ByteArray {
+diff --git a/desktopApp/shim/src/main/kotlin/tigz/desktop/Activities.kt b/desktopApp/shim/src/main/kotlin/tigz/desktop/Activities.kt
+index f594b8b..5a38dcf 100644
+--- a/desktopApp/shim/src/main/kotlin/tigz/desktop/Activities.kt
++++ b/desktopApp/shim/src/main/kotlin/tigz/desktop/Activities.kt
+@@ -151,7 +151,11 @@ object Activities {
+         val file = intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)?.let(Files::of)
+         when {
+             file != null -> {
+-                if (Os.linux) Os.start("xdg-open", file.absoluteFile.parent) else ProcessBuilder("explorer.exe", "/select,", file.path).start()
++                when {
++                    Os.linux -> Os.start("xdg-open", file.absoluteFile.parent)
++                    Os.mac -> Os.start("/usr/bin/open", "-R", file.absolutePath)
++                    else -> ProcessBuilder("explorer.exe", "/select,", file.path).start()
++                }
+                 Desktop.message.value = Desktop.Message("The file is in this folder", false)
+             }
+             text != null -> {
+@@ -175,6 +179,7 @@ object Activities {
+         if (wanted == isAwake) return
+         isAwake = wanted
+         if (Os.linux) return LinuxAwake.set(wanted)
++        if (Os.mac) return MacAwake.set(wanted)
+         runCatching {
+             Kernel32.INSTANCE.SetThreadExecutionState(
+                 WinBase.ES_CONTINUOUS or if (wanted) WinBase.ES_DISPLAY_REQUIRED or WinBase.ES_SYSTEM_REQUIRED else 0,
+diff --git a/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopContext.kt b/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopContext.kt
+index 71d2b7a..7513e41 100644
+--- a/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopContext.kt
++++ b/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopContext.kt
+@@ -22,12 +22,14 @@ import java.util.concurrent.Executor
+ 
+ /**
+  * Where the app keeps its things: %LOCALAPPDATA%\TiggzTVData on Windows (the program itself installs to
+- * %LOCALAPPDATA%\TiggzTV), ~/.local/share/tiggztv on Linux, or the folder named by TIGGZTV_HOME for a test.
++ * %LOCALAPPDATA%\TiggzTV), ~/.local/share/tiggztv on Linux, ~/Library/Application Support/TiggzTV on a Mac,
++ * or the folder named by TIGGZTV_HOME for a test.
+  */
+ object DesktopFolders {
+     val root: File = (
+         System.getenv("TIGGZTV_HOME")?.let(::File)
+-            ?: if (Os.linux) linux() else File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"), "TiggzTVData")
++            ?: if (Os.mac) File(System.getProperty("user.home"), "Library/Application Support/TiggzTV")
++            else if (Os.linux) linux() else File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"), "TiggzTVData")
+         ).also { it.mkdirs() }
+ 
+     private fun linux(): File = File(
+diff --git a/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopFace.kt b/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopFace.kt
+index 6f4a707..2ecbabe 100644
+--- a/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopFace.kt
++++ b/desktopApp/shim/src/main/kotlin/tigz/desktop/DesktopFace.kt
+@@ -9,7 +9,7 @@ import javax.imageio.ImageIO
+ 
+ /**
+  * The name and picture of the app on a PC: the shortcut on Windows, the menu
+- * entry on Linux, and the window. Any words and any picture work here.
++ * entry on Linux, the Dock on a Mac, and the window. Any words and any picture work here.
+  */
+ object DesktopFace {
+     /** [picture] is one of [READY], [OWN], or [STANDARD] for the app's own icon. */
+@@ -59,7 +59,8 @@ object DesktopFace {
+     /** Saves the choice and changes the shortcuts. Returns what went wrong, or null. Starts a program, so not on the window's thread. */
+     fun apply(wanted: Face): String? {
+         val face = wanted.copy(name = clean(wanted.name))
+-        val problem = runCatching { if (Os.linux) linux(face) else windows(face) }
++        // A Mac app cannot rename itself in Finder: the window and the Dock take the choice (Main.kt).
++        val problem = runCatching { if (Os.mac) null else if (Os.linux) linux(face) else windows(face) }
+             .getOrElse { "The shortcut could not be changed: ${it.message}" }
+         if (problem == null) {
+             val saved = Properties()
+diff --git a/desktopApp/shim/src/main/kotlin/tigz/desktop/MacAwake.kt b/desktopApp/shim/src/main/kotlin/tigz/desktop/MacAwake.kt
+new file mode 100644
+index 0000000..a574b8c
+--- /dev/null
++++ b/desktopApp/shim/src/main/kotlin/tigz/desktop/MacAwake.kt
+@@ -0,0 +1,15 @@
++package tigz.desktop
++
++/**
++ * Keeps a Mac's screen on while a video plays, with the system's own "caffeinate". It watches this program
++ * ("-w"), so nothing stays behind after a crash.
++ */
++internal object MacAwake {
++    private var holder: Process? = null
++
++    @Synchronized
++    fun set(on: Boolean) {
++        holder?.destroy()
++        holder = if (on) Os.start("/usr/bin/caffeinate", "-d", "-i", "-w", ProcessHandle.current().pid().toString()) else null
++    }
++}
+diff --git a/desktopApp/shim/src/main/kotlin/tigz/desktop/Os.kt b/desktopApp/shim/src/main/kotlin/tigz/desktop/Os.kt
+index 4fc01b3..766372a 100644
+--- a/desktopApp/shim/src/main/kotlin/tigz/desktop/Os.kt
++++ b/desktopApp/shim/src/main/kotlin/tigz/desktop/Os.kt
+@@ -1,13 +1,23 @@
+ package tigz.desktop
+ 
+-/** The few places where Linux differs from Windows ask here. */
++/** The few places where Linux and macOS differ from Windows ask here. */
+ object Os {
+     @JvmStatic
+     val linux: Boolean = System.getProperty("os.name", "").startsWith("Linux")
+ 
++    @JvmStatic
++    val mac: Boolean = System.getProperty("os.name", "").startsWith("Mac")
++
++    @JvmStatic
++    val windows: Boolean = !linux && !mac
++
+     /** The name of the system, as the app tells it to the server. */
+     @JvmStatic
+-    val name: String = if (linux) "Linux" else "Windows"
++    val name: String = if (linux) "Linux" else if (mac) "Mac" else "Windows"
++
++    /** What the computer is called when it has no name of its own. */
++    @JvmStatic
++    val model: String = if (mac) "Mac" else "$name PC"
+ 
+     /** Starts a program of the system; false when it is not there. Its output is thrown away. */
+     fun start(vararg words: String): Process? = runCatching {

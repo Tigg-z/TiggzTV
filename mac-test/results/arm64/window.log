@@ -1,0 +1,25 @@
+17:12:07.840 I/TiggzTV: Start: program code runs after 518 ms
+17:12:09.963 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
+17:12:09.964 I/AppWorkerFactory: AppWorkerFactory constructed
+17:12:09.964 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
+17:12:09.988 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
+17:12:09.988 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
+17:12:10.004 I/LocalRouteStarter: local route not in use
+17:12:10.595 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+17:12:10.595 I/AppWorkerFactory: Building SyncWorker via Koin
+17:12:10.645 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
+17:12:10.656 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+17:12:10.659 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
+17:12:10.659 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
+17:12:10.660 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
+17:12:10.661 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
+17:12:10.828 I/AppLifecycle: app lifecycle changed
+17:12:10.902 I/TiggzTV: Start: app made after 3611 ms
+17:12:10.904 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+17:12:10.904 I/AppWorkerFactory: Building SyncWorker via Koin
+17:12:10.904 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+17:12:12.228 I/TiggzTV: Start: first picture of the window after 4937 ms
+17:12:12.699 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
+17:12:12.699 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
+17:12:12.702 I/ServerDiscovery: Server discovery started
+17:12:13.040 I/AppLifecycle: app lifecycle changed

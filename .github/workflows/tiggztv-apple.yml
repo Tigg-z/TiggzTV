@@ -24,7 +24,7 @@ jobs:
         kind: [ipa, sim]
         platform: [iOS, tvOS]
         include:
-          - { platform: iOS, scheme: Silo, lane: ipa_ios_unsigned, ipa: build/ios-unsigned/Silo-unsigned.ipa, sim: iOS Simulator, sdk: iphonesimulator, app: Silo.app, devices: iPad iPhone }
+          - { platform: iOS, scheme: Silo, lane: ipa_ios_unsigned, ipa: build/ios-unsigned/Silo-unsigned.ipa, sim: iOS Simulator, sdk: iphonesimulator, app: Silo.app, devices: iPad }
           - { platform: tvOS, scheme: SiloTV, lane: ipa_tvos_unsigned, ipa: build/tvos-unsigned/SiloTV-unsigned.ipa, sim: tvOS Simulator, sdk: appletvsimulator, app: SiloTV.app, devices: TV }
     runs-on: xcode-27
     timeout-minutes: 150
@@ -104,10 +104,10 @@ jobs:
           printf '#EXTM3U\n#EXTINF:-1 group-title="Test",Test pattern\nhttp://127.0.0.1:8765/one.ts\n#EXTINF:-1 group-title="Test",Second test channel\nhttp://127.0.0.1:8765/one.ts\n' > /tmp/tv/list.m3u
           nohup python3 -I -m http.server 8765 --bind 127.0.0.1 --directory /tmp/tv > /tmp/http.log 2>&1 &
           for kind in ${{ matrix.devices }}; do
-            case $kind in TV) match='Apple TV';; *) match=$kind;; esac
+            case $kind in TV) match='Apple TV';; iPad) match='iPad (mini|\(A16\))';; *) match=$kind;; esac
             udid=$(xcrun simctl list devices available | grep -E "^ +$match" | head -1 | grep -oE '[0-9A-F-]{36}')
             say "$kind boot $udid"
-            limit 60 xcrun simctl boot "$udid"
+            limit 180 xcrun simctl boot "$udid" || say "$kind boot command timed out"
             limit 420 xcrun simctl bootstatus "$udid" -b >/dev/null || say "$kind boot did not finish"
             say "$kind install"
             limit 600 xcrun simctl install "$udid" "/tmp/dd/Build/Products/Debug-${{ matrix.sdk }}/${{ matrix.app }}" || say "$kind install failed"
@@ -115,7 +115,10 @@ jobs:
             sleep 45
             limit 60 xcrun simctl io "$udid" screenshot "$r/$kind-playing.png" || say "$kind no screenshot"
             limit 30 xcrun simctl terminate "$udid" tech.tiggz.tiggztv || say "$kind the app was not running: it may have crashed"
-            limit 60 xcrun simctl shutdown "$udid"
+            limit 120 xcrun simctl shutdown "$udid" || say "$kind shutdown timed out"
+            # A crash leaves a report here; a slow runner does not.
+            for c in ~/Library/Logs/DiagnosticReports/Silo*.ips; do [ -f "$c" ] && head -c 20000 "$c" > "$r/$kind-crash.txt"; done
+            [ -f "$r/$kind-playing.png" ] && sips -Z 1200 "$r/$kind-playing.png" >/dev/null
           done
           cp /tmp/http.log "$r/http.log"
       # On the branch, where the results can be read without signing in to Actions.

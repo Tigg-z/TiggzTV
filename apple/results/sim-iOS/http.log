@@ -1,7 +1,7 @@
-127.0.0.1 - - [30/Dec/2026 20:25:51] "GET /list.m3u HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 20:25:52] "GET /one.ts HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 23:55:54] "GET /list.m3u HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 23:55:56] "GET /one.ts HTTP/1.1" 200 -
 ----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 50299)
+Exception occurred during processing of request from ('127.0.0.1', 49755)
 Traceback (most recent call last):
   File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
     self.finish_request(request, client_address)
@@ -37,5 +37,5 @@ Traceback (most recent call last):
   File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
     self._sock.sendall(b)
     ~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 54] Connection reset by peer
+BrokenPipeError: [Errno 32] Broken pipe
 ----------------------------------------

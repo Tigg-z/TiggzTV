@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiggzTV known issues</title>
+<style>
+  body { margin: 0; background: #111315; color: #f4f5f6; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 6px; } h2 { font-size: 20px; margin: 32px 0 8px; }
+  p, li, td, th { color: #c9ced3; }
+  a { color: #9fd3ff; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 9px 8px; border-top: 1px solid #2b2f33; }
+  th { color: #f4f5f6; }
+  small { color: #8d9399; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Known issues</h1>
+  <p>TiggzTV is new, and you help to test it. Look here first. If your fault is not in the list,
+  <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">report it</a> with your device, its system version and what you did
+  (GitHub account). Never post logins, keys or playlist links.</p>
+  <p><small>Last changed: 30 December 2026. About version 95. Planned versions can move.</small></p>
+
+  <h2>Broken or wrong</h2>
+  <table>
+    <tr><th>App</th><th>What happens</th><th>State</th></tr>
+    <tr><td>Windows</td><td>Moving things in a video can show bands.</td><td>Fix written, planned for 95.1. Not yet confirmed on a real show.</td></tr>
+    <tr><td>Windows</td><td>A film that the server must convert can take more than 10 seconds to start.</td><td>Partly improved. Part of the wait is the server.</td></tr>
+    <tr><td>All apps of 94 and 95</td><td>The update page can call version 95.1 "version 9501".</td><td>The number looks odd, the update is right. Planned for 95.1.</td></tr>
+  </table>
+
+  <h2>Being worked on</h2>
+  <table>
+    <tr><th>What</th><th>Planned for</th></tr>
+    <tr><td>Updates that install by themselves (Android 12 or newer, Windows, Mac)</td><td>96</td></tr>
+    <tr><td>Test versions for Linux, Mac, Samsung, LG and Fire TV with Vega OS</td><td>96</td></tr>
+    <tr><td>iPhone, iPad and Apple TV</td><td>Early work, no version number yet</td></tr>
+  </table>
+
+  <h2>Not tested yet: please try these</h2>
+  <p>"Not tested" means that nobody has tried it on a real device. It may work, or not.</p>
+  <table>
+    <tr><th>App</th><th>What to try</th></tr>
+    <tr><td>Phone and tablet</td><td>Everything new in 95: your own Home rows, profiles, the same watch progress on several servers, Watch together, Trakt.</td></tr>
+    <tr><td>Android TV</td><td>The same, and the phone as remote: pairing, arrows, typing, "Play on TV". The download code for the TV app.</td></tr>
+    <tr><td>Windows</td><td>The installer and updates on other PCs, Live TV, several servers, sound formats such as Dolby and DTS.</td></tr>
+    <tr><td>With Plex</td><td>Watching away from home, and Plex Home profiles.</td></tr>
+  </table>
+
+  <h2>How it is meant to work</h2>
+  <ul>
+    <li>Downloads work from your main server only.</li>
+    <li>New-episode messages need a Silo server.</li>
+    <li>Watch together does not include Live TV.</li>
+    <li>Windows shows a warning at install, because the app has no paid certificate.</li>
+  </ul>
+
+  <p><a href="./">Back to the download page</a></p>
+</main>
+</body>
+</html>

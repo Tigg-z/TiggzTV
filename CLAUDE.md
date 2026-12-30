@@ -175,6 +175,8 @@ film that runs.
 
 ### If something does not work
 
+First check the known issues: <https://tigg-z.github.io/TiggzTV/known-issues.html>
+
 | Problem | Try this |
 |---|---|
 | "App not installed" | Remove an older TiggzTV first, then install again. |

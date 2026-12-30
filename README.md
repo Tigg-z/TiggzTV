@@ -232,6 +232,8 @@ film that runs.
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
 | Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
 
+**Testing it for us?** Look at the [known issues](https://tigg-z.github.io/TiggzTV/known-issues.html) first: what is broken, what is being worked on and what nobody has tried yet.
+
 Problems and ideas can be [posted here](https://github.com/Tigg-z/TiggzTV/issues/new/choose) with a GitHub account. Never post logins, keys or playlist links.
 
 ## Your data

@@ -14,21 +14,22 @@ jobs:
     env:
       NONINTERACTIVE: "true"
       SKIP_VVD_INSTALL: "true"
+      VEGA_SDK_VERSION: "2.0.15159"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install what the SDK needs
+      # The same lines as the "vega" job of the app's own build.
+      - name: Install the Vega SDK
         run: |
           sudo add-apt-repository -y ppa:deadsnakes/ppa
           sudo apt-get update -q
           sudo apt-get install -y -q jq lz4 build-essential libpython3.8-dev
-      - name: Install the Vega SDK
+          curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash | grep -v 'Installing \['
+      - name: Note the version
         run: |
           mkdir -p "$RUNNER_TEMP/results"
-          curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash 2>&1 | grep -v 'Installing \[' | tee "$RUNNER_TEMP/results/install.log" || true
-          "$HOME/vega/bin/vega" sdk list-remote 2>&1 | tee "$RUNNER_TEMP/results/sdks.log"
-          "$HOME/vega/bin/vega" sdk list 2>&1 | tee -a "$RUNNER_TEMP/results/sdks.log" || true
+          "$HOME/vega/bin/vega" sdk list-remote | grep INSTALLED | tee "$RUNNER_TEMP/results/sdks.log"
       - name: Build
         run: |
           export PATH="$HOME/vega/bin:$PATH"

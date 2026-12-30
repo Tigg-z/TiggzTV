@@ -14,7 +14,6 @@ jobs:
     env:
       NONINTERACTIVE: "true"
       SKIP_VVD_INSTALL: "true"
-      VEGA_SDK_VERSION: "0.24.9311"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,11 +24,14 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q jq lz4 build-essential libpython3.8-dev
       - name: Install the Vega SDK
-        run: curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash 2>&1 | grep -v 'Installing \[' | tee "$RUNNER_TEMP/results/install.log" || true
+          "$HOME/vega/bin/vega" sdk list-remote 2>&1 | tee "$RUNNER_TEMP/results/sdks.log"
+          "$HOME/vega/bin/vega" sdk list 2>&1 | tee -a "$RUNNER_TEMP/results/sdks.log" || true
       - name: Build
         run: |
           export PATH="$HOME/vega/bin:$PATH"
-          mkdir -p "$RUNNER_TEMP/results"
           bash vega/build.sh "$RUNNER_TEMP/results" 2>&1 | tee "$RUNNER_TEMP/results/build.log"
           exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

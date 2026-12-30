@@ -1,12 +1,11 @@
-19:27:13 start
-19:27:19 building
-19:40:13 built
-19:41:16 test stream made
-19:41:20 iPhone boot 60A4A74A-640F-4600-ABC5-2D85354622DE
-19:43:08 iPhone install
-19:46:45 iPhone install failed
-19:49:15 iPad boot 2A4C13B2-DA79-4D93-9813-EFC7026E7A8C
-19:52:09 iPad install
-19:57:50 iPad install failed
-19:59:38 iPad launch failed
-20:00:28 job failure, run 3
+20:02:40 start
+20:02:45 building
+20:17:44 built
+20:18:48 test stream made
+20:18:51 iPhone boot 60A4A74A-640F-4600-ABC5-2D85354622DE
+20:20:09 iPhone install
+20:27:32 iPad boot 2A4C13B2-DA79-4D93-9813-EFC7026E7A8C
+20:29:25 iPad install
+20:35:58 iPad launch failed
+20:36:53 iPad the app was not running: it may have crashed
+20:37:01 job success, run 4

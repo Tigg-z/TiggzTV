@@ -1,67 +1,21 @@
 Active SDK Version: 2.0.15159
 Vega CLI Version: 1.4.10
 
-Available templates:
-
-helloWorld:	Use this project template to create a new app (targets RN v0.83)
-helloWorld-rn72:	Use this project template to create a new app (targets RN v0.72)
-basic-turbo-module:	An example Turbo Module that includes stubs for calling your own native logic.
-idl-turbo-module:	An example Turbo Module that uses native OS APIs defined in IDL
-vegaWebview:	A webview template for Vega applications
-OS Version: target=2.0, min=2.0 (template defaults)
-Success! Here are some common commands to try:
-* to build Native artifacts, run "vega build"
-* to build React Native for Vega app, run "npm install && npx react-native build-vega" or similar commands depending on your Package Manager of choice
-* to install and launch app, run "vega run-app <packageFile e.g. sampleapp.vpkg>"
-* to see more commands, run "vega --help"
-* to see more projects you can generate by template, run "vega project list-templates"
+  2.0.15159 [LATEST] [INSTALLED] [DEFAULT]
 npm warn deprecated @babel/plugin-proposal-optional-catch-binding@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead.
 npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
-npm warn deprecated @babel/plugin-proposal-async-generator-functions@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead.
 npm warn deprecated @babel/plugin-proposal-object-rest-spread@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead.
+npm warn deprecated @babel/plugin-proposal-async-generator-functions@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead.
 npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
 npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
 npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
 npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 npm warn deprecated metro-react-native-babel-preset@0.76.9: Use @react-native/babel-preset instead
 npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
-npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
 
-added 1128 packages, and audited 1129 packages in 1m
-
-196 packages are looking for funding
-  run `npm fund` for details
-
-20 vulnerabilities (6 low, 3 moderate, 11 high)
-
-To address issues that do not require attention, run:
-  npm audit fix
-
-To address all issues, run:
-  npm audit fix --force
-
-Run `npm audit` for details.
-{
-  "clean": "rm -rf node_modules buildinfo.json dist build",
-  "start": "react-native start",
-  "test": "jest --colors ",
-  "test:snapshot": "jest --colors --updateSnapshot",
-  "lint": "eslint src test --ext .ts,.tsx",
-  "lint:fix": "eslint src test --ext .ts,.tsx --fix",
-  "build:release": "react-native build-vega --build-type Release",
-  "build:debug": "react-native build-vega --build-type Debug",
-  "build:app": "npm-run-all build:release",
-  "build": "npm-run-all build:release",
-  "release": "npm-run-all lint test build:app"
-}
-
-> @amazon-devices/tiggztv@0.0.1 build:app
-> npm-run-all build:release
-
+added 766 packages in 18s
 
 > @amazon-devices/tiggztv@0.0.1 build:release
 > react-native build-vega --build-type Release
@@ -89,10 +43,10 @@ Run `npm audit` for details.
               Fast - Scalable - Integrated
 
 
-Getting Dependencies from System Modules: /tmp/tmp.9wzxoBpK3X/app/node_modules/@amazon-devices/react-native-kepler/SystemModules/amzn__react-native-kepler-4.modules.txt
-Getting Dependencies from System Modules: /tmp/tmp.9wzxoBpK3X/app/node_modules/@amazon-devices/webview/SystemModules/amzn__webview-4.modules.txt
-LOG:Writing bundle output to: /tmp/tmp.9wzxoBpK3X/app/build/lib/rn-bundles/Release/index.bundle
-LOG:Writing sourcemap output to: /tmp/tmp.9wzxoBpK3X/app/build/debugging/Release/srcmap/index.bundle.map
+Getting Dependencies from System Modules: /tmp/tmp.S2IVaTe5wO/node_modules/@amazon-devices/react-native-kepler/SystemModules/amzn__react-native-kepler-4.modules.txt
+Getting Dependencies from System Modules: /tmp/tmp.S2IVaTe5wO/node_modules/@amazon-devices/webview/SystemModules/amzn__webview-4.modules.txt
+LOG:Writing bundle output to: /tmp/tmp.S2IVaTe5wO/build/lib/rn-bundles/Release/index.bundle
+LOG:Writing sourcemap output to: /tmp/tmp.S2IVaTe5wO/build/debugging/Release/srcmap/index.bundle.map
 LOG:Done writing sourcemap output
 LOG:Done writing bundle output
 [36m[1minfo[22m[39m [0mCompleted building JS bundle and sourcemap for index.js[0m
@@ -106,12 +60,10 @@ OS configuration resolved from package.json: ["vega"]
 Architectures resolved from package.json: ["armv7","x86_64","aarch64"]
 🔧 Resolved OS-version compatibility for 2 managed dependencies
 Module contract: 2 dependency needs, 0 wants (written to app staging via kepler-library-manifest.json).
-validating '/tmp/tmp.9wzxoBpK3X/app/manifest.kepler-validation-5051-bb9be9811135879e3d892ccc.toml' ...
+validating '/tmp/tmp.S2IVaTe5wO/manifest.kepler-validation-4845-aadb87ba3828a9e68c7ee86c.toml' ...
 analyzing manifest.toml ...
 manifest.toml is valid
 manifest validation found 0 errors
-manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
-  help: Define icon to help users recognize your application
 
 done.
 
@@ -129,32 +81,30 @@ Running at most 2 threads in parallel
 
 [native-build] Could not compare package-lock.json, continuing to autolink
 [native-build] Perform autolinking on 1 qualified npm packages
-[native-build] cp: no such file or directory: /tmp/tmp.9wzxoBpK3X/app/build/lib/rn-bundles/Release/assets/*
-[native-build] [2m2026-12-30T17:17:28.898741Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/aarch64/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:28.899061Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
+[native-build] cp: no such file or directory: /tmp/tmp.S2IVaTe5wO/build/lib/rn-bundles/Release/assets/*
+[native-build] [2m2026-12-30T17:25:22.631471Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.S2IVaTe5wO/build/private/vega/aarch64/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:22.631775Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
 [native-build] 	wants: []
 [native-build] 	needs: ["/com.amazon.kepler.keplerscript_4@IKeplerScript_0", "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0", "/com.amazon.kepler.webview_4@IWebview_4"]
-[native-build] [2m2026-12-30T17:17:28.899076Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/aarch64/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:28.899433Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
-[native-build] Calling vpt with args pack /tmp/tmp.9wzxoBpK3X/app/build/private/vega/aarch64/Release -n @amazon-devices/tiggztv_aarch64 -d /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/aarch64/Release --validate
+[native-build] [2m2026-12-30T17:25:22.631790Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.S2IVaTe5wO/build/private/vega/aarch64/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:22.632086Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
+[native-build] Calling vpt with args pack /tmp/tmp.S2IVaTe5wO/build/private/vega/aarch64/Release -n @amazon-devices/tiggztv_aarch64 -d /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/aarch64/Release --validate
 [native-build] creating vpkg ...
 [native-build] analyzing manifest.toml ...
 [native-build] manifest.toml is valid
 [native-build] manifest validation found 0 errors
-[native-build] manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
-[native-build]   help: Define icon to help users recognize your application
 [native-build] 
 [native-build] staging package artifacts ...
 [native-build] generating meta-info ...
 [native-build] archiving ...
-[native-build] created: /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/aarch64/Release/@amazon-devices/tiggztv_aarch64.vpkg
+[native-build] created: /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/aarch64/Release/@amazon-devices/tiggztv_aarch64.vpkg
 [native-build] done.
 [native-build] {
-[native-build]   "title": "Basic UI React Native Application for project tiggztv",
+[native-build]   "title": "TiggzTV",
 [native-build]   "id": "tech.tiggz.tiggztv",
-[native-build]   "version": "0.1.0",
-[native-build]   "build_number": 1,
-[native-build]   "size": 66303,
+[native-build]   "version": "0.3.0",
+[native-build]   "build_number": 96,
+[native-build]   "size": 860623,
 [native-build]   "os_version_registry": {
 [native-build]     "contract_package_version": "1.0.4482.0",
 [native-build]     "os_versions": [
@@ -165,32 +115,30 @@ Running at most 2 threads in parallel
 [native-build] }
 [native-build] Could not compare package-lock.json, continuing to autolink
 [native-build] Perform autolinking on 1 qualified npm packages
-[native-build] cp: no such file or directory: /tmp/tmp.9wzxoBpK3X/app/build/lib/rn-bundles/Release/assets/*
-[native-build] [2m2026-12-30T17:17:29.492447Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/armv7/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:29.492763Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
+[native-build] cp: no such file or directory: /tmp/tmp.S2IVaTe5wO/build/lib/rn-bundles/Release/assets/*
+[native-build] [2m2026-12-30T17:25:23.308407Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.S2IVaTe5wO/build/private/vega/armv7/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:23.308708Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
 [native-build] 	wants: []
 [native-build] 	needs: ["/com.amazon.kepler.keplerscript_4@IKeplerScript_0", "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0", "/com.amazon.kepler.webview_4@IWebview_4"]
-[native-build] [2m2026-12-30T17:17:29.492779Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/armv7/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:29.493098Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
-[native-build] Calling vpt with args pack /tmp/tmp.9wzxoBpK3X/app/build/private/vega/armv7/Release -n @amazon-devices/tiggztv_armv7 -d /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/armv7/Release --validate
+[native-build] [2m2026-12-30T17:25:23.308724Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.S2IVaTe5wO/build/private/vega/armv7/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:23.309023Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
+[native-build] Calling vpt with args pack /tmp/tmp.S2IVaTe5wO/build/private/vega/armv7/Release -n @amazon-devices/tiggztv_armv7 -d /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/armv7/Release --validate
 [native-build] creating vpkg ...
 [native-build] analyzing manifest.toml ...
 [native-build] manifest.toml is valid
 [native-build] manifest validation found 0 errors
-[native-build] manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
-[native-build]   help: Define icon to help users recognize your application
 [native-build] 
 [native-build] staging package artifacts ...
 [native-build] generating meta-info ...
 [native-build] archiving ...
-[native-build] created: /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/armv7/Release/@amazon-devices/tiggztv_armv7.vpkg
+[native-build] created: /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/armv7/Release/@amazon-devices/tiggztv_armv7.vpkg
 [native-build] done.
 [native-build] {
-[native-build]   "title": "Basic UI React Native Application for project tiggztv",
+[native-build]   "title": "TiggzTV",
 [native-build]   "id": "tech.tiggz.tiggztv",
-[native-build]   "version": "0.1.0",
-[native-build]   "build_number": 1,
-[native-build]   "size": 66303,
+[native-build]   "version": "0.3.0",
+[native-build]   "build_number": 96,
+[native-build]   "size": 860623,
 [native-build]   "os_version_registry": {
 [native-build]     "contract_package_version": "1.0.4482.0",
 [native-build]     "os_versions": [
@@ -201,32 +149,30 @@ Running at most 2 threads in parallel
 [native-build] }
 [native-build] Could not compare package-lock.json, continuing to autolink
 [native-build] Perform autolinking on 1 qualified npm packages
-[native-build] cp: no such file or directory: /tmp/tmp.9wzxoBpK3X/app/build/lib/rn-bundles/Release/assets/*
-[native-build] [2m2026-12-30T17:17:30.699166Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/x86_64/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:30.699490Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
+[native-build] cp: no such file or directory: /tmp/tmp.S2IVaTe5wO/build/lib/rn-bundles/Release/assets/*
+[native-build] [2m2026-12-30T17:25:23.963007Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Checking manifest at: /tmp/tmp.S2IVaTe5wO/build/private/vega/x86_64/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:23.963344Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper::modify[0m[2m:[0m Found dependencies to add to the manifest: 
 [native-build] 	wants: []
 [native-build] 	needs: ["/com.amazon.kepler.keplerscript_4@IKeplerScript_0", "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0", "/com.amazon.kepler.webview_4@IWebview_4"]
-[native-build] [2m2026-12-30T17:17:30.699506Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.9wzxoBpK3X/app/build/private/vega/x86_64/Release/manifest.toml
-[native-build] [2m2026-12-30T17:17:30.699826Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
-[native-build] Calling vpt with args pack /tmp/tmp.9wzxoBpK3X/app/build/private/vega/x86_64/Release -n @amazon-devices/tiggztv_x86_64 -d /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/x86_64/Release --validate
+[native-build] [2m2026-12-30T17:25:23.963360Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Writing new manifest to: /tmp/tmp.S2IVaTe5wO/build/private/vega/x86_64/Release/manifest.toml
+[native-build] [2m2026-12-30T17:25:23.963647Z[0m [32m INFO[0m [2mamzn_kepler_manifest_module_remapper[0m[2m:[0m Manifest remapping complete
+[native-build] Calling vpt with args pack /tmp/tmp.S2IVaTe5wO/build/private/vega/x86_64/Release -n @amazon-devices/tiggztv_x86_64 -d /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/x86_64/Release --validate
 [native-build] creating vpkg ...
 [native-build] analyzing manifest.toml ...
 [native-build] manifest.toml is valid
 [native-build] manifest validation found 0 errors
-[native-build] manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
-[native-build]   help: Define icon to help users recognize your application
 [native-build] 
 [native-build] staging package artifacts ...
 [native-build] generating meta-info ...
 [native-build] archiving ...
-[native-build] created: /tmp/tmp.9wzxoBpK3X/app/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/x86_64/Release/@amazon-devices/tiggztv_x86_64.vpkg
+[native-build] created: /tmp/tmp.S2IVaTe5wO/build/private/kepler/@amazon-devices/tiggztv/0.1/vega/x86_64/Release/@amazon-devices/tiggztv_x86_64.vpkg
 [native-build] done.
 [native-build] {
-[native-build]   "title": "Basic UI React Native Application for project tiggztv",
+[native-build]   "title": "TiggzTV",
 [native-build]   "id": "tech.tiggz.tiggztv",
-[native-build]   "version": "0.1.0",
-[native-build]   "build_number": 1,
-[native-build]   "size": 66303,
+[native-build]   "version": "0.3.0",
+[native-build]   "build_number": 96,
+[native-build]   "size": 860623,
 [native-build]   "os_version_registry": {
 [native-build]     "contract_package_version": "1.0.4482.0",
 [native-build]     "os_versions": [
@@ -237,9 +183,34 @@ Running at most 2 threads in parallel
 [native-build] }
 [native-build] vega vtbuild exited with code 0
 [36m[1minfo[22m[39m [0mbuild-vega completed[0m
--rw-r--r-- 1 runner runner 27779 Dec 30 17:17 build/aarch64-release/tiggztv_aarch64.vpkg
--rw-r--r-- 1 runner runner 27887 Dec 30 17:17 build/armv7-release/tiggztv_armv7.vpkg
--rw-r--r-- 1 runner runner 27779 Dec 30 17:17 build/private/kepler/@amazon-devices/tiggztv/0.1/vega/aarch64/Release/@amazon-devices/tiggztv_aarch64.vpkg
--rw-r--r-- 1 runner runner 27887 Dec 30 17:17 build/private/kepler/@amazon-devices/tiggztv/0.1/vega/armv7/Release/@amazon-devices/tiggztv_armv7.vpkg
--rw-r--r-- 1 runner runner 27767 Dec 30 17:17 build/private/kepler/@amazon-devices/tiggztv/0.1/vega/x86_64/Release/@amazon-devices/tiggztv_x86_64.vpkg
--rw-r--r-- 1 runner runner 27767 Dec 30 17:17 build/x86_64-release/tiggztv_x86_64.vpkg
+total 280
+-rw-r--r-- 1 runner runner 260421 Dec 30 17:25 TiggzTV-Vega-96.vpkg
+-rw-r--r-- 1 runner runner  13159 Dec 30 17:25 build.log
+-rw-r--r-- 1 runner runner   2456 Dec 30 17:24 install.log
+-rw-r--r-- 1 runner runner   1584 Dec 30 17:24 sdks.log
+Archive:  /home/runner/work/_temp/results/TiggzTV-Vega-96.vpkg
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of /home/runner/work/_temp/results/TiggzTV-Vega-96.vpkg or
+        /home/runner/work/_temp/results/TiggzTV-Vega-96.vpkg.zip, and cannot find /home/runner/work/_temp/results/TiggzTV-Vega-96.vpkg.ZIP, period.
+assets/kepler-sdk-version
+meta-info/signature/digest
+assets/asset-index.bin
+bundle/index.bundle
+bundle/index.hermes.bundle
+assets/style.css
+assets/index.html
+assets/app.js
+assets/hls.min.js
+assets/vega.js
+assets/raw/keplerscript-app-config.json
+bundle/assets/app.json
+meta-info/build-info.json
+meta-info/signature/digest.json
+assets/icon.png
+assets/image/icon.png
+meta-info/signature/digest.json.sig
+meta-info/signature/digest.sig
+manifest.toml

@@ -1,0 +1,61 @@
+# Makes the Vega (Fire TV) app on a free GitHub machine with Amazon's Vega SDK. Not for main.
+# The app is a download of the run; logs go in vega/results. No logins or server addresses are used.
+name: Vega build
+on:
+  push:
+    branches: [claude/project-thread-vdjgzt]
+    paths: [vega/build.sh, vega/app/**, .github/workflows/vega-test.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NONINTERACTIVE: "true"
+      SKIP_VVD_INSTALL: "true"
+      VEGA_SDK_VERSION: "0.24.9311"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the SDK needs
+        run: |
+          sudo add-apt-repository -y ppa:deadsnakes/ppa
+          sudo apt-get update -q
+          sudo apt-get install -y -q jq lz4 build-essential libpython3.8-dev
+      - name: Install the Vega SDK
+        run: curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash
+      - name: Build
+        run: |
+          export PATH="$HOME/vega/bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/results"
+          bash vega/build.sh "$RUNNER_TEMP/results" 2>&1 | tee "$RUNNER_TEMP/results/build.log"
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: results
+          path: ${{ runner.temp }}/results
+
+  keep:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Keep the logs in this branch
+        run: |
+          rm -rf vega/results
+          gh run download "$GITHUB_RUN_ID" -n results -D vega/results || exit 0
+          rm -f vega/results/*.vpkg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f vega/results
+          git commit -qm "Vega build results" || exit 0
+          git push -q

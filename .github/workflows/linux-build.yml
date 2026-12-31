@@ -1,0 +1,98 @@
+name: TiggzTV for Linux
+
+# Builds the Linux packages from the public source zip of a release. No key or secret is used.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3itomu]
+    paths: ['.github/workflows/linux-build.yml']
+
+permissions:
+  contents: read
+
+env:
+  TAG: v96
+  SOURCE_SHA256: f488b45413a3a1b8ae65eafcbfc7f6c7c2e7290f7d34dd3687b1e832b14953db
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the source of the release
+        run: |
+          curl -sSfL -o source.zip "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/TiggzTV-source.zip"
+          echo "$SOURCE_SHA256  source.zip" | sha256sum -c -
+          unzip -q source.zip
+
+      # Temurin carries its own picture libraries, so the program runs on more distributions.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Build the packages
+        run: |
+          cd TiggzTV
+          chmod +x gradlew desktopApp/package-linux.sh tigztv/number.sh
+          NUMBER=$(tigztv/number.sh | sed -n 's/^NUMBER=//p')
+          test -n "$NUMBER"
+          command -v fakeroot >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq fakeroot; }
+          ./gradlew -p desktopApp --console=plain -PtargetOs=linux -PbuildNumber=$NUMBER :app:linuxLibs
+          desktopApp/package-linux.sh desktopApp/app/build/linux-libs $NUMBER "$GITHUB_WORKSPACE/out"
+          cd "$GITHUB_WORKSPACE/out"
+          mv TiggzTV-Linux-$NUMBER.deb TiggzTV-Linux.deb
+          mv TiggzTV-Linux-$NUMBER.tar.xz TiggzTV-Linux.tar.xz
+          sha256sum TiggzTV-Linux.* | tee SHA256.txt
+          ls -l; dpkg-deb -f TiggzTV-Linux.deb Version Depends
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TiggzTV-Linux
+          path: out/
+          compression-level: 0
+
+      - name: Test on Ubuntu (virtual screen, no sound)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ffmpeg imagemagick ./out/TiggzTV-Linux.deb
+          mkdir -p media shots
+          ffmpeg -v error -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine -t 60 -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac media/t.mp4
+          (cd media && python3 -m http.server 8766 --bind 127.0.0.1 >/dev/null 2>&1) &
+          Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 &
+          sleep 3
+          export DISPLAY=:99 TIGGZTV_QUIET=1
+          run() { # name, program, video
+            export TIGGZTV_HOME=$PWD/home-$1 XDG_CACHE_HOME=$PWD/cache-$1
+            TIGGZTV_PLAY=$3 TIGGZTV_CLOSE_AFTER=25 timeout 90 $2 > $1.out 2>&1 &
+            pid=$!
+            sleep 18; import -window root shots/$1.png
+            wait $pid; code=$?
+            log=$TIGGZTV_HOME/logs/tiggztv.log
+            echo "$1: exit $code"; grep -E "Exception|mpv |Window test ended|file open" $log | head -20
+            test $code = 0 && grep -q "Window test ended" $log
+          }
+          run sign-in tiggztv ""
+          run video tiggztv http://127.0.0.1:8766/t.mp4
+          grep -q "file open" home-video/logs/tiggztv.log
+          mkdir tar && tar -xJf out/TiggzTV-Linux.tar.xz -C tar
+          sudo dpkg -r tiggztv
+          run tar-video tar/tiggztv/bin/tiggztv http://127.0.0.1:8766/t.mp4
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-pictures
+          path: shots/
+
+      - name: Does the package install on Debian 12 and 13
+        run: |
+          for image in debian:12 debian:13; do
+            if docker run --rm -v "$PWD/out:/p:ro" $image sh -c 'apt-get update -qq && apt-get install -y -qq /p/TiggzTV-Linux.deb >/dev/null 2>&1'; then
+              echo "$image: installs" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$image: does NOT install" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done

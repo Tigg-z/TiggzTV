@@ -1,0 +1,13 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+total 406104
+-rw-r--r--  1 runner  staff  207923488 Dec 31 03:40 TiggzTV-Mac-x64.tar.gz
+/Users/runner/work/_temp/Apps/TiggzTV.app/Contents/Info.plist: OK
+/Users/runner/work/_temp/Apps/TiggzTV.app/Contents/runtime/bin/java: Mach-O 64-bit executable x86_64
+/Users/runner/work/_temp/Apps/TiggzTV.app/Contents/runtime/bin/java: Mach-O 64-bit executable x86_64
+sign-in exit 0
+film exit 0
+film played: no
+2201 /Users/runner/work/_temp/Apps/TiggzTV.app/Contents/runtime/bin/java -Xdock:

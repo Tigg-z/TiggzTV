@@ -1,0 +1,27 @@
+03:40:53.812 I/TiggzTV: Start: program code runs after 243 ms
+03:40:55.239 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
+03:40:55.240 I/AppWorkerFactory: AppWorkerFactory constructed
+03:40:55.240 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
+03:40:55.260 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
+03:40:55.261 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
+03:40:55.275 I/LocalRouteStarter: local route not in use
+03:40:55.688 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:40:55.688 I/AppWorkerFactory: Building SyncWorker via Koin
+03:40:55.722 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
+03:40:55.732 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
+03:40:55.732 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
+03:40:55.733 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
+03:40:55.733 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
+03:40:55.739 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:40:55.852 I/AppLifecycle: app lifecycle changed
+03:40:55.885 I/TiggzTV: Start: app made after 2325 ms
+03:40:55.886 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:40:55.886 I/AppWorkerFactory: Building SyncWorker via Koin
+03:40:55.886 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:40:57.030 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
+03:40:57.030 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
+03:40:57.035 I/ServerDiscovery: Server discovery started
+03:40:57.303 I/AppLifecycle: app lifecycle changed
+03:41:06.759 I/TiggzTV: Picture at 10 s saved
+03:41:21.681 I/TiggzTV: Picture at 25 s saved
+03:41:21.684 I/TiggzTV: Pictures: 262 made, middle 16.6 ms, 95 of 100 under 29.114 ms, slowest 107.817 ms, 131 over 16.6 ms, 5 over 33.3 ms

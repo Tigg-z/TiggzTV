@@ -95,7 +95,8 @@ jobs:
           cp "$RUNNER_TEMP/home2/logs/tiggztv.log" "$results/film.log"
           # The run fails when the film did not play.
           played=no
-          grep 'Play test: state 3, playing true' "$results/film.log" | tail -1 | grep -qE 'at [1-9][0-9]* s .*fault null' && played=yes
+          # The log names a state only when it changes, so the last one says how the film ended up.
+          grep 'Play test: state' "$results/film.log" | tail -1 | grep -qE 'state 3, playing true.*fault null' && played=yes
           echo "film played: $played" | tee -a "$results/system.txt"
 
           # 3. Opened the way a double click opens it, with a real window.

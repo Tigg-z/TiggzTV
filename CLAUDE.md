@@ -62,7 +62,7 @@ Only the server account is necessary. You can add the others at any time, or nev
 on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
 
-**Updates**: from version 96, Android 12+ installs a new version after you leave the app, and Windows and Mac when you close it (switch: **Update by itself**). Older Android and Linux ask first. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+**Updates**: from version 96, Android 12+ installs a new version after you leave the app, and Windows when you close it (switch: **Update by itself**). Older Android and Linux ask first. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
 
 ### Windows
 

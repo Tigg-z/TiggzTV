@@ -81,7 +81,7 @@ The PC app is the phone app in a window. It has no home screen widgets, no casti
 
 ### Mac (test version)
 
-Not out yet. When it is, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**. It needs macOS 12 or newer.
+It is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**. It needs macOS 12 or newer.
 
 1. Open the Apple menu, **About This Mac**. "Apple M..." means take `TiggzTV-Mac-arm64.tar.gz`; "Intel" means `TiggzTV-Mac-x64.tar.gz`.
 2. Double-click the downloaded file and drag **TiggzTV** to Applications.
@@ -121,7 +121,7 @@ TiggzTV with the home button or adds rows to the TV's own home screen. Not every
 Hold a card on Home to move its row to the top or to hide it. **Settings, Home layout** has the rest.
 
 **Updates** (from version 96): on Android 12 or newer, a new version installs after you leave the app, never while
-something plays; the first time Android asks. Windows and Mac install it when you close the app. Older Android and Linux ask
+something plays; the first time Android asks. Windows installs it when you close the app. The Mac test version does not update itself yet. Older Android and Linux ask
 you first. You can switch it off with **Update by itself**. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
 
 ## Add the extras

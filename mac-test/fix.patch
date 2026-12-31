@@ -1,0 +1,14 @@
+diff --git a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
+index 4726a62..9b1bad2 100644
+--- a/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
++++ b/desktopApp/app/src/main/kotlin/tigz/windows/mpv/Mpv.kt
+@@ -70,7 +70,8 @@ internal class Mpv(private val listener: Listener) {
+             Log.w(TAG, "mpv does not take the option $name=$value")
+             // An mpv before 0.38 does not know "auto". FFmpeg's own filter does the same there: it joins the
+             // half-pictures of video that says it is interlaced, and hands other video on as it is.
+-            if (name == "deinterlace" && lib.mpv_set_option_string(handle, "vf", OLD_DEINTERLACE) < 0) {
++            // Not on a Mac: the app's FFmpeg has no bwdif, mpv takes the option all the same, and no video starts.
++            if (name == "deinterlace" && !tigz.desktop.Os.mac && lib.mpv_set_option_string(handle, "vf", OLD_DEINTERLACE) < 0) {
+                 Log.w(TAG, "mpv does not take the option vf=$OLD_DEINTERLACE")
+             }
+         }

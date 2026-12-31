@@ -1,57 +1,53 @@
-17:11:37.613 I/TiggzTV: Start: program code runs after 468 ms
-17:11:39.389 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
-17:11:39.391 I/AppWorkerFactory: AppWorkerFactory constructed
-17:11:39.391 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
-17:11:39.438 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
-17:11:39.440 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
-17:11:39.482 I/LocalRouteStarter: local route not in use
-17:11:40.424 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:11:40.424 I/AppWorkerFactory: Building SyncWorker via Koin
-17:11:40.482 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
-17:11:40.529 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
-17:11:40.529 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
-17:11:40.531 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
-17:11:40.531 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
-17:11:40.531 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:11:40.672 I/TiggzTV: Start: app made after 3558 ms
-17:11:40.675 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:11:40.676 I/AppWorkerFactory: Building SyncWorker via Koin
-17:11:40.676 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:11:41.760 I/TiggzTV: Player: open asked
-17:11:42.028 W/VideoCapabilities: Unsupported mime video/wvc1
-17:11:42.031 W/AudioCapabilities: Unsupported mime audio/mpeg-L2
-17:11:42.032 W/AudioCapabilities: Unsupported mime audio/true-hd
-17:11:42.032 W/AudioCapabilities: Unsupported mime audio/alac
-17:11:42.048 I/TiggzTV: Play test: decoders [h264, hevc, av1, vp9, vp8, mpeg2video, mpeg4, vc1], up to 2160p, HDR HdrCapabilities(hdr10=false, hdr10Plus=false, hlg=false, dolbyVisionProfiles=[], dolbyVisionProfileLevels=[])
-17:11:42.059 I/TiggzTV: Play test: state 2, playing false, at 0 s of -9223372036854775 s, loaded to 0 s, picture 0 x 0, tracks , fault null
-17:11:42.071 I/TiggzTV: Player: tracks 
-17:11:42.134 I/TiggzTV: mpv picture 1, 1280 x 800, middle pixel 0
-17:11:43.500 W/TiggzTV: mpv cplayer: Video --vid=1 (h264 1280x720 60.000fps) (2149 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Video --vid=2 (h264 320x184 30.000fps) (246 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Video --vid=3 (h264 512x288 30.000fps) (461 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Video --vid=4 (h264 848x480 60.000fps) (836 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: (+) Video --vid=5 (h264 1920x1080 60.000fps) (6222 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Audio --aid=1 (aac 2ch 44100Hz) (2149 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Audio --aid=2 (aac 2ch 44100Hz) (246 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Audio --aid=3 (aac 2ch 44100Hz) (461 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: Audio --aid=4 (aac 2ch 44100Hz) (836 kbps)
-17:11:43.501 W/TiggzTV: mpv cplayer: (+) Audio --aid=5 (aac 2ch 44100Hz) (6222 kbps)
-17:11:43.502 W/TiggzTV: mpv ffmpeg/video: h264: Failed setup for format videotoolbox_vld: hwaccel initialisation returned error.
-17:11:43.502 W/TiggzTV: mpv cplayer: AO: [null] 44100Hz stereo 2ch floatp
-17:11:43.502 W/TiggzTV: mpv cplayer: VO: [libmpv] 1920x1080 yuv420p
-17:11:43.524 I/TiggzTV: Player: tracks audio:1/1, video:1/1, audio:2/2, video:2/2, audio:3/3, video:3/3, audio:4/4, video:4/4, audio:5/5*, video:5/5*
-17:11:43.526 I/TiggzTV: Player: file open after 1763 ms, 0 subtitle files
-17:11:43.531 I/TiggzTV: Player: first picture after 1769 ms
-17:11:43.670 I/TiggzTV: Play test: state 3, playing true, at 0 s of 634 s, loaded to 7 s, picture 1920 x 1080, tracks audio:1  aac, video:1  h264, audio:2  aac, video:2  h264, audio:3  aac, video:3  h264, audio:4  aac, video:4  h264, audio:5*  aac, video:5*  h264, fault null
-17:11:52.016 I/TiggzTV: mpv picture 51, 1280 x 800, middle pixel ffdedafc
-17:12:01.780 I/TiggzTV: mpv picture 101, 1280 x 800, middle pixel ff237993
-17:12:02.220 W/TiggzTV: mpv cplayer: 
-17:12:02.220 W/TiggzTV: mpv cplayer: Audio/Video desynchronisation detected! Possible reasons include too slow
-17:12:02.221 W/TiggzTV: mpv cplayer: hardware, temporary CPU spikes, broken drivers, and broken files. Audio
-17:12:02.221 W/TiggzTV: mpv cplayer: position will not match to the video (see A-V status field).
-17:12:02.221 W/TiggzTV: mpv cplayer: 
-17:12:02.772 I/TiggzTV: Picture at 20 s saved
-17:12:10.952 I/TiggzTV: mpv picture 151, 1280 x 800, middle pixel ff70709e
-17:12:18.825 I/TiggzTV: mpv picture 201, 1280 x 800, middle pixel ff033437
-17:12:22.651 I/TiggzTV: Picture at 40 s saved
-17:12:22.783 I/TiggzTV: Pictures: 499 made, middle 3.412 ms, 95 of 100 under 10.725 ms, slowest 130.017 ms, 10 over 16.6 ms, 4 over 33.3 ms
+03:20:04.752 I/TiggzTV: Start: program code runs after 363 ms
+03:20:06.467 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
+03:20:06.468 I/AppWorkerFactory: AppWorkerFactory constructed
+03:20:06.468 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
+03:20:06.644 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
+03:20:06.645 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
+03:20:06.663 I/LocalRouteStarter: local route not in use
+03:20:07.320 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:20:07.320 I/AppWorkerFactory: Building SyncWorker via Koin
+03:20:07.364 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
+03:20:07.385 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:20:07.386 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
+03:20:07.386 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
+03:20:07.387 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
+03:20:07.387 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
+03:20:07.641 I/TiggzTV: Start: app made after 3271 ms
+03:20:07.647 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:20:07.648 I/AppWorkerFactory: Building SyncWorker via Koin
+03:20:07.648 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:20:08.302 W/TiggzTV: mpv does not take the option load-scripts=no
+03:20:08.303 W/TiggzTV: mpv does not take the option ytdl=no
+03:20:08.303 W/TiggzTV: mpv does not take the option osc=no
+03:20:08.304 W/TiggzTV: mpv does not take the option deinterlace=auto
+03:20:08.333 I/TiggzTV: Player: open asked
+03:20:08.689 W/VideoCapabilities: Unsupported mime video/wvc1
+03:20:08.691 W/AudioCapabilities: Unsupported mime audio/mpeg-L2
+03:20:08.692 W/AudioCapabilities: Unsupported mime audio/true-hd
+03:20:08.692 W/AudioCapabilities: Unsupported mime audio/alac
+03:20:08.704 I/TiggzTV: Play test: decoders [h264, hevc, av1, vp9, vp8, mpeg2video, mpeg4, vc1], up to 2160p, HDR HdrCapabilities(hdr10=false, hdr10Plus=false, hlg=false, dolbyVisionProfiles=[], dolbyVisionProfileLevels=[])
+03:20:08.712 I/TiggzTV: Play test: state 2, playing false, at 0 s of -9223372036854775 s, loaded to 0 s, picture 0 x 0, tracks , fault null
+03:20:08.720 I/TiggzTV: Player: tracks 
+03:20:08.845 I/TiggzTV: mpv picture 1, 1280 x 800, middle pixel 0
+03:20:10.125 W/TiggzTV: mpv cplayer: Video --vid=1 (h264 1280x720 60.000fps) (2149 kbps)
+03:20:10.125 W/TiggzTV: mpv cplayer: Video --vid=2 (h264 320x184 30.000fps) (246 kbps)
+03:20:10.126 W/TiggzTV: mpv cplayer: Video --vid=3 (h264 512x288 30.000fps) (461 kbps)
+03:20:10.126 W/TiggzTV: mpv cplayer: Video --vid=4 (h264 848x480 60.000fps) (836 kbps)
+03:20:10.127 W/TiggzTV: mpv cplayer: (+) Video --vid=5 (h264 1920x1080 60.000fps) (6222 kbps)
+03:20:10.127 W/TiggzTV: mpv cplayer: Audio --aid=1 (aac 2ch 44100Hz) (2149 kbps)
+03:20:10.127 W/TiggzTV: mpv cplayer: Audio --aid=2 (aac 2ch 44100Hz) (246 kbps)
+03:20:10.127 W/TiggzTV: mpv cplayer: Audio --aid=3 (aac 2ch 44100Hz) (461 kbps)
+03:20:10.127 W/TiggzTV: mpv cplayer: Audio --aid=4 (aac 2ch 44100Hz) (836 kbps)
+03:20:10.128 W/TiggzTV: mpv cplayer: (+) Audio --aid=5 (aac 2ch 44100Hz) (6222 kbps)
+03:20:10.128 W/TiggzTV: mpv ffmpeg: AVFilterGraph: No such filter: 'bwdif'
+03:20:10.128 W/TiggzTV: mpv ffmpeg: AVFilterGraph: Error creating filters
+03:20:10.128 W/TiggzTV: mpv lavfi: parsing the filter graph failed
+03:20:10.128 W/TiggzTV: mpv user_filter_wrapper: Creating filter 'lavfi' failed.
+03:20:10.128 W/TiggzTV: mpv cplayer: Video: no video
+03:20:10.128 W/TiggzTV: mpv cplayer: 
+03:20:10.134 I/TiggzTV: Player: file open after 1793 ms, 0 subtitle files
+03:20:10.251 I/TiggzTV: Play test: state 1, playing false, at 0 s of -9223372036854775 s, loaded to 0 s, picture 0 x 0, tracks , fault Source error
+03:20:28.802 I/TiggzTV: Picture at 20 s saved
+03:20:48.814 I/TiggzTV: Picture at 40 s saved
+03:20:48.819 I/TiggzTV: Pictures: 672 made, middle 2.447 ms, 95 of 100 under 3.289 ms, slowest 16.066 ms, 0 over 16.6 ms, 0 over 33.3 ms

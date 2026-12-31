@@ -1,30 +1,30 @@
-17:10:50.782 I/TiggzTV: Start: program code runs after 353 ms
+03:19:22.784 I/TiggzTV: Start: program code runs after 242 ms
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
-17:10:52.546 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
-17:10:52.547 I/AppWorkerFactory: AppWorkerFactory constructed
-17:10:52.547 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
-17:10:52.568 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
-17:10:52.569 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
-17:10:52.588 I/LocalRouteStarter: local route not in use
-17:10:53.570 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:10:53.570 I/AppWorkerFactory: Building SyncWorker via Koin
-17:10:53.632 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
-17:10:53.671 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
-17:10:53.671 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
-17:10:53.671 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
-17:10:53.672 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
-17:10:53.709 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:10:54.138 I/AppLifecycle: app lifecycle changed
-17:10:54.254 I/TiggzTV: Start: app made after 3851 ms
-17:10:54.263 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:10:54.268 I/AppWorkerFactory: Building SyncWorker via Koin
-17:10:54.268 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:10:57.145 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
-17:10:57.146 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
-17:10:57.168 I/ServerDiscovery: Server discovery started
-17:10:57.658 I/AppLifecycle: app lifecycle changed
-17:11:06.282 I/TiggzTV: Picture at 10 s saved
-17:11:21.280 I/TiggzTV: Picture at 25 s saved
-17:11:21.290 I/TiggzTV: Pictures: 248 made, middle 19.227 ms, 95 of 100 under 31.83 ms, slowest 94.573 ms, 191 over 16.6 ms, 11 over 33.3 ms
+03:19:23.950 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
+03:19:23.950 I/AppWorkerFactory: AppWorkerFactory constructed
+03:19:23.950 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
+03:19:23.968 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
+03:19:23.969 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
+03:19:23.979 I/LocalRouteStarter: local route not in use
+03:19:24.301 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:19:24.301 I/AppWorkerFactory: Building SyncWorker via Koin
+03:19:24.328 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
+03:19:24.336 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
+03:19:24.336 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
+03:19:24.336 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
+03:19:24.336 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
+03:19:24.342 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:19:24.444 I/AppLifecycle: app lifecycle changed
+03:19:24.475 I/TiggzTV: Start: app made after 1941 ms
+03:19:24.475 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:19:24.475 I/AppWorkerFactory: Building SyncWorker via Koin
+03:19:24.475 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:19:25.439 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
+03:19:25.439 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
+03:19:25.443 I/ServerDiscovery: Server discovery started
+03:19:25.658 I/AppLifecycle: app lifecycle changed
+03:19:35.134 I/TiggzTV: Picture at 10 s saved
+03:19:50.287 I/TiggzTV: Picture at 25 s saved
+03:19:50.306 I/TiggzTV: Pictures: 258 made, middle 21.006 ms, 95 of 100 under 34.443 ms, slowest 104.068 ms, 236 over 16.6 ms, 17 over 33.3 ms

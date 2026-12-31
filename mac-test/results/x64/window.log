@@ -1,25 +1,25 @@
-17:12:24.554 I/TiggzTV: Start: program code runs after 842 ms
-17:12:28.231 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
-17:12:28.232 I/AppWorkerFactory: AppWorkerFactory constructed
-17:12:28.233 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
-17:12:28.283 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
-17:12:28.284 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
-17:12:28.322 I/LocalRouteStarter: local route not in use
-17:12:29.477 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:12:29.478 I/AppWorkerFactory: Building SyncWorker via Koin
-17:12:29.572 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:12:29.582 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
-17:12:29.614 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
-17:12:29.614 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
-17:12:29.616 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
-17:12:29.616 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
-17:12:29.935 I/AppLifecycle: app lifecycle changed
-17:12:30.090 I/TiggzTV: Start: app made after 6412 ms
-17:12:30.093 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
-17:12:30.094 I/AppWorkerFactory: Building SyncWorker via Koin
-17:12:30.094 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
-17:12:32.290 I/TiggzTV: Start: first picture of the window after 8612 ms
-17:12:33.204 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
-17:12:33.204 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
-17:12:33.216 I/ServerDiscovery: Server discovery started
-17:12:33.983 I/AppLifecycle: app lifecycle changed
+03:20:50.168 I/TiggzTV: Start: program code runs after 543 ms
+03:20:54.034 I/SiloApplication: workManagerConfiguration accessed; installing AppWorkerFactory
+03:20:54.036 I/AppWorkerFactory: AppWorkerFactory constructed
+03:20:54.036 I/SiloApplication: WorkManager.initialize called with AppWorkerFactory
+03:20:54.083 I/AppWorkerFactory: createWorker called for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker
+03:20:54.083 W/AppWorkerFactory: No factory match for org.siloserver.silo.android.tigz.alerts.EpisodeAlertWorker — returning null
+03:20:54.132 I/LocalRouteStarter: local route not in use
+03:20:55.078 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:20:55.079 I/AppWorkerFactory: Building SyncWorker via Koin
+03:20:55.140 I/AudioCapabilityMgr: Audio output capabilities updated: codecs=[] maxChannels=10 entries=[]
+03:20:55.158 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:20:55.163 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.DownloadSubscriptionWorker
+03:20:55.163 I/AppWorkerFactory: Building DownloadSubscriptionWorker via Koin
+03:20:55.163 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.downloads.OfflineSubtitleRefreshWorker
+03:20:55.163 I/AppWorkerFactory: Building OfflineSubtitleRefreshWorker via Koin
+03:20:55.398 I/AppLifecycle: app lifecycle changed
+03:20:55.480 I/TiggzTV: Start: app made after 5885 ms
+03:20:55.482 I/AppWorkerFactory: createWorker called for org.siloserver.silo.common.data.sync.SyncWorker
+03:20:55.482 I/AppWorkerFactory: Building SyncWorker via Koin
+03:20:55.482 I/SyncWorker: drain: synced=0 dropped=0 retriable=0 remaining=0
+03:20:57.428 I/TiggzTV: Start: first picture of the window after 7833 ms
+03:20:58.252 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast._tcp
+03:20:58.252 I/SiloCastNsdBrowser: SiloCast discovery started for _silocast-roku._tcp
+03:20:58.263 I/ServerDiscovery: Server discovery started
+03:20:58.827 I/AppLifecycle: app lifecycle changed

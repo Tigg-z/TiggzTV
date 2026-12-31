@@ -5,15 +5,13 @@ server, with film and series lists, Live TV, and ratings on the posters.
 
 **[Get the app](https://tigg-z.github.io/TiggzTV/)**
 
-> Version 95 is new and has not been tried on a real device yet. Known fault on Windows: moving things in a video can show bands; the next version fixes this.
-
 | Your device | Get | How |
 |---|---|---|
 | Android phone or tablet | `TiggzTV.apk` | [Install on a phone](#phone-or-tablet) |
 | Android TV or Google TV | `TiggzTV-for-TV.apk` | [Install on a TV](#tv) |
 | Windows PC (first version) | `TiggzTV-Windows.exe` | [Install on Windows](#windows) |
 
-Apps for Linux, Mac, Samsung and LG TVs and Fire TVs with Vega OS (not Fire OS) are early. When one is ready to try, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**, and faults can be [reported here](https://github.com/Tigg-z/TiggzTV/issues/new/choose). There is no app yet for iPhone, iPad or Apple TV.
+Apps for iPhone, iPad, Apple TV, Linux, Mac, Samsung and LG TVs and Fire TVs with Vega OS (not Fire OS) are early. When one is ready to try, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**, and faults can be [reported here](https://github.com/Tigg-z/TiggzTV/issues/new/choose).
 
 **Versions:** whole numbers (95, 96) are main releases with new features. A number with a point (95.1) holds only bug fixes and comes out as soon as it is ready.
 
@@ -34,6 +32,8 @@ TiggzTV has no films, series or channels of its own. It shows what is on your se
 - **Live TV** from your own playlist, next to your films and series.
 - **Pick for me** and a search that reads plain words.
 - **Watch together** with friends who have their own servers, **Trakt** if you want it, and your phone as the TV's remote.
+
+> Version 96 is new and has not been tried on a real device yet. Faults: [known issues](https://tigg-z.github.io/TiggzTV/known-issues.html).
 
 **[All features, more pictures, and which app is right for you](https://tigg-z.github.io/TiggzTV/features.html)**
 
@@ -79,6 +79,29 @@ A 64-bit Windows PC. This is a first version: it has had much less testing than 
 
 The PC app is the phone app in a window. It has no home screen widgets, no casting and no phone remote.
 
+### Mac (test version)
+
+Not out yet. When it is, it is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**. It needs macOS 12 or newer.
+
+1. Open the Apple menu, **About This Mac**. "Apple M..." means take `TiggzTV-Mac-arm64.tar.gz`; "Intel" means `TiggzTV-Mac-x64.tar.gz`.
+2. Double-click the downloaded file and drag **TiggzTV** to Applications.
+3. The app is not signed by Apple. Open **Terminal**, paste this line and press Enter:
+   ```
+   xattr -dr com.apple.quarantine /Applications/TiggzTV.app
+   ```
+4. Open TiggzTV and sign in.
+
+Tried only on test machines with macOS 15.8. Not tried: a real Mac, sound, sign-in, films from a server and Live TV.
+
+### iPhone, iPad and Apple TV (test version)
+
+It is on the [download page](https://tigg-z.github.io/TiggzTV/) under **Test versions**. It needs an account on a **Silo** server, also for Live TV; Jellyfin and Plex do not work in this version. iPhone and iPad need iOS 18 or newer, Apple TV needs tvOS 26.
+
+- **iPhone and iPad:** install [SideStore](https://sidestore.io) (you need a computer once), download `TiggzTV-iOS.ipa` on the phone, then in SideStore open **My Apps**, tap **+** and pick the file. With a free Apple account the app stops after 7 days until SideStore refreshes it.
+- **Apple TV:** pair it (**Settings, Remotes and Devices, Remote App and Devices**) in [atvloadly](https://github.com/bitxeno/atvloadly) on a computer, pick `TiggzTV-tvOS.ipa` and click **Install**. Use a spare Apple account.
+
+A test channel played in Apple's simulator for iPhone and Apple TV; iPad: not yet. Nothing has run on a real device. Not in this version: TV guide, rating posters, MDBList, Pick for me, other servers and updates inside the app.
+
 ## Use it
 
 **Phone and tablet.** The bar at the bottom has Home, Collections, For You, Live TV and Calendar.
@@ -97,7 +120,9 @@ on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, up
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
 Hold a card on Home to move its row to the top or to hide it. **Settings, Home layout** has the rest.
 
-**Updates**: the app tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+**Updates** (from version 96): on Android 12 or newer, a new version installs after you leave the app, never while
+something plays; the first time Android asks. Windows and Mac install it when you close the app. Older Android and Linux ask
+you first. You can switch it off with **Update by itself**. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
 
 ## Add the extras
 
@@ -252,6 +277,9 @@ and how you got it, is up to you: that is your responsibility, not mine. Please 
 right to use.
 
 ## About
+
+**TiggzTV is free.** It has no ads and nothing to buy. If you paid for it, someone tricked you. The name TiggzTV and its logo are
+not part of the licence below: a changed copy must use its own name and logo.
 
 TiggzTV is a changed version of [Silo for Android](https://github.com/Silo-Server/silo-android). It is not made or endorsed by the
 Silo team, Jellyfin, Plex, MDBList or RPDB. Licence: [AGPL-3.0-or-later](LICENSE). The full source code of each version is

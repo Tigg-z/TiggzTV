@@ -32,7 +32,6 @@
 <main>
   <h1>TiggzTV</h1>
   <p id="intro">For Android phones and tablets, Android TV and Windows. You need an account on a Silo, Jellyfin or Plex server.</p>
-  <p><strong>Version 95 is new and has not been tried on a real device yet. Known fault on Windows: moving things in a video can show bands; the next version fixes this.</strong></p>
   <ol>
     <li>
       <h2>1. Download</h2>
@@ -49,6 +48,7 @@
       <a class="button second" id="open" href="tiggztv://start" hidden>Open TiggzTV</a>
     </li>
   </ol>
+  <p><strong>Version 96 is new and has not been tried on a real device yet.</strong></p>
   <p><a href="features.html">See what TiggzTV can do</a></p>
   <p><a href="known-issues.html">Known issues</a> &middot; <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">Report a problem</a></p>
   <details>
@@ -63,9 +63,24 @@
     <p>Then open TiggzTV from the Start menu and sign in to your server. It is a first version, for 64-bit Windows.</p>
   </details>
   <details id="tests" hidden>
-    <summary>Test versions (Linux, Mac, Samsung, LG, Fire TV with Vega OS)</summary>
+    <summary>Test versions (iPhone, iPad, Apple TV, Linux, Mac, Samsung, LG, Fire TV with Vega OS)</summary>
     <p>These are early. Expect faults, and please <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">report them</a>
       with your device and its system version (GitHub account). Never post logins, keys or playlist links.</p>
+    <div data-file="TiggzTV-iOS.ipa" hidden>
+      <h2>iPhone and iPad (iOS 18 or newer)</h2>
+      <p>You need an account on a Silo server; Jellyfin and Plex do not work here. Install
+        <a href="https://sidestore.io">SideStore</a> (you need a computer once), <a data-get href="#">download the .ipa</a> on the
+        phone, then in SideStore open My Apps, tap + and pick the file. With a free Apple account SideStore must refresh the app
+        every 7 days. <a href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-iOS-source.tar.gz">Source</a></p>
+      <p><small>Never run on a real iPhone or iPad, and on iPad not yet in the simulator. No TV guide, rating posters, MDBList or updates inside the app.</small></p>
+    </div>
+    <div data-file="TiggzTV-tvOS.ipa" hidden>
+      <h2>Apple TV (tvOS 26)</h2>
+      <p>You need a Silo account and a computer. <a data-get href="#">Download the .ipa</a>, pair the Apple TV (Settings, Remotes
+        and Devices, Remote App and Devices) in <a href="https://github.com/bitxeno/atvloadly">atvloadly</a> and install the file.
+        Use a spare Apple account. <a href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-tvOS-source.tar.gz">Source</a></p>
+      <p><small>Never run on a real Apple TV.</small></p>
+    </div>
     <div data-file="TiggzTV-Linux.deb" hidden>
       <h2>Linux (Ubuntu 24.04 or Mint 22, or newer)</h2>
       <p><a data-get href="#">Download the .deb</a>, then run <code>sudo apt install ./TiggzTV-Linux.deb</code>.</p>
@@ -121,7 +136,8 @@
     <p>The Open button does nothing: install TiggzTV first, then come back to this page.</p>
   </details>
   <p style="margin-top:28px"><small>TiggzTV is an unofficial app, based on Silo for Android, and is not made by the Silo team. It is free software (AGPL-3.0):
-    the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.</small></p>
+    the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.
+    TiggzTV is free: if you paid for it, someone tricked you. The name TiggzTV and its logo are not part of that licence.</small></p>
 </main>
 <script>
   // The Windows app is not in each version.
@@ -132,7 +148,8 @@
     // A test version shows only when this release holds its file.
     document.querySelectorAll('[data-file]').forEach(function (entry) {
       var name = entry.getAttribute('data-file');
-      if (!news.files || !news.files[name]) return;
+      // "kept": the file of an earlier version, because this one has no new build of that app.
+      if (!(news.files && news.files[name]) && !(news.kept && news.kept.indexOf(name) >= 0)) return;
       entry.querySelector('[data-get]').href = 'https://github.com/Tigg-z/TiggzTV/releases/latest/download/' + name;
       entry.hidden = document.getElementById('tests').hidden = false;
     });

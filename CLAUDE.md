@@ -3,7 +3,7 @@
 TiggzTV is a changed version of [Silo for Android](https://github.com/Silo-Server/silo-android) (Kotlin and Jetpack Compose),
 for Android phones, tablets and Android TV. Licence: AGPL-3.0-or-later. It is not an official Silo, Jellyfin or Plex app.
 
-This file describes version 95. Whole numbers are main releases with features; 95.1, 95.2 are bug fixes. If the code and this file differ, the code is right.
+This file describes version 96. Whole numbers are main releases with features; 95.1, 95.2 are bug fixes. If the code and this file differ, the code is right.
 
 It has two parts: **help for a person who uses the app**, and **the source for a person who changes it**.
 
@@ -14,7 +14,7 @@ suggest sources of channels, films or series. If this guide does not say somethi
 ## Help for users
 
 Which file: `TiggzTV.apk` for a phone or tablet, `TiggzTV-for-TV.apk` for an Android TV or Google TV. Linux, Mac, Samsung, LG and Fire TV (Vega OS only) versions are early tests: they are on the
-download page under **Test versions** when they exist. There is no version for iPhone. For Windows there is a first version, `TiggzTV-Windows.exe`, on the same download page. It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**. Download page: <https://tigg-z.github.io/TiggzTV/>
+download page under **Test versions** when they exist. iPhone, iPad and Apple TV are early test versions too: they need a Silo server, are installed by sideloading (SideStore on a phone, atvloadly for Apple TV) and have never run on a real device. For Windows there is a first version, `TiggzTV-Windows.exe`, on the same download page. It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**. Download page: <https://tigg-z.github.io/TiggzTV/>
 
 ### What you need
 
@@ -62,7 +62,7 @@ Only the server account is necessary. You can add the others at any time, or nev
 on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
 
-**Updates**: the app tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+**Updates**: from version 96, Android 12+ installs a new version after you leave the app, and Windows and Mac when you close it (switch: **Update by itself**). Older Android and Linux ask first. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
 
 ### Windows
 

@@ -1,110 +1,63 @@
-2027-01-01 14:58:34.753 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:34.772 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x6000030033c0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
-2027-01-01 14:58:35.050 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300a910; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
-2027-01-01 14:58:36.278 Df SiloTV[36004:1730d] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:36.382 Df SiloTV[36004:17306] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:36.972 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
-2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
-2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
-2027-01-01 14:58:37.326 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:37.369 Df SiloTV[36004:1730e] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:39.936 Df SiloTV[36004:17311] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:40.122 Df SiloTV[36004:172ea] (Foundation) TZTest failed: DecodingError.keyNotFound: Key 'avatar' not found in keyed decoding container. Path: items[0]. Debug description: No value associated with key CodingKeys(stringValue: "avatar", intValue: nil) ("avatar").
-2027-01-01 14:58:40.458 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300dcb0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
-2027-01-01 14:58:40.480 Df SiloTV[36004:1730e] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:41.086 E  SiloTV[36004:172ea] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2027-01-01 14:58:41.225 E  SiloTV[36004:172ea] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2027-01-01 14:58:41.559 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003020900; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
-2027-01-01 14:58:41.571 Df SiloTV[36004:17306] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:41.575 Df SiloTV[36004:1730d] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:41.578 Df SiloTV[36004:17313] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:41.769 Df SiloTV[36004:1748f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
-2027-01-01 14:58:42.082 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:58:42.083 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:58:58.225 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:58:58.228 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:00.250 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:00.259 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:01.966 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: stale image queue, 0x105324b60
-2027-01-01 14:59:01.968 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:04.372 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:04.373 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:18.800 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:18.801 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:23.382 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:23.383 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:25.421 Df SiloTV[36004:172ea] (Foundation) TZTest item
-2027-01-01 14:59:38.308 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:38.309 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:40.388 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:40.389 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 14:59:52.682 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 14:59:52.683 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:10.477 Df SiloTV[36004:172ea] (Foundation) TZTest play
-2027-01-01 15:00:11.007 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:11.008 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:23.107 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:23.108 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:35.065 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:35.065 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:48.497 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:48.498 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:54.433 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:54.434 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:54.789 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:54.790 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:00:57.630 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:00:57.631 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:01.856 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:01.857 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:12.792 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:12.794 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:18.354 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:18.355 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:25.056 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:25.057 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:44.016 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:44.017 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:01:49.889 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:01:49.889 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:02:11.654 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:02:11.656 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:02:27.661 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:02:27.664 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:02:39.282 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:02:39.282 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:02:51.440 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:02:51.443 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:08.944 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:08.946 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:14.976 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:14.977 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:35.100 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:35.108 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:46.177 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:46.178 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:48.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:48.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:53.742 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:53.742 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:03:59.674 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:03:59.675 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:00.270 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:00.271 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:05.465 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:05.466 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:11.979 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:11.981 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:17.261 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:17.261 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:46.721 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:46.738 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:48.480 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:48.481 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:04:49.332 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:04:49.332 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:05:22.999 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:05:23.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
-2027-01-01 15:05:28.814 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
-2027-01-01 15:05:28.815 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:55:52.246 Df SiloTV[42320:1a66f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:52.248 Df SiloTV[42320:1a651] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300a640; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 15:55:52.512 Df SiloTV[42320:1a651] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300aa30; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 15:55:53.418 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:53.519 Df SiloTV[42320:1a697] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:54.307 Df SiloTV[42320:1a697] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:54.490 Df SiloTV[42320:1a665] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2027-01-01 15:55:54.490 Df SiloTV[42320:1a665] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2027-01-01 15:55:54.490 Df SiloTV[42320:1a665] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2027-01-01 15:55:54.614 Df SiloTV[42320:1a674] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:54.720 Df SiloTV[42320:1a697] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:56.407 Df SiloTV[42320:1a675] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:56.561 Df SiloTV[42320:1a651] (Foundation) TZTest signed-in
+2027-01-01 15:55:56.890 Df SiloTV[42320:1a651] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003015050; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 15:55:56.933 Df SiloTV[42320:1a675] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:57.428 E  SiloTV[42320:1a651] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 15:55:57.606 E  SiloTV[42320:1a651] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 15:55:57.953 Df SiloTV[42320:1a651] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003018ea0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 15:55:57.958 Df SiloTV[42320:1a6ce] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:57.958 Df SiloTV[42320:1a6ce] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:57.960 Df SiloTV[42320:1a6cf] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:55:57.966 Df SiloTV[42320:1a6cf] [com.apple.CFNetwork:Summary] Task <300B08A5-7AEA-484C-9DFF-1D4D55C80B13>.<8> summary for task failure {transaction_duration_ms=1035, response_status=-1, cache_hit=false}
+2027-01-01 15:55:57.967 Df SiloTV[42320:1a6cf] [com.apple.CFNetwork:Default] Task <300B08A5-7AEA-484C-9DFF-1D4D55C80B13>.<8> finished with error [-999] Error Domain=NSURLErrorDomain Code=-999 "cancelled" UserInfo={NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v2/account/me, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v2/account/me, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <300B08A5-7AEA-484C-9DFF-1D4D55C80B13>.<8>, NSLocalizedDescription=cancelled}
+2027-01-01 15:56:03.162 Df SiloTV[42320:1a6cf] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:13.037 Df SiloTV[42320:1a6ce] [com.apple.CFNetwork:Summary] Task <B4C74B04-4C91-4879-B4CD-8A16D47BB29E>.<11> summary for task failure {transaction_duration_ms=15081, response_status=-1, cache_hit=false}
+2027-01-01 15:56:13.038 E  SiloTV[42320:1a6ce] [com.apple.CFNetwork:Default] Task <B4C74B04-4C91-4879-B4CD-8A16D47BB29E>.<11> finished with error [-1001] Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2102, NSUnderlyingError=0x600000c1ad30 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_kCFStreamErrorCodeKey=-2102, _kCFStreamErrorDomainKey=4}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <B4C74B04-4C91-4879-B4CD-8A16D47BB29E>.<11>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v2/profiles, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v2/profiles, _kCFStreamErrorDomainKey=4}
+2027-01-01 15:56:13.149 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.132 Df SiloTV[42320:1a66f] [com.apple.CFNetwork:Summary] Task <23C59FB8-24DE-440A-BD20-ACE0626ED043>.<14> summary for task failure {transaction_duration_ms=5080, response_status=-1, cache_hit=false}
+2027-01-01 15:56:18.132 Df SiloTV[42320:1a66f] [com.apple.CFNetwork:Default] Task <23C59FB8-24DE-440A-BD20-ACE0626ED043>.<14> finished with error [-999] Error Domain=NSURLErrorDomain Code=-999 "cancelled" UserInfo={NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v1/health, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v1/health, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <23C59FB8-24DE-440A-BD20-ACE0626ED043>.<14>, NSLocalizedDescription=cancelled}
+2027-01-01 15:56:18.134 Df SiloTV[42320:1a66f] [com.apple.CFNetwork:Summary] Task <557AE684-09A3-4D26-B619-7FE5ECF54A54>.<1> summary for task failure {transaction_duration_ms=5076, response_status=-1, connection=6, protocol="http/1.1", domain_lookup_duration_ms=0, connect_duration_ms=2, secure_connection_duration_ms=0, private_relay=false, request_start_ms=150, request_duration_ms=0, response_start_ms=0, response_duration_ms=0, request_bytes=410, request_throughput_kbps=5909, response_bytes=0, response_throughput_kbps=0, cache_hit=false}
+2027-01-01 15:56:18.134 Df SiloTV[42320:1a66f] [com.apple.CFNetwork:Default] Task <557AE684-09A3-4D26-B619-7FE5ECF54A54>.<1> finished with error [-999] Error Domain=NSURLErrorDomain Code=-999 "cancelled" UserInfo={NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v1/health, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v1/health, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <557AE684-09A3-4D26-B619-7FE5ECF54A54>.<1>, NSLocalizedDescription=cancelled}
+2027-01-01 15:56:18.482 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.482 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.483 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.483 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.483 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:18.484 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:23.807 Df SiloTV[42320:1a782] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:25.246 E  SiloTV[42320:1a780] [tech.tiggz.tiggztv:HTTPClient] decode(ImageSizeCapabilityResponse) failed at /api/v2/images/capabilities: keyNotFound key=param path=param — No value associated with key CodingKeys(stringValue: "param", intValue: nil) ("param"). body={"delivery":"direct","sizes":[],"slot_width_params":{"backdrop":"backdrop_width","logo":"logo_width","photo":"photo_width","poster":"poster_width","still":"still_width"},"state":"available"}
+2027-01-01 15:56:25.254 Df SiloTV[42320:1a780] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:25.256 Df SiloTV[42320:1a780] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:26.080 Df SiloTV[42320:1a651] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x6000030205a0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 15:56:33.483 Df SiloTV[42320:1a781] [com.apple.CFNetwork:Summary] Task <AE19D490-C602-4AA9-A0B7-704212B21D64>.<15> summary for task failure {transaction_duration_ms=15020, response_status=-1, cache_hit=false}
+2027-01-01 15:56:33.483 E  SiloTV[42320:1a781] [com.apple.CFNetwork:Default] Task <AE19D490-C602-4AA9-A0B7-704212B21D64>.<15> finished with error [-1001] Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2102, NSUnderlyingError=0x600000c44000 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_kCFStreamErrorCodeKey=-2102, _kCFStreamErrorDomainKey=4}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <AE19D490-C602-4AA9-A0B7-704212B21D64>.<15>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v2/user/libraries, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v2/user/libraries, _kCFStreamErrorDomainKey=4}
+2027-01-01 15:56:33.517 Df SiloTV[42320:1a781] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:35.687 Df SiloTV[42320:1a66f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:35.688 Df SiloTV[42320:1a66f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:35.691 Df SiloTV[42320:1a66f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:37.754 Df SiloTV[42320:1a672] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:39.650 Df SiloTV[42320:1a66f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:40.253 Df SiloTV[42320:1a781] [com.apple.CFNetwork:Summary] Task <39C8D6D6-3248-4B17-A20A-4CA32D38954C>.<21> summary for task failure {transaction_duration_ms=15002, response_status=-1, cache_hit=false}
+2027-01-01 15:56:40.253 E  SiloTV[42320:1a781] [com.apple.CFNetwork:Default] Task <39C8D6D6-3248-4B17-A20A-4CA32D38954C>.<21> finished with error [-1001] Error Domain=NSURLErrorDomain Code=-1001 "The request timed out." UserInfo={_kCFStreamErrorCodeKey=-2102, NSUnderlyingError=0x600000c42850 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_kCFStreamErrorCodeKey=-2102, _kCFStreamErrorDomainKey=4}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <39C8D6D6-3248-4B17-A20A-4CA32D38954C>.<21>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+), NSLocalizedDescription=The request timed out., NSErrorFailingURLStringKey=http://127.0.0.1:8096/api/v2/home/sections, NSErrorFailingURLKey=http://127.0.0.1:8096/api/v2/home/sections, _kCFStreamErrorDomainKey=4}
+2027-01-01 15:56:40.269 Df SiloTV[42320:1a781] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 15:56:41.799 Df SiloTV[42320:1a651] (Foundation) TZTest item
+2027-01-01 15:57:26.823 Df SiloTV[42320:1a651] (Foundation) TZTest play
+2027-01-01 15:58:45.021 Df SiloTV[42320:1a651] [com.apple.renderbox:error] RBLayer: full image queue, 0x10193ec80
+2027-01-01 15:58:45.022 Df SiloTV[42320:1a651] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame

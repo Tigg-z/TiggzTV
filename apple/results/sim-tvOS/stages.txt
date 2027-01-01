@@ -1,9 +1,8 @@
-14:39:52 start
-14:39:58 building
-14:53:59 built
-14:56:27 Jellyfin ready
-14:56:59 test stream made
-14:57:03 TV boot 67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58
-14:58:22 TV install
-15:05:28 TV never reached: signed-in
-15:06:26 job success, run 8
+15:35:07 start
+15:35:13 building
+15:51:02 built
+15:53:30 Jellyfin ready
+15:54:08 test stream made
+15:54:11 TV boot 67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58
+15:55:29 TV install
+16:00:17 job success, run 9

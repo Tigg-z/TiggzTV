@@ -1,0 +1,110 @@
+2027-01-01 14:58:34.753 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:34.772 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x6000030033c0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 14:58:35.050 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300a910; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 14:58:36.278 Df SiloTV[36004:1730d] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:36.382 Df SiloTV[36004:17306] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:36.972 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2027-01-01 14:58:37.134 Df SiloTV[36004:1730d] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2027-01-01 14:58:37.326 Df SiloTV[36004:17314] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:37.369 Df SiloTV[36004:1730e] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:39.936 Df SiloTV[36004:17311] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:40.122 Df SiloTV[36004:172ea] (Foundation) TZTest failed: DecodingError.keyNotFound: Key 'avatar' not found in keyed decoding container. Path: items[0]. Debug description: No value associated with key CodingKeys(stringValue: "avatar", intValue: nil) ("avatar").
+2027-01-01 14:58:40.458 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300dcb0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 14:58:40.480 Df SiloTV[36004:1730e] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:41.086 E  SiloTV[36004:172ea] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 14:58:41.225 E  SiloTV[36004:172ea] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 14:58:41.559 Df SiloTV[36004:172ea] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003020900; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 14:58:41.571 Df SiloTV[36004:17306] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:41.575 Df SiloTV[36004:1730d] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:41.578 Df SiloTV[36004:17313] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:41.769 Df SiloTV[36004:1748f] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2027-01-01 14:58:42.082 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:58:42.083 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:58:58.225 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:58:58.228 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:00.250 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:00.259 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:01.966 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: stale image queue, 0x105324b60
+2027-01-01 14:59:01.968 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:04.372 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:04.373 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:18.800 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:18.801 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:23.382 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:23.383 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:25.421 Df SiloTV[36004:172ea] (Foundation) TZTest item
+2027-01-01 14:59:38.308 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:38.309 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:40.388 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:40.389 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 14:59:52.682 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 14:59:52.683 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:10.477 Df SiloTV[36004:172ea] (Foundation) TZTest play
+2027-01-01 15:00:11.007 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:11.008 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:23.107 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:23.108 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:35.065 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:35.065 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:48.497 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:48.498 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:54.433 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:54.434 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:54.789 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:54.790 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:00:57.630 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:00:57.631 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:01.856 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:01.857 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:12.792 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:12.794 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:18.354 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:18.355 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:25.056 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:25.057 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:44.016 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:44.017 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:01:49.889 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:01:49.889 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:02:11.654 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:02:11.656 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:02:27.661 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:02:27.664 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:02:39.282 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:02:39.282 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:02:51.440 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:02:51.443 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:08.944 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:08.946 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:14.976 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:14.977 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:35.100 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:35.108 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:46.177 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:46.178 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:48.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:48.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:53.742 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:53.742 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:03:59.674 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:03:59.675 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:00.270 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:00.271 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:05.465 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:05.466 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:11.979 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:11.981 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:17.261 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:17.261 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:46.721 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:46.738 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:48.480 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:48.481 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:04:49.332 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:04:49.332 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:05:22.999 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:05:23.000 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2027-01-01 15:05:28.814 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBLayer: full image queue, 0x105324b60
+2027-01-01 15:05:28.815 Df SiloTV[36004:172ea] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame

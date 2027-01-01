@@ -1,4 +1,2 @@
-23:28:33 start
-23:56:45 ipa built
-TiggzTV-tvOS-6.ipa 36725140 bytes
-23:57:00 job success, run 6
+14:21:48 start
+14:34:58 job failure, run 7

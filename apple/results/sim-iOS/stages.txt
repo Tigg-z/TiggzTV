@@ -1,9 +1,3 @@
-23:28:33 start
-23:28:40 building
-23:45:40 built
-23:46:37 test stream made
-23:46:40 iPad boot CDBE4D77-F8A3-4133-BAB8-7768CD7A6AD9
-23:48:06 iPad install
-23:57:45 iPad no screenshot
-23:58:36 iPad the app was not running: it may have crashed
-23:59:08 job success, run 6
+14:21:59 start
+14:22:07 building
+14:35:56 job failure, run 7

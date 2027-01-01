@@ -1,0 +1,62 @@
+    |                                    `- error: cannot find 'distinct' in scope
+/Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridgeModel.swift:235:36: error: cannot find 'distinct' in scope
+    builtin-SwiftPerFileCompile SubtitleTrackCandidates.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/Subtitles/SubtitleTrackIdentity.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SubtitleTrackIdentity.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/Sheets/SubtitleTranslateMenu.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SubtitleTranslateMenu.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Settings/SupportAndAboutSettingsView.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SupportAndAboutSettingsView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/Subtitles/SystemCaptionAppearance.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SystemCaptionAppearance.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/Subtitles/SystemCaptionSelectionPreferences.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SystemCaptionSelectionPreferences.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Auth/SystemWebAuthenticationRunner.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile SystemWebAuthenticationRunner.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVAccountsSettingsView.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile TVAccountsSettingsView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Components/TVActionMenu.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile TVActionMenu.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Detail/TVActionPopoverMenu.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile TVActionPopoverMenu.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Detail/TVAddToCollectionMenu.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile TVAddToCollectionMenu.swift
+
+SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Libraries/TVAlphabetRail.swift (in target 'Silo' from project 'Silo')
+    cd /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp
+    builtin-SwiftPerFileCompile TVAlphabetRail.swift
+
+PruneExplicitPrecompiledModules /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/dd/SDKExplicitPrecompiledModules
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ TVSettingsComponents.swift,\ TVSettingsPickerRequest.swift,\ TVSettingsView.swift,\ TVSignInPresentation.swift,\ TVSimilarRail.swift,\ TVSkylineSectionFeed.swift,\ TVSubtitleDialog.swift,\ TVSubtitleSettingsView.swift,\ TVSubtitleStyleDialogs.swift,\ TVSupportAboutSettingsPane.swift,\ TVTopMenuBar.swift,\ TVTrailerReturnStore.swift,\ TVTrailersRail.swift,\ TZBridge.swift,\ TZBridgeApple.swift,\ TZBridgeBase.swift,\ TZBridgeModel.swift,\ TZJellyfin.swift,\ TZLiveTVView.swift,\ TZPlayerView.swift,\ TZPlaying.swift,\ TZPlaylist.swift,\ TZPlex.swift,\ TZQueryReader.swift,\ TZRoutes.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVSettingsComponents.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVSettingsPickerRequest.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVSettingsView.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Auth/TVSignInPresentation.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Detail/TVSimilarRail.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Components/TVSkylineSectionFeed.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/tvOS/TVSubtitleDialog.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVSubtitleSettingsView.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/Screens/Player/tvOS/TVSubtitleStyleDialogs.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Settings/TVSupportAboutSettingsPane.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Navigation/TVTopMenuBar.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Navigation/TVTrailerReturnStore.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/tvOS/Screens/Detail/TVTrailersRail.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridge.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridgeApple.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridgeBase.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridgeModel.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZJellyfin.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/TZLiveTVView.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/TZPlayerView.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZPlaying.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/TZPlaylist.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZPlex.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZQueryReader.swift /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZRoutes.swift (in target 'Silo' from project 'Silo')
+	SwiftCompile normal arm64 /Users/runner/work/TiggzTV/TiggzTV/upstream/iosApp/iosApp/TiggzTV/Bridge/TZBridgeModel.swift (in target 'Silo' from project 'Silo')
+	Building project Silo with scheme Silo and configuration Debug
+(3 failures)

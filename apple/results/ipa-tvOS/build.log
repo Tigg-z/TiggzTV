@@ -1,0 +1,40 @@
+| 3    | xcodegen generate --spec '/Users/runner/work/TiggzTV/TiggzTV/ | 2           |
+| 4    | xcodebuild -project /Users/runner/work/TiggzTV/TiggzTV/upstre | 147         |
+| 5    | xcodebuild                                                    | 1521        |
+| 6    | python3 /Users/runner/work/TiggzTV/TiggzTV/upstream/scripts/c | 0           |
+| 7    | set -euo pipefail                                             | 6           |
+|      | cd /Users/runner/work/TiggzTV/TiggzTV/upstr                   |             |
+| 💥   | [31mdelete_keychain[0m                                               | 0           |
+| 9    | security default-keychain -d user -s /Users/runner/Library/Ke | 0           |
+| 10   | security list-keychains   -d user -s /Users/runner/Library/Ke | 0           |
++------+---------------------------------------------------------------+-------------+
+
+[18:51:23]: [32mfastlane.tools just saved you 28 minutes! 🎉[0m
+
+#######################################################################
+# fastlane 2.243.1 is available. You are on 2.243.0.
+# You should use the latest version.
+# Please update using `bundle update fastlane`.
+#######################################################################
+
+[32m2.243.1 Improvements[0m
+* [precheck] fix submitting for review despite a blocking violation (#30934) via jinwovo (@jinwovo)
+* [fastlane_core] Keep altool platform when retrying after app-specific password prompt (#30897) via Sanket Patel (@sanketpatel32)
+* [ci] test Ruby 4.1 (#30942) via Jerome Lacoste (@lacostej)
+* Bump SonicGarden/rspec-report-action from 9.0.0 to 10.0.0 (#30930) via dependabot[bot] (@dependabot[bot])
+* [fastlane_core] transporter: remove the API key file after verify, as upload does (#30915) via Jerome Lacoste (@lacostej)
+* [deliver] let sync_screenshots retry a screenshot whose upload failed (#30918) via Haluk Demirhan (@ohalukdemirhan)
+* [spaceship] read a profile's expiry date as a Time from the Xcode API (#30917) via Haluk Demirhan (@ohalukdemirhan)
+* [deliver] download_metadata: fail clearly when the platform has no version (#30899) via Roman Vasilyev (@theromis)
+* [pilot] compose decomposed accents in the changelog before sending it (#30904) via Haluk Demirhan (@ohalukdemirhan)
+* [ci] fix: run doc generation on mac (#30910) via Connor Tumbleson (@iBotPeaches)
+* [ci] fix: harden plugin_scores template (#30909) via Connor Tumbleson (@iBotPeaches)
+* Bump gradle/actions/wrapper-validation from 6.4.1 to 6.5.0 (#30905) via dependabot[bot] (@dependabot[bot])
+* Bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.7 (#30906) via dependabot[bot] (@dependabot[bot])
+* [spaceship] wait for an app preview to finish processing before setting its frame time code (#30895) via Tim Morgan (@RISCfuture)
+* [docs] correct broken code samples (#30903) via Connor Tumbleson (@iBotPeaches)
+* [ci] chore: allow part 3 to survive a 4xx error on a plugin pull (#30902) via Connor Tumbleson (@iBotPeaches)
+* chore: improve logging for docs (part 3 ci) job (#30854) via Connor Tumbleson (@iBotPeaches)
+
+[32mPlease update using `bundle update fastlane`[0m
+[18:51:25]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m

@@ -1,0 +1,193 @@
+name: TiggzTV for iPhone, iPad and Apple TV
+
+# Unsigned IPA files for sideloading. No Apple account or secret is used.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-xz4g1o]
+    paths: ['apple/**', '!apple/results/**', '.github/workflows/tiggztv-apple.yml']
+
+concurrency:
+  group: tiggztv-apple-2
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # "ipa" makes the files people install; "sim" plays a test channel. They run side by side.
+  run:
+    name: ${{ matrix.kind }} ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [ipa, sim]
+        platform: [iOS, tvOS]
+        include:
+          - { platform: iOS, scheme: Silo, lane: ipa_ios_unsigned, ipa: build/ios-unsigned/Silo-unsigned.ipa, sim: iOS Simulator, sdk: iphonesimulator, app: Silo.app, devices: iPad }
+          - { platform: tvOS, scheme: SiloTV, lane: ipa_tvos_unsigned, ipa: build/tvos-unsigned/SiloTV-unsigned.ipa, sim: tvOS Simulator, sdk: appletvsimulator, app: SiloTV.app, devices: TV }
+    runs-on: xcode-27
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: ref
+        run: echo "sha=$(cat apple/UPSTREAM)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Silo-Server/silo-apple
+          ref: ${{ steps.ref.outputs.sha }}
+          path: upstream
+          persist-credentials: false
+      - name: Turn it into TiggzTV
+        run: |
+          mkdir -p results
+          echo "$(date -u +%T) start" > results/stages.txt
+          python3 -I apple/apply.py upstream
+          sudo xcode-select -s /Applications/Xcode_27.1.app
+      - uses: ./upstream/.github/actions/install-xcodegen
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        if: matrix.kind == 'ipa'
+        with: { bundler-cache: true, working-directory: upstream }
+      - name: Build the unsigned IPA
+        if: matrix.kind == 'ipa'
+        timeout-minutes: 110
+        working-directory: upstream
+        env:
+          MARKETING_VERSION: '1.0.0'
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          bundle exec fastlane ios ${{ matrix.lane }} 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          echo "$(date -u +%T) ipa built" >> "$GITHUB_WORKSPACE/results/stages.txt"
+      - name: Drop the extensions, name the file, pack the source
+        if: matrix.kind == 'ipa'
+        run: |
+          # A free Apple account allows few app ids; extensions use them up.
+          out="$PWD/TiggzTV-${{ matrix.platform }}-${GITHUB_RUN_NUMBER}.ipa"
+          cp "upstream/${{ matrix.ipa }}" "$out"
+          zip -q -d "$out" 'Payload/*.app/PlugIns/*' || true
+          echo "$(basename "$out") $(stat -f %z "$out") bytes" >> results/stages.txt
+          tar -czf "TiggzTV-${{ matrix.platform }}-source-${GITHUB_RUN_NUMBER}.tar.gz" --exclude=upstream/.git --exclude=upstream/build apple .github/workflows/tiggztv-apple.yml upstream
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.kind == 'ipa'
+        with:
+          name: TiggzTV-${{ matrix.platform }}
+          path: |
+            TiggzTV-${{ matrix.platform }}-*.ipa
+            TiggzTV-${{ matrix.platform }}-source-*.tar.gz
+      - name: Build for the simulator
+        if: matrix.kind == 'sim'
+        timeout-minutes: 120
+        working-directory: upstream/iosApp
+        run: |
+          set -o pipefail
+          xcodegen generate
+          echo "$(date -u +%T) building" >> "$GITHUB_WORKSPACE/results/stages.txt"
+          xcodebuild -project Silo.xcodeproj -scheme ${{ matrix.scheme }} -configuration Debug \
+            -destination 'generic/platform=${{ matrix.sim }}' -derivedDataPath /tmp/dd build > /tmp/sim.log 2>&1 || {
+            grep -E 'error:' /tmp/sim.log | sort -u | head -60 > "$GITHUB_WORKSPACE/results/errors.txt"; tail -60 /tmp/sim.log >> "$GITHUB_WORKSPACE/results/errors.txt"; exit 1; }
+          echo "$(date -u +%T) built" >> "$GITHUB_WORKSPACE/results/stages.txt"
+      - name: Start a Jellyfin test server
+        if: matrix.kind == 'sim'
+        timeout-minutes: 30
+        continue-on-error: true
+        run: |
+          r="$GITHUB_WORKSPACE/results"
+          say() { echo "$(date -u +%T) $*" >> "$r/stages.txt"; }
+          command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
+          brew install --cask jellyfin >/dev/null
+          server=$(find /Applications/Jellyfin*.app -type f -name jellyfin | head -1)
+          [ -n "$server" ] || { say "no Jellyfin server in the download"; exit 1; }
+          xattr -dr com.apple.quarantine /Applications/Jellyfin*.app || true
+          mkdir -p /tmp/jf/media
+          nohup "$server" --datadir /tmp/jf/data --cachedir /tmp/jf/cache --configdir /tmp/jf/config --logdir /tmp/jf/log \
+            --ffmpeg "$(command -v ffmpeg)" --nowebclient > /tmp/jf.log 2>&1 &
+          sleep 20
+          apple/bridge-test/jellyfin-setup.sh http://127.0.0.1:8096 /tmp/jf/media /tmp/jf/media > /tmp/jf.token || { say "Jellyfin setup failed"; tail -40 /tmp/jf.log > "$r/jellyfin.log"; exit 1; }
+          say "Jellyfin ready"
+      - name: Try the app in the simulator
+        if: matrix.kind == 'sim'
+        timeout-minutes: 60
+        run: |
+          r="$GITHUB_WORKSPACE/results"; mkdir -p /tmp/tv
+          say() { echo "$(date -u +%T) $*" >> "$r/stages.txt"; }
+          limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          app=tech.tiggz.tiggztv
+          command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
+          ffmpeg -nostdin -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440 \
+            -t 240 -c:v libx264 -preset veryfast -g 50 -pix_fmt yuv420p -c:a aac -f mpegts /tmp/tv/one.ts || say "ffmpeg failed"
+          say "test stream made"
+          printf '#EXTM3U\n#EXTINF:-1 group-title="Test",Test pattern\nhttp://127.0.0.1:8765/one.ts\n#EXTINF:-1 group-title="Test",Second test channel\nhttp://127.0.0.1:8765/one.ts\n' > /tmp/tv/list.m3u
+          nohup python3 -I -m http.server 8765 --bind 127.0.0.1 --directory /tmp/tv > /tmp/http.log 2>&1 &
+          shot() { limit 60 xcrun simctl io "$udid" screenshot "$r/$kind-$1.png" && sips -Z 1200 "$r/$kind-$1.png" >/dev/null || say "$kind no $1 screenshot"; }
+          start() { limit 180 xcrun simctl launch "$udid" $app "$@" || { say "$kind launch failed, trying again"; sleep 90; limit 180 xcrun simctl launch "$udid" $app "$@" || say "$kind launch failed"; }; }
+          # Waits for the app to say that it got somewhere.
+          reached() {
+            for i in $(seq 1 60); do
+              grep -q "^$1$" "$(xcrun simctl get_app_container "$udid" $app data)/tmp/tz-test.txt" 2>/dev/null && return 0
+              sleep 5
+            done
+            say "$kind never reached: $1"; return 1
+          }
+          for kind in ${{ matrix.devices }}; do
+            case $kind in TV) match='Apple TV';; iPad) match='iPad (mini|\(A16\))';; *) match=$kind;; esac
+            udid=$(xcrun simctl list devices available | grep -E "^ +$match" | head -1 | grep -oE '[0-9A-F-]{36}')
+            say "$kind boot $udid"
+            limit 180 xcrun simctl boot "$udid" || say "$kind boot command timed out"
+            limit 420 xcrun simctl bootstatus "$udid" -b >/dev/null || say "$kind boot did not finish"
+            say "$kind install"
+            limit 600 xcrun simctl install "$udid" "/tmp/dd/Build/Products/Debug-${{ matrix.sdk }}/${{ matrix.app }}" || say "$kind install failed"
+
+            if [ -s /tmp/jf.token ]; then
+              start -tzTestServer http://127.0.0.1:8096 -tzTestUser tester -tzTestPassword testpass -tzTestFilm movie-tmdb-10378
+              if reached signed-in; then
+                sleep 25; shot home
+                reached item && { sleep 20; shot film; }
+                reached play && { sleep 40; shot playing-film
+                  # What the server says is playing, and how far it is.
+                  curl -s -H "Authorization: MediaBrowser Token=\"$(tail -1 /tmp/jf.token)\"" http://127.0.0.1:8096/Sessions |
+                    python3 -I -c 'import sys,json;[print(s.get("Client"), s.get("NowPlayingItem",{}).get("Name"), s.get("PlayState",{})) for s in json.load(sys.stdin)]' > "$r/$kind-sessions.txt"; }
+              fi
+              cp "$(xcrun simctl get_app_container "$udid" $app data)/tmp/tz-test.txt" "$r/$kind-signin.txt" || true
+              # Whether the server itself was slow.
+              curl -s -m 60 -o /dev/null -w 'Users/Me %{http_code} in %{time_total} s\n' -H "Authorization: MediaBrowser Token=\"$(tail -1 /tmp/jf.token)\"" \
+                http://127.0.0.1:8096/Users/Me > "$r/$kind-jellyfin.txt" || true
+              cat /tmp/jf/log/*.log 2>/dev/null | grep -E '\[(WRN|ERR)\]|Slow HTTP' | tail -40 >> "$r/$kind-jellyfin.txt" || true
+              limit 120 xcrun simctl spawn "$udid" log show --last 15m --style compact --predicate 'process BEGINSWITH "Silo"' 2>/dev/null |
+                grep -E 'TZTest|TZBridge|tech\.tiggz|AetherEngine.*[Ee]rror' | grep -v 'events/ws-ticket' | head -700 > "$r/$kind-app.log" || true
+              limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
+            fi
+
+            start -tzTestPlaylist http://127.0.0.1:8765/list.m3u
+            sleep 45
+            shot playing
+            limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
+            limit 120 xcrun simctl shutdown "$udid" || say "$kind shutdown timed out"
+            # A crash leaves a report here; a slow runner does not.
+            for c in ~/Library/Logs/DiagnosticReports/Silo*.ips; do [ -f "$c" ] && head -c 20000 "$c" > "$r/$kind-crash.txt"; done
+          done
+          cp /tmp/http.log "$r/http.log"
+      # On the branch, where the results can be read without signing in to Actions.
+      - name: Keep the results
+        if: always()
+        timeout-minutes: 5
+        env:
+          TOKEN: ${{ github.token }}
+          STATE: ${{ job.status }}
+        run: |
+          [ -f build.log ] && { grep -E 'error:' build.log | sort -u | head -60; tail -40 build.log; } > results/build.log
+          echo "$(date -u +%T) job $STATE, run ${GITHUB_RUN_NUMBER}" >> results/stages.txt
+          git init -q /tmp/keep && cd /tmp/keep
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          dir="apple/results/${{ matrix.kind }}-${{ matrix.platform }}"
+          for try in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git checkout -qf -B keep FETCH_HEAD
+            rm -rf "$dir"; mkdir -p "$dir"; cp "$GITHUB_WORKSPACE"/results/* "$dir/"
+            git add "$dir"
+            git -c user.name=tiggztv-build -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Apple ${{ matrix.kind }} ${{ matrix.platform }} run ${GITHUB_RUN_NUMBER} results [skip ci]"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+            sleep $((try * 5))
+          done

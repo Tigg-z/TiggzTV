@@ -1,0 +1,9 @@
+16:23:35 start
+16:23:43 building
+16:40:38 built
+16:43:07 Jellyfin ready
+16:43:39 test stream made
+16:43:42 iPad boot CDBE4D77-F8A3-4133-BAB8-7768CD7A6AD9
+16:46:19 iPad install
+17:15:01 iPad never reached: signed-in
+17:17:07 job cancelled, run 10

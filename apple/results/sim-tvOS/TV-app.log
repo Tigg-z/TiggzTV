@@ -1,0 +1,243 @@
+2027-01-01 18:43:12.234 Df SiloTV[38749:188da] [com.apple.runningboard:connection] Identity resolved as app<tech.tiggz.tiggztv((null))>
+2027-01-01 18:43:12.330 Df SiloTV[38749:188b0] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 0 -> 2, <UIWindowScene: 0x10190f3c0> (tech.tiggz.tiggztv-default)
+2027-01-01 18:43:12.392 Df SiloTV[38749:188b0] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x101610610; contextId: 0xBD6FFDDB; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:tech.tiggz.tiggztv-default
+2027-01-01 18:43:12.397 Df SiloTV[38749:188b0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: tech.tiggz.tiggztv-default  persistentID: tech.tiggz.tiggztv-default
+2027-01-01 18:43:12.702 Df SiloTV[38749:188b0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: tech.tiggz.tiggztv-default  persistentID: tech.tiggz.tiggztv-default
+2027-01-01 18:43:12.781 Df SiloTV[38749:188b0] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):tech.tiggz.tiggztv-default] Received action(s): UIResetFocusAction
+2027-01-01 18:43:12.782 Df SiloTV[38749:188b0] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: tech.tiggz.tiggztv-default  persistentID: tech.tiggz.tiggztv-default
+2027-01-01 18:43:13.695 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/theme/branding
+2027-01-01 18:43:13.741 Df SiloTV[38749:188c6] (Foundation) TZBridge answered /api/v2/theme/branding 200 after 0.0 s
+2027-01-01 18:43:13.747 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/identity
+2027-01-01 18:43:13.747 Df SiloTV[38749:188c6] (Foundation) TZBridge answered /api/v2/system/identity 404 after 0.0 s
+2027-01-01 18:43:13.749 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/setup
+2027-01-01 18:43:13.750 Df SiloTV[38749:188c5] (Foundation) TZBridge answered /api/v2/system/setup 200 after 0.0 s
+2027-01-01 18:43:13.811 Df SiloTV[38749:188b0] [com.apple.runningboard:process] Hit the server for a process handle 1d6966e30000975d that resolved to: [app<tech.tiggz.tiggztv((null))>:38749]
+2027-01-01 18:43:13.897 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/info
+2027-01-01 18:43:13.916 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/system/info 200 after 0.0 s
+2027-01-01 18:43:13.928 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/auth/login
+2027-01-01 18:43:14.789 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/auth/login 200 after 0.9 s
+2027-01-01 18:43:14.816 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/profiles
+2027-01-01 18:43:14.904 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/profiles 200 after 0.1 s
+2027-01-01 18:43:14.945 Df SiloTV[38749:188b0] (Foundation) TZTest signed-in
+2027-01-01 18:43:14.954 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/images/capabilities
+2027-01-01 18:43:15.094 Df SiloTV[38749:188c5] (Foundation) TZBridge answered /api/v2/images/capabilities 200 after 0.1 s
+2027-01-01 18:43:15.106 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/movie-tmdb-10378
+2027-01-01 18:43:17.861 Df SiloTV[38749:188ef] (Foundation) TZBridge slow server call /Items/cba6fc3162fb4fa99cdd0be3e739a892 2 s
+2027-01-01 18:43:18.071 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/catalog/items/movie-tmdb-10378 200 after 3.0 s
+2027-01-01 18:43:18.138 Df SiloTV[38749:188b0] (Foundation) TZTest film read
+2027-01-01 18:43:18.150 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch/movie-tmdb-10378
+2027-01-01 18:43:18.284 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/watch/movie-tmdb-10378 200 after 0.1 s
+2027-01-01 18:43:18.295 Df SiloTV[38749:188b0] (Foundation) TZTest watch read
+2027-01-01 18:43:18.664 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/setup
+2027-01-01 18:43:18.664 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/system/setup 200 after 0.0 s
+2027-01-01 18:43:18.666 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/account/me
+2027-01-01 18:43:19.511 Df SiloTV[38749:188b0] [com.apple.runningboard:process] Hit the server for a process handle 1d6966e30000975d that resolved to: [app<tech.tiggz.tiggztv((null))>:38749]
+2027-01-01 18:43:19.541 Df SiloTV[38749:188b0] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10190f3c0> (tech.tiggz.tiggztv-default) Scene updated orientation preferences: none -> ( Pu )
+2027-01-01 18:43:19.611 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/info
+2027-01-01 18:43:19.617 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/profiles
+2027-01-01 18:43:19.622 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/user/libraries
+2027-01-01 18:43:19.631 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/home/sections
+2027-01-01 18:43:19.708 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/recommendations/discover
+2027-01-01 18:43:19.712 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:43:19.713 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:43:19.720 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/overlay-config
+2027-01-01 18:43:19.721 Df SiloTV[38749:18a9f] (Foundation) TZBridge answered /api/v2/settings/overlay-config 404 after 0.0 s
+2027-01-01 18:43:19.721 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:43:19.721 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:43:19.722 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/events/capabilities
+2027-01-01 18:43:19.722 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/events/capabilities 404 after 0.0 s
+2027-01-01 18:43:19.722 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/capabilities
+2027-01-01 18:43:19.723 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/playback/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.724 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/home/capabilities
+2027-01-01 18:43:19.725 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/home/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.738 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/images/capabilities
+2027-01-01 18:43:19.738 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/images/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.739 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/profiles
+2027-01-01 18:43:19.740 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/identity
+2027-01-01 18:43:19.740 Df SiloTV[38749:18a9b] (Foundation) TZBridge answered /api/v2/system/identity 404 after 0.0 s
+2027-01-01 18:43:19.741 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/tv/capabilities
+2027-01-01 18:43:19.741 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/tv/capabilities 404 after 0.0 s
+2027-01-01 18:43:19.742 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/capabilities
+2027-01-01 18:43:19.742 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/playback/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.758 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/capabilities/ratings
+2027-01-01 18:43:19.759 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/capabilities/ratings 404 after 0.0 s
+2027-01-01 18:43:19.766 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/capabilities
+2027-01-01 18:43:19.767 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/playback/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.771 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/shuffles/capabilities
+2027-01-01 18:43:19.771 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/shuffles/capabilities 404 after 0.0 s
+2027-01-01 18:43:19.775 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:43:19.775 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:43:19.776 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/capabilities/metadata-ai
+2027-01-01 18:43:19.777 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/capabilities/metadata-ai 404 after 0.0 s
+2027-01-01 18:43:19.784 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/subtitles/providers/status
+2027-01-01 18:43:19.784 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/subtitles/providers/status 404 after 0.0 s
+2027-01-01 18:43:19.784 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/requests/status
+2027-01-01 18:43:19.785 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/requests/status 404 after 0.0 s
+2027-01-01 18:43:19.785 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/contract/capabilities
+2027-01-01 18:43:19.785 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/settings/contract/capabilities 200 after 0.0 s
+2027-01-01 18:43:19.787 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/subtitles/ai/status
+2027-01-01 18:43:19.788 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/subtitles/ai/status 404 after 0.0 s
+2027-01-01 18:43:19.788 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch-together/capabilities
+2027-01-01 18:43:19.788 Df SiloTV[38749:18a99] (Foundation) TZBridge answered /api/v2/watch-together/capabilities 404 after 0.0 s
+2027-01-01 18:43:19.794 E  SiloTV[38749:18a9b] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.795 E  SiloTV[38749:188c6] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.804 E  SiloTV[38749:18a9c] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.804 E  SiloTV[38749:18a9c] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.808 E  SiloTV[38749:18a99] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.808 E  SiloTV[38749:18a9b] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.808 E  SiloTV[38749:18a9c] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.808 E  SiloTV[38749:18a99] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.809 E  SiloTV[38749:18a99] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.809 E  SiloTV[38749:18a9b] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:19.822 E  SiloTV[38749:18a99] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:43:20.879 E  SiloTV[38749:18aa1] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:43:21.093 Df SiloTV[38749:188c5] (Foundation) TZBridge answered /api/v2/system/info 200 after 1.5 s
+2027-01-01 18:43:21.094 Df SiloTV[38749:188dc] (Foundation) TZBridge slow server call /Users/Me 2 s
+2027-01-01 18:43:21.094 Df SiloTV[38749:188dc] (Foundation) TZBridge answered /api/v2/account/me 200 after 2.4 s
+2027-01-01 18:43:21.099 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/system/identity
+2027-01-01 18:43:21.099 Df SiloTV[38749:18aa1] (Foundation) TZBridge answered /api/v2/system/identity 404 after 0.0 s
+2027-01-01 18:43:21.100 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/theme/branding
+2027-01-01 18:43:21.227 Df SiloTV[38749:188dc] (Foundation) TZBridge answered /api/v2/theme/branding 200 after 0.1 s
+2027-01-01 18:43:21.872 Df SiloTV[38749:188ef] (Foundation) TZBridge slow server call /Users/Me 2 s
+2027-01-01 18:43:21.873 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/profiles 200 after 2.3 s
+2027-01-01 18:43:22.170 Df SiloTV[38749:18a9f] (Foundation) TZBridge slow server call /Users/Me 2 s
+2027-01-01 18:43:22.170 Df SiloTV[38749:18a9f] (Foundation) TZBridge answered /api/v2/profiles 200 after 2.4 s
+2027-01-01 18:43:22.179 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/account/me
+2027-01-01 18:43:22.181 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/diagnostics/capabilities
+2027-01-01 18:43:22.181 Df SiloTV[38749:18a9b] (Foundation) TZBridge answered /api/v2/diagnostics/capabilities 404 after 0.0 s
+2027-01-01 18:43:22.184 E  SiloTV[38749:18a9f] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:43:22.682 Df SiloTV[38749:188ef] (Foundation) TZBridge answered /api/v2/account/me 200 after 0.5 s
+2027-01-01 18:43:22.954 E  SiloTV[38749:18aa1] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:43:24.726 Df SiloTV[38749:18a98] (Foundation) TZBridge slow server call /UserViews 5 s
+2027-01-01 18:43:24.727 Df SiloTV[38749:18a98] (Foundation) TZBridge answered /api/v2/user/libraries 200 after 5.1 s
+2027-01-01 18:43:24.859 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/library/2089498707/sections
+2027-01-01 18:43:24.862 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/library/1611865510/sections
+2027-01-01 18:43:24.863 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog
+2027-01-01 18:43:24.864 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog
+2027-01-01 18:43:24.971 Df SiloTV[38749:18a9a] (Foundation) TZBridge slow server call /UserViews 5 s
+2027-01-01 18:43:25.899 Df SiloTV[38749:188d6] (Foundation) TZBridge slow server call /Items 6 s
+2027-01-01 18:43:25.900 Df SiloTV[38749:188d6] (Foundation) TZBridge answered /api/v2/recommendations/discover 200 after 6.2 s
+2027-01-01 18:43:26.124 Df SiloTV[38749:188dc] (Foundation) TZBridge answered /api/v2/catalog 200 after 1.3 s
+2027-01-01 18:43:26.205 Df SiloTV[38749:18b53] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58/data/Containers/Data/Application/C17D939F-6CA4-40B8-8624-9C97A8D4CCC8/Library/HTTPStorages/tech.tiggz.tiggztv
+2027-01-01 18:43:26.331 Df SiloTV[38749:18a9b] (Foundation) TZBridge answered /api/v2/catalog 200 after 1.5 s
+2027-01-01 18:43:26.961 E  SiloTV[38749:188dc] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:43:27.113 Df SiloTV[38749:18a99] (Foundation) TZBridge slow server call /Items 2 s
+2027-01-01 18:43:27.114 Df SiloTV[38749:188ef] (Foundation) TZBridge slow server call /Items 2 s
+2027-01-01 18:43:27.401 Df SiloTV[38749:18b4f] (Foundation) TZBridge slow server call /Items/Latest 2 s
+2027-01-01 18:43:27.476 Df SiloTV[38749:18a98] (Foundation) TZBridge slow server call /Shows/NextUp 3 s
+2027-01-01 18:43:28.506 Df SiloTV[38749:18b50] (Foundation) TZBridge slow server call /Items 4 s
+2027-01-01 18:43:28.507 Df SiloTV[38749:18a9a] (Foundation) TZBridge slow server call /UserItems/Resume 4 s
+2027-01-01 18:43:28.508 Df SiloTV[38749:188c5] (Foundation) TZBridge slow server call /Items 2 s
+2027-01-01 18:43:28.509 Df SiloTV[38749:18a9c] (Foundation) TZBridge answered /api/v2/library/1611865510/sections 200 after 3.6 s
+2027-01-01 18:43:28.556 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/series-tvdb-170551
+2027-01-01 18:43:29.068 Df SiloTV[38749:18a9f] (Foundation) TZBridge slow server call /Items 2 s
+2027-01-01 18:43:29.069 Df SiloTV[38749:18a9f] (Foundation) TZBridge answered /api/v2/library/2089498707/sections 200 after 4.2 s
+2027-01-01 18:43:29.071 Df SiloTV[38749:18a9a] (Foundation) TZBridge answered /api/v2/home/sections 200 after 9.4 s
+2027-01-01 18:43:31.738 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/movie-tmdb-10378
+2027-01-01 18:43:33.520 Df SiloTV[38749:188c5] (Foundation) TZBridge slow server call /Items/dd4eabc817f014419ea69d7ff0d40100 5 s
+2027-01-01 18:43:33.600 Df SiloTV[38749:188c5] (Foundation) TZBridge answered /api/v2/catalog/items/series-tvdb-170551 200 after 5.0 s
+2027-01-01 18:43:33.600 Df SiloTV[38749:18b5d] (Foundation) TZBridge answered /api/v2/catalog/items/movie-tmdb-10378 200 after 1.9 s
+2027-01-01 18:43:35.151 E  SiloTV[38749:188dc] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:43:51.165 E  SiloTV[38749:188c6] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:44:03.555 Df SiloTV[38749:188b0] (Foundation) TZTest item
+2027-01-01 18:44:03.932 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/movie-tmdb-10378
+2027-01-01 18:44:04.378 Df SiloTV[38749:188c6] (Foundation) TZBridge answered /api/v2/catalog/items/movie-tmdb-10378 200 after 0.4 s
+2027-01-01 18:44:04.976 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/search/capabilities
+2027-01-01 18:44:04.977 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/search/capabilities
+2027-01-01 18:44:04.977 Df SiloTV[38749:194ef] (Foundation) TZBridge answered /api/v2/catalog/search/capabilities 200 after 0.0 s
+2027-01-01 18:44:04.977 Df SiloTV[38749:194ef] (Foundation) TZBridge answered /api/v2/catalog/search/capabilities 200 after 0.0 s
+2027-01-01 18:44:04.977 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch/movie-tmdb-10378
+2027-01-01 18:44:04.979 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch/movie-tmdb-10378
+2027-01-01 18:44:04.981 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:44:04.982 Df SiloTV[38749:19546] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:44:05.087 Df SiloTV[38749:194ef] (Foundation) TZBridge answered /api/v2/watch/movie-tmdb-10378 200 after 0.1 s
+2027-01-01 18:44:05.543 Df SiloTV[38749:188c6] (Foundation) TZBridge answered /api/v2/watch/movie-tmdb-10378 200 after 0.6 s
+2027-01-01 18:44:06.932 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/recommendations/similar/movie-tmdb-10378
+2027-01-01 18:44:07.180 Df SiloTV[38749:188c6] (Foundation) TZBridge answered /api/v2/recommendations/similar/movie-tmdb-10378 200 after 0.2 s
+2027-01-01 18:44:23.319 E  SiloTV[38749:19545] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:44:30.740 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch/movie-tmdb-10378
+2027-01-01 18:44:30.743 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:44:30.743 Df SiloTV[38749:1a374] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:44:30.859 Df SiloTV[38749:19545] (Foundation) TZBridge answered /api/v2/watch/movie-tmdb-10378 200 after 0.1 s
+2027-01-01 18:44:48.749 Df SiloTV[38749:188b0] (Foundation) TZTest play
+2027-01-01 18:44:48.774 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/movie-tmdb-10378
+2027-01-01 18:44:48.897 Df SiloTV[38749:1a374] (Foundation) TZBridge answered /api/v2/catalog/items/movie-tmdb-10378 200 after 0.1 s
+2027-01-01 18:44:49.402 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/contract/capabilities
+2027-01-01 18:44:49.404 Df SiloTV[38749:1aa5a] (Foundation) TZBridge answered /api/v2/settings/contract/capabilities 200 after 0.0 s
+2027-01-01 18:44:49.405 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/watch/movie-tmdb-10378
+2027-01-01 18:44:49.410 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/settings/values/effective
+2027-01-01 18:44:49.412 Df SiloTV[38749:19547] (Foundation) TZBridge answered /api/v2/settings/values/effective 200 after 0.0 s
+2027-01-01 18:44:49.647 Df SiloTV[38749:1aa5a] (Foundation) TZBridge answered /api/v2/watch/movie-tmdb-10378 200 after 0.2 s
+2027-01-01 18:44:49.742 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/capabilities
+2027-01-01 18:44:49.742 Df SiloTV[38749:1aa5a] (Foundation) TZBridge answered /api/v2/playback/capabilities 200 after 0.0 s
+2027-01-01 18:44:49.817 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/start
+2027-01-01 18:44:49.820 Df SiloTV[38749:1aa5b] (Foundation) TZBridge answered /api/v2/playback/start 201 after 0.0 s
+2027-01-01 18:44:50.882 Df SiloTV[38749:19547] [de.superuser404.AetherEngine:demux] [AVIOReader] pump conn gen=1 ended with error: cancelled
+2027-01-01 18:44:50.955 Df SiloTV[38749:1aa5b] [de.superuser404.AetherEngine:ffmpeg] [mov,mp4,m4a,3gp,3g2,mj2 @ 0x101680160] [error] Referenced QT chapter track not found
+2027-01-01 18:44:51.325 Df SiloTV[38749:188b0] [com.apple.amp.mediaplayer:RemoteControl] [RCC:0x101645760:MediaRemote-DefaultPlayer] initWithPlayerPath:【 􁊸 LOCL ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】
+2027-01-01 18:44:51.328 Df SiloTV[38749:188b0] [com.apple.amp.mediaplayer:RemoteControl] [RCC:0x101645760:MediaRemote-DefaultPlayer] _startMediaRemoteSync | MRMediaRemoteAddCommandHandlerForPlayer [] playerPath=【 􁊸 LOCL ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】
+2027-01-01 18:44:51.347 Df SiloTV[38749:188b0] [com.apple.amp.mediaremote:MediaRemote] Set: 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 setting ActivePlayerPath to <􀽍 default>
+2027-01-01 18:44:51.347 Df SiloTV[38749:188b0] [com.apple.amp.mediaremote:rr] Request: setNowPlayingPlayer<97B00EC7-8AC1-45B7-8AC8-F43939D87519> for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 because New player 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 was added
+2027-01-01 18:44:51.369 Df SiloTV[38749:188b0] [com.apple.amp.mediaplayer:RemoteControl_Oversize] [RCC] reevaluateCanBeNowPlayingApplication: canBeNowPlayingApplication=YES playerPath=【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 commands=(
+2027-01-01 18:44:51.388 Df SiloTV[38749:188b0] [com.apple.amp.mediaplayer:RemoteControl] <MPRemoteCommandCenter: 0x101645760 (【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】)> [MPRemoteCommandCenter] setSupportedCommands (
+2027-01-01 18:44:51.389 Df SiloTV[38749:188b0] [com.apple.amp.mediaremote:NowPlaying] [MRNowPlaying] MRMediaRemoteSetCanBeNowPlayingForPlayer 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 set to YES
+2027-01-01 18:44:51.390 Df SiloTV[38749:1a373] [com.apple.amp.mediaremote:rr] Response: setNowPlayingPlayer<97B00EC7-8AC1-45B7-8AC8-F43939D87519> returned for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 in 0.0425 seconds
+2027-01-01 18:44:51.400 Df SiloTV[38749:1aa63] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 changed from
+2027-01-01 18:44:51.460 Df SiloTV[38749:1a374] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    tech.tiggz.tiggztv: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2027-01-01 18:44:51.741 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:44:51.742 Df SiloTV[38749:1aa5a] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:44:51.744 E  SiloTV[38749:1ab1a] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:44:51.789 E  SiloTV[38749:1ab1a] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=1): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:44:51.835 Df SiloTV[38749:188b0] [tech.tiggz.tiggztv:Player] start: first frame 2570 ms after the load began, transport=none
+2027-01-01 18:44:51.838 Df SiloTV[38749:1a374] [de.superuser404.AetherEngine:sw.playback] [Renderer] enqueue #1: status=rendering ready=true error=nil
+2027-01-01 18:44:51.893 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/catalog/items/movie-tmdb-10378
+2027-01-01 18:44:51.909 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/home/sections
+2027-01-01 18:44:51.937 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/route-events
+2027-01-01 18:44:51.938 Df SiloTV[38749:1ab1e] (Foundation) TZBridge answered /api/v2/playback/route-events 202 after 0.0 s
+2027-01-01 18:44:52.220 Df SiloTV[38749:1aa63] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 changed from
+2027-01-01 18:44:52.296 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:44:52.296 Df SiloTV[38749:1ab1a] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:44:52.296 E  SiloTV[38749:1aa63] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:44:52.297 E  SiloTV[38749:1aa63] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=2): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:44:53.145 Df SiloTV[38749:1a374] [de.superuser404.AetherEngine:sw.playback] [Renderer] enqueue #30: status=rendering ready=false error=nil
+2027-01-01 18:44:53.300 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:44:53.300 Df SiloTV[38749:1ab1a] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:44:53.301 E  SiloTV[38749:19547] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:44:53.302 E  SiloTV[38749:19547] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=3): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:44:53.347 Df SiloTV[38749:1a373] (Foundation) TZBridge answered /api/v2/catalog/items/movie-tmdb-10378 200 after 1.5 s
+2027-01-01 18:44:53.460 Df SiloTV[38749:1ab41] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 changed from
+2027-01-01 18:44:53.812 Df SiloTV[38749:1aa5a] (Foundation) TZBridge answered /api/v2/home/sections 200 after 1.9 s
+2027-01-01 18:44:54.462 Df SiloTV[38749:1ab1a] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for 【 􁊸 LOCL (Apple TV) ❯ 􀐥 tech.tiggz.tiggztv (38749) ❯ 􀽍 default 】 changed from
+2027-01-01 18:44:55.337 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:44:55.337 Df SiloTV[38749:1aa5b] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:44:55.338 E  SiloTV[38749:1ab41] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:44:55.338 E  SiloTV[38749:1aa5a] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:44:55.338 E  SiloTV[38749:1ab41] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=4): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:44:56.055 Df SiloTV[38749:1a374] [de.superuser404.AetherEngine:sw.playback] [Renderer] enqueue #100: status=rendering ready=false error=nil
+2027-01-01 18:45:00.352 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:45:00.353 Df SiloTV[38749:1aa5b] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:45:00.354 E  SiloTV[38749:19547] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:45:00.354 E  SiloTV[38749:19547] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=5): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:45:01.889 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress
+2027-01-01 18:45:02.150 Df SiloTV[38749:1ab1e] (Foundation) TZBridge answered /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress 200 after 0.3 s
+2027-01-01 18:45:05.361 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:45:05.361 Df SiloTV[38749:1ab41] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:45:05.362 E  SiloTV[38749:1ab41] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:45:05.362 E  SiloTV[38749:1ab41] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=6): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:45:10.363 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:45:10.363 Df SiloTV[38749:1ab1e] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:45:10.364 E  SiloTV[38749:1ab1e] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:45:10.364 E  SiloTV[38749:1ab1e] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=7): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:45:12.199 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress
+2027-01-01 18:45:12.249 Df SiloTV[38749:1ab1e] (Foundation) TZBridge answered /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress 200 after 0.0 s
+2027-01-01 18:45:15.391 Df SiloTV[38749:18912] (Foundation) TZBridge asked GET /api/v2/playback/sessions/control/capabilities
+2027-01-01 18:45:15.392 Df SiloTV[38749:19547] (Foundation) TZBridge answered /api/v2/playback/sessions/control/capabilities 404 after 0.0 s
+2027-01-01 18:45:15.392 E  SiloTV[38749:1a373] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 GET
+2027-01-01 18:45:15.392 E  SiloTV[38749:1a373] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket loop failed for session fa190024-bf95-4b4c-90c4-89734ad40c52 (consecutive=8): problem(SiloTV.APIv2Problem(type: "https://silo.dev/problems/not_supported", title: "This server does not have this.", status: 404, detail: "This server does not have this.", instance: nil, errors: nil, reason: nil))
+2027-01-01 18:45:15.392 E  SiloTV[38749:1a373] [tech.tiggz.tiggztv:PlaybackRealtime] Realtime websocket unavailable after 8 consecutive failures for session fa190024-bf95-4b4c-90c4-89734ad40c52; retrying after cooldown
+2027-01-01 18:45:22.297 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress
+2027-01-01 18:45:22.494 Df SiloTV[38749:1a373] (Foundation) TZBridge answered /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress 200 after 0.2 s
+2027-01-01 18:45:27.346 E  SiloTV[38749:1a373] [tech.tiggz.tiggztv:HTTPClient] HTTP 404 POST
+2027-01-01 18:45:32.501 Df SiloTV[38749:18912] (Foundation) TZBridge asked POST /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress
+2027-01-01 18:45:32.548 Df SiloTV[38749:1a373] (Foundation) TZBridge answered /api/v2/playback/fa190024-bf95-4b4c-90c4-89734ad40c52/progress 200 after 0.0 s
+2027-01-01 18:45:33.544 Df SiloTV[38749:1a374] [de.superuser404.AetherEngine:sw.playback] [Renderer] enqueue #1000: status=rendering ready=false error=nil

@@ -1,0 +1,8 @@
+18:23:15 start
+18:23:22 building
+18:39:06 built
+18:41:20 Jellyfin ready
+18:41:51 test stream made
+18:41:54 TV boot 67F1BDD8-4B39-4312-A5A9-2E3BCDD7BB58
+18:42:58 TV install
+18:46:36 job success, run 12

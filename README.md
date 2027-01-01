@@ -249,6 +249,7 @@ film that runs.
 
 | Problem | Try this |
 |---|---|
+| A Samsung phone blocks the install or an update | Auto Blocker does this. **Settings, Security and privacy, Auto Blocker**: switch it off, install, switch it on again. |
 | "App not installed" | Remove an older TiggzTV first, then install again. |
 | "The server refused the login" in Live TV | Copy the M3U address again. Your subscription may have ended. |
 | Live TV does not load on Wi-Fi | Try mobile data. If that works, your network or a blocker (ad blocker, private DNS, VPN) stops it. |

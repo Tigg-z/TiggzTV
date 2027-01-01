@@ -1,7 +1,7 @@
-127.0.0.1 - - [01/Jan/2027 15:59:24] "GET /list.m3u HTTP/1.1" 200 -
-127.0.0.1 - - [01/Jan/2027 15:59:25] "GET /one.ts HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jan/2027 16:37:43] "GET /list.m3u HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jan/2027 16:37:43] "GET /one.ts HTTP/1.1" 200 -
 ----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 52459)
+Exception occurred during processing of request from ('127.0.0.1', 52777)
 Traceback (most recent call last):
   File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
     self.finish_request(request, client_address)

@@ -232,7 +232,7 @@ enum TZContentIds {
 
 extension Array where Element == TZTitle {
     /// Two copies of one film on a server are one title in the app.
-    func tzUnique() -> [TZTitle] { distinct { TZContentIds.of($0) } }
+    func tzUnique() -> [TZTitle] { tzDistinct { TZContentIds.of($0) } }
 }
 
 /// Numbers for things the other server names with text. The app wants a file and

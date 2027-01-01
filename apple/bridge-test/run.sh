@@ -13,4 +13,4 @@ import PackageDescription
 let package = Package(name: "tz", targets: [.executableTarget(name: "tz", path: "Sources/tz")])
 P
 out=$(cd "$4" && pwd)
-docker run --rm --network host -v "$work:/w" -v "$out:/out" -w /w swift:6.2-noble sh -c 'swift build 2>&1 | grep -E "error:|warning: var" ; .build/debug/tz "$@"' - "$1" "$2" "$3" /out ${5:+"$5"}
+docker run --rm --network host -v "$work:/w" -v "$out:/out" -w /w swift:6.2-noble sh -c 'swift build >build.log 2>&1 || { grep -E "error:" build.log; exit 1; }; .build/debug/tz "$@"' - "$1" "$2" "$3" /out ${5:+"$5"}

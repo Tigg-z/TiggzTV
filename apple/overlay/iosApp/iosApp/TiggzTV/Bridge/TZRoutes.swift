@@ -535,7 +535,7 @@ final class TZRoutes {
         let p = ask.path
         if p[tzAt: 1] == "contract" && ask.method == "GET" {
             if p.count == 3 {
-                return ok(["api_version": 1, "revision": "bridge", "manifest_revision": 1, "contract_etag": "bridge", "definition_count": 0,
+                return ok(["api_version": 1, "revision": "bridge", "manifest_revision": 8, "state": "available", "allowed": true, "contract_etag": "bridge", "definition_count": 0,
                            "supports_batched_effective": true, "scopes": [Any](), "client_families": [Any]()] as TZObject)
             }
             return ok(["definitions": [Any]()])

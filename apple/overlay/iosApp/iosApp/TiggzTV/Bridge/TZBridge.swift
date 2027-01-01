@@ -251,6 +251,8 @@ final class TZBridge: @unchecked Sendable {
             return ok(["server_version": "bridge", "api_major": 2, "contract_digest": "bridge", "server_name": try name(kind, base, token),
                        "links": ["openapi": "/api/v2/openapi.json", "capabilities": "/api/v2/capabilities"]] as TZObject)
         case "system/setup": return ok(["needs_setup": false])
+        // Public in Silo and unknown here: a 401 would start the app's sign-in renewal.
+        case "system/identity": throw TZProblem.missing
         case "theme/branding": return ok(["server_name": try name(kind, base, token)])
         case "auth/signup": return ask.method == "GET" ? ok(["enabled": false, "signup_enabled": false]) : nil
         case "auth/login":

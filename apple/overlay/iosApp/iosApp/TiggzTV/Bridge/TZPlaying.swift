@@ -52,7 +52,7 @@ final class TZPlaying {
     func capabilities() -> TZObject {
         var digest: UInt64 = 0xcbf2_9ce4_8422_2325
         for byte in server.base.utf8 { digest = (digest ^ UInt64(byte)) &* 0x100_0000_01b3 }
-        return tzMade(["installation_id": "bridge-" + String(digest, radix: 16), "state": "available", "allowed": true, "protocol_versions": [3],
+        return tzMade(["installation_id": "bridge-" + String(digest, radix: 16), "revision": "bridge", "state": "available", "allowed": true, "protocol_versions": [3],
                      "features": tzFeatures + ["sequenced_progress_v1"], "bandwidth_probe_automatic": false])
     }
 

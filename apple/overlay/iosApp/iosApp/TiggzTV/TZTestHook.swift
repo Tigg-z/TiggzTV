@@ -27,9 +27,19 @@ struct TZTestHook: ViewModifier {
             try await AuthService.shared.selectProfile(profileId: first.id)
             await skipProfileOffer()
             note("signed-in")
+            await check()
         } catch {
             note("failed: \(error)")
         }
+    }
+
+    /// The reads behind the film page and the player, so that a wrong answer is named.
+    private static func check() async {
+        guard let film = argument.string(forKey: "tzTestFilm") else { return }
+        do { _ = try await SiloAPI.shared.itemDetail(contentId: film); note("film read") }
+        catch { note("film failed: \(error)") }
+        do { _ = try await SiloAPI.shared.watchDetail(contentId: film); note("watch read") }
+        catch { note("watch failed: \(error)") }
     }
 
     /// A new Apple TV asks once whether to remember the profile; nobody is there to answer.

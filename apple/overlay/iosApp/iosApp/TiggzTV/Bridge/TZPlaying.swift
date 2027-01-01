@@ -185,7 +185,8 @@ final class TZPlaying {
                     "subtitles": tzMade(["ass_styling_preserved": false, "bitmap_overlay": false, "bitmap_sidecar": false]),
                 ]),
                 "subtitle": subtitles(file, chosen, burnIn, session.ask, direct),
-                "transformations": [Any](),
+                "transformations": [Any](), "applied_quirks": [Any](), "runtime_corrections": [Any](),
+                "degradation_warnings": [Any](), "subtitle_fidelity_policy": "allow_simplified_rendering",
                 "available_qualities": [original] + ladder.map {
                     tzMade(["label": $0.label, "display_name": $0.name, "height": $0.height, "bitrate_kbps": $0.kbps, "preserves_source": false])
                 },
@@ -196,6 +197,7 @@ final class TZPlaying {
                     "media_file_id": number, "duration_seconds": file.seconds, "container": file.container, "video_codec": file.video,
                     "width": file.width, "height": file.height, "bitrate_kbps": file.kbps, "dynamic_range": file.range,
                     "dolby_vision_profile": file.dolbyProfile, "audio_codec": audio?.codec,
+                    "hdr10_plus": file.range == "hdr10_plus", "dv_enhancement_layer": "none",
                 ]),
             ]),
         ])

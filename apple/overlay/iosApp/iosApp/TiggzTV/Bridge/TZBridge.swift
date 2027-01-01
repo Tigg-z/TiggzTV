@@ -318,6 +318,8 @@ final class TZBridge: @unchecked Sendable {
             guard ask.method == "GET" else { return nil }
             let who = try me()
             let row: TZObject = ["id": who.userKey, "name": who.name, "is_primary": true, "is_child": who.limited,
+                                 "avatar": "", "has_pin": false, "preferred_metadata_language": "",
+                                 "subtitle_language": "", "subtitle_mode": "auto", "show_forced_subtitles": true,
                                  "created_at": tzEpoch, "updated_at": tzEpoch]
             return ok(["max_profiles": 1, "items": [row]] as TZObject)
         default: return nil

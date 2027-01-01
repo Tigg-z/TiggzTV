@@ -190,7 +190,7 @@ final class TZRoutes {
         }
         guard ask.method == "GET" else { return nil }
         switch p[tzAt: 1] {
-        case "capabilities": return ok(["section_item_limit_max": 50])
+        case "capabilities": return ok(["state": "available", "allowed": true, "section_item_limit_max": 50] as TZObject)
         case "layout": return ok(["sections": try homeRows(limit).map { ["id": $0.id, "section_type": $0.type] }])
         case "sections" where p.count == 2: return ok(try sections(homeRows(limit), widths(ask)))
         case "sections":

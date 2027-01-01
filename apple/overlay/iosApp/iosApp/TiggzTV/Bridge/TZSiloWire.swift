@@ -35,7 +35,8 @@ struct TZSiloWire {
     }
 
     func userData(_ t: TZTitle) -> TZObject {
-        tzMade(["played": t.played, "is_in_progress": t.position > 0, "position_seconds": t.position, "duration_seconds": t.seconds])
+        tzMade(["played": t.played, "is_in_progress": t.position > 0, "position_seconds": t.position, "duration_seconds": t.seconds,
+                "watched_count": t.played ? 1 : 0, "unplayed_count": t.played ? 0 : 1, "in_progress_count": t.position > 0 ? 1 : 0])
     }
 
     private static let cast: Set<String> = ["Actor", "GuestStar", "Guest star"]
@@ -100,12 +101,12 @@ struct TZSiloWire {
         let videoTrack = tzMade([
             "index": 0, "codec": v.video, "dolby_vision": v.range == "dolby_vision" ? "dolby_vision" : nil,
             "dv_profile": v.dolbyProfile, "resolution": v.resolution, "width": v.width, "height": v.height,
-            "frame_rate": v.fps, "bitrate": v.kbps, "hdr": v.range != "sdr",
+            "frame_rate": v.fps.map { String(format: "%g", $0) }, "bitrate": v.kbps, "hdr": v.range != "sdr",
             "hdr_format": v.range != "sdr" ? v.range : nil, "hdr10_plus": v.range == "hdr10_plus",
-            "profile": v.profile, "level": v.level, "bit_depth": v.bitDepth,
+            "profile": v.profile, "level": v.level.flatMap { Int($0) }, "bit_depth": v.bitDepth,
         ])
         return tzMade([
-            "file_id": String(fileNumber(v)), "file_name": tzFileName(v.path), "resolution": v.resolution,
+            "file_id": String(fileNumber(v)), "added_at": t?.added ?? "1970-01-01T00:00:00Z", "file_name": tzFileName(v.path), "resolution": v.resolution,
             "codec_video": v.video, "codec_audio": v.audio.first?.codec, "hdr": v.range != "sdr", "container": v.container,
             "file_size": v.size, "duration": v.seconds, "duration_seconds": v.seconds, "bitrate": v.kbps,
             "video_tracks": [videoTrack],
@@ -132,7 +133,7 @@ struct TZSiloWire {
             "content_id": TZContentIds.of(t), "season_number": t.season ?? 0, "is_specials": t.season == 0, "title": t.name,
             "overview": t.overview, "air_date": t.released, "episode_count": t.episodes ?? 0, "poster_url": at(t.poster, w.poster),
             "user_data": tzMade(["played": t.played, "unplayed_count": t.unplayed ?? 0,
-                               "watched_count": max((t.episodes ?? 0) - (t.unplayed ?? 0), 0)]),
+                               "watched_count": max((t.episodes ?? 0) - (t.unplayed ?? 0), 0), "in_progress_count": 0]),
         ])
     }
 

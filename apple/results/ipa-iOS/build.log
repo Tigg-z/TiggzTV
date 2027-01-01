@@ -1,15 +1,15 @@
 | 3    | xcodegen generate --spec '/Users/runner/work/TiggzTV/TiggzTV/ | 1           |
-| 4    | xcodebuild -project /Users/runner/work/TiggzTV/TiggzTV/upstre | 137         |
-| 5    | xcodebuild                                                    | 1579        |
+| 4    | xcodebuild -project /Users/runner/work/TiggzTV/TiggzTV/upstre | 138         |
+| 5    | xcodebuild                                                    | 1779        |
 | 6    | python3 /Users/runner/work/TiggzTV/TiggzTV/upstream/scripts/c | 0           |
-| 7    | set -euo pipefail                                             | 5           |
+| 7    | set -euo pipefail                                             | 8           |
 |      | cd /Users/runner/work/TiggzTV/TiggzTV/upstr                   |             |
 | 💥   | [31mdelete_keychain[0m                                               | 0           |
 | 9    | security default-keychain -d user -s /Users/runner/Library/Ke | 0           |
 | 10   | security list-keychains   -d user -s /Users/runner/Library/Ke | 0           |
 +------+---------------------------------------------------------------+-------------+
 
-[17:47:28]: [32mfastlane.tools just saved you 29 minutes! 🎉[0m
+[18:55:31]: [32mfastlane.tools just saved you 32 minutes! 🎉[0m
 
 #######################################################################
 # fastlane 2.243.1 is available. You are on 2.243.0.
@@ -37,4 +37,4 @@
 * chore: improve logging for docs (part 3 ci) job (#30854) via Connor Tumbleson (@iBotPeaches)
 
 [32mPlease update using `bundle update fastlane`[0m
-[17:47:30]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m
+[18:55:32]: [33mWARNING: Support for your Ruby version (3.3.14) is going away. fastlane will soon require Ruby 3.4.0 or newer.[0m

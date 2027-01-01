@@ -1,2 +1,2 @@
-TiggzTV None {'CanSeek': False, 'IsPaused': False, 'IsMuted': False, 'RepeatMode': 'RepeatNone', 'PlaybackOrder': 'Default'}
+TiggzTV Big Buck Bunny {'PositionTicks': 433428256, 'CanSeek': True, 'IsPaused': False, 'IsMuted': False, 'AudioStreamIndex': 2, 'MediaSourceId': 'cba6fc3162fb4fa99cdd0be3e739a892', 'PlayMethod': 'DirectPlay', 'RepeatMode': 'RepeatNone', 'PlaybackOrder': 'Default'}
 t None {'CanSeek': False, 'IsPaused': False, 'IsMuted': False, 'RepeatMode': 'RepeatNone', 'PlaybackOrder': 'Default'}

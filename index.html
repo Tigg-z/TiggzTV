@@ -31,7 +31,7 @@
 <body>
 <main>
   <h1>TiggzTV</h1>
-  <p id="intro">For Android phones and tablets. You need an account on a Silo, Jellyfin or Plex server.</p>
+  <p id="intro">For Android phones and tablets, Android TV and Windows. You need an account on a Silo, Jellyfin or Plex server.</p>
   <ol>
     <li>
       <h2>1. Download</h2>
@@ -48,7 +48,9 @@
       <a class="button second" id="open" href="tiggztv://start" hidden>Open TiggzTV</a>
     </li>
   </ol>
+  <p><strong>Version 96 is new and has not been tried on a real device yet.</strong></p>
   <p><a href="features.html">See what TiggzTV can do</a></p>
+  <p><a href="known-issues.html">Known issues</a> &middot; <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">Report a problem</a></p>
   <details>
     <summary>On a TV</summary>
     <p>Install the app "Downloader" from the TV's app store. Type the code <strong>4603250</strong> in it, or this address:</p>
@@ -57,7 +59,76 @@
   <details id="windows" hidden>
     <summary>On a Windows PC</summary>
     <p><a class="button second" href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-Windows.exe">Download for Windows</a></p>
-    <p>Windows shows a blue warning, because this app has no paid certificate. Tap "More info", then "Run anyway".</p>
+    <p>Windows shows a blue warning, because this app has no paid certificate. Click "More info", then "Run anyway".</p>
+    <p>Then open TiggzTV from the Start menu and sign in to your server. It is a first version, for 64-bit Windows.</p>
+  </details>
+  <details id="tests">
+    <summary>Test versions (iPhone, iPad, Apple TV, Linux, Mac, Samsung, LG, Fire TV with Vega OS)</summary>
+    <p>These are early. Expect faults, and please <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">report them</a>
+      with your device and its system version (GitHub account). Never post logins, keys or playlist links.</p>
+    <div data-file="TiggzTV-iOS.ipa" hidden>
+      <h2>iPhone and iPad (iOS 18 or newer)</h2>
+      <p>You need an account on a Silo server; Jellyfin and Plex do not work here. Install
+        <a href="https://sidestore.io">SideStore</a> (you need a computer once), <a data-get href="#">download the .ipa</a> on the
+        phone, then in SideStore open My Apps, tap + and pick the file. With a free Apple account SideStore must refresh the app
+        every 7 days. <a href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-iOS-source.tar.gz">Source</a></p>
+      <p><small>Never run on a real iPhone or iPad, and on iPad not yet in the simulator. No TV guide, rating posters, MDBList or updates inside the app.</small></p>
+    </div>
+    <div data-file="TiggzTV-tvOS.ipa" hidden>
+      <h2>Apple TV (tvOS 26)</h2>
+      <p>You need a Silo account and a computer. <a data-get href="#">Download the .ipa</a>, pair the Apple TV (Settings, Remotes
+        and Devices, Remote App and Devices) in <a href="https://github.com/bitxeno/atvloadly">atvloadly</a> and install the file.
+        Use a spare Apple account. <a href="https://github.com/Tigg-z/TiggzTV/releases/latest/download/TiggzTV-tvOS-source.tar.gz">Source</a></p>
+      <p><small>Never run on a real Apple TV.</small></p>
+    </div>
+    <div>
+      <h2>Linux (Ubuntu 24.04 or Mint 22, or newer)</h2>
+      <p><a href="https://github.com/Tigg-z/TiggzTV/releases/download/linux-96/TiggzTV-Linux.deb">Download the .deb</a>, then run <code>sudo apt install ./TiggzTV-Linux.deb</code>.</p>
+      <p><small>Not tried on a real Linux desktop: sound, graphics card, sign-in and films from a server. It does not update itself.</small></p>
+    </div>
+    <div>
+      <h2>Linux (other distributions)</h2>
+      <p><a href="https://github.com/Tigg-z/TiggzTV/releases/download/linux-96/TiggzTV-Linux.tar.xz">Download the .tar.xz</a>. Install mpv's library (<code>libmpv2</code>), unpack it and run <code>tiggztv/bin/tiggztv</code>.</p>
+      <p><small>Not tried on a real Linux PC or on other distributions.</small></p>
+    </div>
+    <div>
+      <h2>Mac with an Apple chip</h2>
+      <p>Apple menu, About This Mac, shows "Apple M...". <a href="https://github.com/Tigg-z/TiggzTV/releases/download/mac-96/TiggzTV-Mac-arm64.tar.gz">Download</a>, double-click the file and drag
+        TiggzTV to Applications. The app is not signed by Apple, so run this once in Terminal, then open TiggzTV:</p>
+      <p><code>xattr -dr com.apple.quarantine /Applications/TiggzTV.app</code></p>
+      <p><small>macOS 12 or newer, tried only on 15.8 on a test machine. Not tried: a real Mac, sound, sign-in, server films,
+        Live TV. It does not update itself.</small></p>
+    </div>
+    <div>
+      <h2>Mac with an Intel chip</h2>
+      <p>About This Mac shows "Intel". <a href="https://github.com/Tigg-z/TiggzTV/releases/download/mac-96/TiggzTV-Mac-x64.tar.gz">Download</a> and install as above.</p>
+      <p><small>Tried only on a virtual test machine, where video stuttered at times. The other limits above apply too.</small></p>
+    </div>
+    <div>
+      <h2>Samsung TV (2020 or newer)</h2>
+      <p><a href="https://github.com/Tigg-z/TiggzTV/releases/download/tv-96/TiggzTV-Samsung.wgt">Download the .wgt</a>. You need a computer on the same network and a free Samsung account.
+        On the TV open Apps, type 12345, switch Developer mode on, enter your computer's IP address and restart the TV.
+        Then install the file with <a href="https://github.com/Apps2Samsung/Apps2Samsung">Apps2Samsung</a>, which signs it for your TV.</p>
+      <p><small>Never run on a real TV.</small></p>
+    </div>
+    <div>
+      <h2>LG TV (2020 or newer)</h2>
+      <p><a href="https://github.com/Tigg-z/TiggzTV/releases/download/tv-96/TiggzTV-LG.ipk">Download the .ipk</a>. You need a computer on the same network and a free LG developer account.
+        Install "Developer Mode" on the TV, sign in, switch Dev Mode and then Key Server on, and add the TV in
+        <a href="https://github.com/webosbrew/dev-manager-desktop">webOS Dev Manager</a> to install the file.
+        The developer session lasts 1000 hours: <a href="https://www.webosbrew.org/devmode/">renew it</a>, or the TV removes the app.</p>
+      <p><small>Never run on a real TV.</small></p>
+    </div>
+    <div>
+      <h2>Fire TV with Vega OS</h2>
+      <p>Not for Fire TVs that run Fire OS: use the Android TV app there. <a href="https://github.com/Tigg-z/TiggzTV/releases/download/tv-96/TiggzTV-Vega.vpkg">Download the .vpkg</a>. You need a
+        free Amazon developer account and the Vega SDK on a Mac, Linux or Windows (WSL 2) computer
+        (<a href="https://developer.amazon.com/docs/vega/2.0/developer-mode">Amazon's guide</a>). Switch on Developer Mode on the
+        TV (press OK 7 times on the device name under My Fire TV, About), then run:</p>
+      <p><code>vega devmode login</code><br><code>vega devmode enable-device --code YOUR-CODE</code><br>
+        <code>vega device install-app --packagePath TiggzTV-Vega.vpkg</code></p>
+      <p><small>This app has never started on a Fire TV, real or virtual.</small></p>
+    </div>
   </details>
   <details>
     <summary>If something does not work</summary>
@@ -65,12 +136,23 @@
     <p>The Open button does nothing: install TiggzTV first, then come back to this page.</p>
   </details>
   <p style="margin-top:28px"><small>TiggzTV is an unofficial app, based on Silo for Android, and is not made by the Silo team. It is free software (AGPL-3.0):
-    the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.</small></p>
+    the source code is with <a href="https://github.com/Tigg-z/TiggzTV/releases/latest">each version</a>.
+    TiggzTV is free: if you paid for it, someone tricked you. The name TiggzTV and its logo are not part of that licence.</small></p>
 </main>
 <script>
   // The Windows app is not in each version.
   fetch('version.json').then(function (r) { return r.json(); }).then(function (news) {
-    document.getElementById('windows').hidden = !(news.files && news.files['TiggzTV-Windows.exe']);
+    var box = document.getElementById('windows');
+    box.hidden = !(news.files && news.files['TiggzTV-Windows.exe']);
+    if (/Windows NT/.test(navigator.userAgent)) box.open = true;
+    // A test version shows only when this release holds its file.
+    document.querySelectorAll('[data-file]').forEach(function (entry) {
+      var name = entry.getAttribute('data-file');
+      // "kept": the file of an earlier version, because this one has no new build of that app.
+      if (!(news.files && news.files[name]) && !(news.kept && news.kept.indexOf(name) >= 0)) return;
+      entry.querySelector('[data-get]').href = 'https://github.com/Tigg-z/TiggzTV/releases/latest/download/' + name;
+      entry.hidden = document.getElementById('tests').hidden = false;
+    });
   }).catch(function () {});
 
   // The server's address comes after the #, which a browser never sends to this site.

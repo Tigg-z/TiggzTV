@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiggzTV known issues</title>
+<style>
+  body { margin: 0; background: #111315; color: #f4f5f6; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 30px; margin: 0 0 6px; } h2 { font-size: 20px; margin: 32px 0 8px; }
+  p, li, td, th { color: #c9ced3; }
+  a { color: #9fd3ff; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 9px 8px; border-top: 1px solid #2b2f33; }
+  th { color: #f4f5f6; }
+  small { color: #8d9399; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Known issues</h1>
+  <p>TiggzTV is new, and you help to test it. Look here first. If your fault is not in the list,
+  <a href="https://github.com/Tigg-z/TiggzTV/issues/new/choose">report it</a> with your device, its system version and what you did
+  (GitHub account). Never post logins, keys or playlist links.</p>
+  <p><small>Last changed: 31 December 2026. About version 96. Planned versions can move.</small></p>
+
+  <h2>Broken or wrong</h2>
+  <table>
+    <tr><th>App</th><th>What happens</th><th>State</th></tr>
+    <tr><td>Windows</td><td>A film that the server must convert can take more than 10 seconds to start.</td><td>Partly improved. Part of the wait is the server.</td></tr>
+    <tr><td>Apps of 94 and 95</td><td>The update page calls version 96 "version 9600".</td><td>The number looks odd, the update is right.</td></tr>
+  </table>
+
+  <h2>Fixed in 96, please check</h2>
+  <ul>
+    <li>Windows: moving things in a video showed bands. Not yet confirmed on a real show.</li>
+  </ul>
+
+  <h2>Being worked on</h2>
+  <table>
+    <tr><th>What</th><th>State</th></tr>
+    <tr><td>Updates that install by themselves on the Mac and Linux test versions</td><td>Later</td></tr>
+  </table>
+
+  <h2>Not tested yet: please try these</h2>
+  <p>"Not tested" means that nobody has tried it on a real device. It may work, or not.</p>
+  <table>
+    <tr><th>App</th><th>What to try</th></tr>
+    <tr><td>Phone and tablet</td><td>Updates that install by themselves, and everything new in 95: your own Home rows, profiles, the same watch progress on several servers, Watch together, Trakt.</td></tr>
+    <tr><td>Android TV</td><td>The same, and the phone as remote: pairing, arrows, typing, "Play on TV". The download code for the TV app.</td></tr>
+    <tr><td>Windows</td><td>The installer and updates on other PCs, Live TV, several servers, sound formats such as Dolby and DTS.</td></tr>
+    <tr><td>iPhone, iPad, Apple TV</td><td>Everything, on a real device: install, sign-in to a Silo server, films, Live TV. Jellyfin and Plex do not work here yet.</td></tr>
+    <tr><td>Samsung, LG, Fire TV with Vega OS</td><td>Everything, on a real TV: install, sign-in, films, Live TV. The Vega app has never started.</td></tr>
+    <tr><td>Linux</td><td>Everything, on a real desktop: install, sound, graphics card, sign-in, films, Live TV. It does not update itself.</td></tr>
+    <tr><td>Mac</td><td>Everything, on a real Mac: the first-open step, sound, sign-in, films, Live TV. Intel Macs can stutter. No deinterlacing.</td></tr>
+    <tr><td>With Plex</td><td>Watching away from home, and Plex Home profiles.</td></tr>
+  </table>
+
+  <h2>How it is meant to work</h2>
+  <ul>
+    <li>Downloads work from your main server only.</li>
+    <li>New-episode messages need a Silo server.</li>
+    <li>Watch together does not include Live TV.</li>
+    <li>Windows shows a warning at install, because the app has no paid certificate.</li>
+  </ul>
+
+  <p><a href="./">Back to the download page</a></p>
+</main>
+</body>
+</html>

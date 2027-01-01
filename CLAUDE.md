@@ -3,7 +3,7 @@
 TiggzTV is a changed version of [Silo for Android](https://github.com/Silo-Server/silo-android) (Kotlin and Jetpack Compose),
 for Android phones, tablets and Android TV. Licence: AGPL-3.0-or-later. It is not an official Silo, Jellyfin or Plex app.
 
-This file describes version 94. If the code and this file differ, the code is right.
+This file describes version 96. Whole numbers are main releases with features; 95.1, 95.2 are bug fixes. If the code and this file differ, the code is right.
 
 It has two parts: **help for a person who uses the app**, and **the source for a person who changes it**.
 
@@ -13,8 +13,8 @@ suggest sources of channels, films or series. If this guide does not say somethi
 
 ## Help for users
 
-Which file: `TiggzTV.apk` for a phone or tablet, `TiggzTV-for-TV.apk` for an Android TV or Google TV. There is no version for
-iPhone or for Samsung or LG TVs. For Windows there is a first version, `TiggzTV-Windows.exe`, on the same download page. It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**. Download page: <https://tigg-z.github.io/TiggzTV/>
+Which file: `TiggzTV.apk` for a phone or tablet, `TiggzTV-for-TV.apk` for an Android TV or Google TV. Linux, Mac, Samsung, LG and Fire TV (Vega OS only) versions are early tests: they are on the
+download page under **Test versions** when they exist. iPhone, iPad and Apple TV are early test versions too: they need a Silo server, are installed by sideloading (SideStore on a phone, atvloadly for Apple TV) and have never run on a real device. For Windows there is a first version, `TiggzTV-Windows.exe`, on the same download page. It is new, and Windows shows a warning when you open it: tap **More info**, then **Run anyway**. Download page: <https://tigg-z.github.io/TiggzTV/>
 
 ### What you need
 
@@ -49,8 +49,10 @@ Only the server account is necessary. You can add the others at any time, or nev
 **Phone and tablet.** The bar at the bottom has Home, Collections, For You, Live TV and Calendar.
 
 - At the top of **Home** you switch between Movies, Series, Cartoons, Documentaries and, if you turn it on, Anime.
-- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes". Today both need a Silo server.
-- **For You** is made from what you watched, and from your MDBList lists if you added a key.
+- **Pick for me** finds something when you cannot choose. The search also reads wishes such as "funny films under 90 minutes". Each suggestion says why it is there.
+- **For You** is made from what you watched, and from your MDBList lists and Trakt if they were added. A title page shows More Like This.
+- **Home rows**: hold a row title or tap Customise Home (phone); hold a card or open Settings, Home layout (TV). With Jellyfin
+  or Plex, rows can be moved and hidden, not added.
 - In **Live TV**, tap a channel to see what is on now and later, and set a reminder. Hold it to play at once. Swipe sideways on
   the picture to change the channel.
 - After a film or an episode the app can ask for your rating (with an MDBList key).
@@ -60,7 +62,12 @@ Only the server account is necessary. You can add the others at any time, or nev
 on, and OK plays it. The TiggzTV part of **Settings** holds Live TV, posters, updates and **Rows and the home button**, which opens
 TiggzTV with the home button or adds rows to the TV's own home screen. Not every TV allows this.
 
-**Updates**: the app tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+**Updates**: from version 96, Android 12+ installs a new version after you leave the app, and Windows when you close it (switch: **Update by itself**). Older Android and Linux ask first. The app also tells you when there is a new version. You can also look in **Settings, TiggzTV** (on a TV: **Updates** on the same page as Live TV).
+
+### Windows
+
+A 64-bit PC, first version. Download it from the download page (**On a Windows PC**), open the `.exe`, click **More info**, then
+**Run anyway**, and open TiggzTV from the Start menu. It has no widgets, casting or phone remote.
 
 ### Add the extras
 
@@ -71,6 +78,30 @@ Everything below is in the app under **Settings, TiggzTV**.
 On the phone, **Settings, TiggzTV, More servers** adds Jellyfin servers or a Plex account next to your main server. There is no
 "which server" button: the main server is asked first, and the others fill in what it does not have. This part is new, so some
 things may not work with each server. Plex has its own rules for playing away from home.
+
+With more than one server, watched marks and resume points are copied between them (switch in **More servers**, not for
+children's profiles), and a title page lists the other servers' copies. Downloads work from the main server only.
+
+#### People in a home
+
+Silo profiles work as before. Jellyfin: **Add an account** for each person. Plex: the Plex Home people show as profiles with their
+PIN and limits. A child's profile gets no settings or sign-out (if a grown-up's profile or a PIN exists) and no adult channels.
+
+#### Watch together
+
+Profile menu, **Watch together**, **Start a party**; the others type the code and **Join**. Each plays their own copy. Not for
+Live TV or for titles that a server did not recognise. A small relay passes the title's id, the position, play or pause and the
+typed name; no video or logins. Silo's own Watch Party is off at first (Settings, General, Features).
+
+#### Trakt (optional)
+
+Off at first, per profile: **Settings, TiggzTV, Trakt, Connect Trakt**, then type the code on Trakt's page.
+
+#### Phone as the TV's remote
+
+TV: **Settings, TiggzTV**, switch on **Phone remote**, **Pair a phone**, scan the code, compare the number. Phone: **Settings,
+TiggzTV, Open the TV remote**. Same Wi-Fi, TiggzTV open on the TV, same server to play a title there. Silo's own casting is off
+on the TV at first; the switch is **Silo casting, without pairing**.
 
 #### Lists and ratings: MDBList
 
@@ -144,6 +175,8 @@ film that runs.
 
 ### If something does not work
 
+First check the known issues: <https://tigg-z.github.io/TiggzTV/known-issues.html>
+
 | Problem | Try this |
 |---|---|
 | "App not installed" | Remove an older TiggzTV first, then install again. |
@@ -151,12 +184,14 @@ film that runs.
 | Live TV does not load on Wi-Fi | Try mobile data. If that works, your network or a blocker (ad blocker, private DNS, VPN) stops it. |
 | Channels, but no guide | Add the XMLTV address. Not each channel has a guide. |
 | Normal posters with an RPDB key | RPDB may not know the title, or your key has no requests left. |
-| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. |
+| Something else | **Settings, TiggzTV, Share a problem report** makes a file without your logins and keys. From version 96 the button is **Settings, TiggzTV, Report a problem**. |
 
 ### Your data
 
 Keys, playlist addresses and logins stay on your device. The app sends them only to the service they belong to, or to your own
-TV when you ask for it.
+TV when you ask for it. Watch together uses a small relay, as described above.
+
+TiggzTV uses Trakt but is not endorsed or certified by Trakt.
 
 
 ## For people who change the app
@@ -191,7 +226,9 @@ Most of it is in a `tigz` package, so that updates from Silo merge with less wor
 Both apps (`android-shared/src/androidMain/kotlin/org/siloserver/silo/android/tigz`):
 `TigzSettings.kt` (settings, encrypted on the device), `RpdbPosters.kt` (rating posters), `MdbList.kt` and `RatingQuestion.kt`
 (ratings), `PosterMarks.kt` (icons on posters), `SetupFile.kt`, `livetv/` (M3U, XMLTV guide, search, reminders), `foryou/`
-(For You and taste), `tv/` (phone-to-TV setup), `update/` (update check and install).
+(For You, taste, More Like This), `trakt/`, `party/` (watch together), `remote/` (phone remote), `tv/` (phone-to-TV setup),
+`update/` (update check and install). Watch progress between servers is `WatchSync.kt` in the bridge; Plex Home people are
+`PlexPeople.kt`. The party relay and its message format are in `tigztv/party/`; the PC apps are in `desktopApp/`.
 
 Phone only (`androidApp/src/androidMain/kotlin/org/siloserver/silo/android/tigz`):
 `TigzSettingsActivity.kt` (the settings page), `setup/` and `builder/` and `silolists/` (first-time setup, friend link),

@@ -152,8 +152,12 @@ jobs:
                     python3 -I -c 'import sys,json;[print(s.get("Client"), s.get("NowPlayingItem",{}).get("Name"), s.get("PlayState",{})) for s in json.load(sys.stdin)]' > "$r/$kind-sessions.txt"; }
               fi
               cp "$(xcrun simctl get_app_container "$udid" $app data)/tmp/tz-test.txt" "$r/$kind-signin.txt" || true
+              # Whether the server itself was slow.
+              curl -s -m 60 -o /dev/null -w 'Users/Me %{http_code} in %{time_total} s\n' -H "Authorization: MediaBrowser Token=\"$(tail -1 /tmp/jf.token)\"" \
+                http://127.0.0.1:8096/Users/Me > "$r/$kind-jellyfin.txt" || true
+              cat /tmp/jf/log/*.log 2>/dev/null | grep -E '\[(WRN|ERR)\]|Slow HTTP' | tail -40 >> "$r/$kind-jellyfin.txt" || true
               limit 120 xcrun simctl spawn "$udid" log show --last 15m --style compact --predicate 'process BEGINSWITH "Silo"' 2>/dev/null |
-                grep -E 'TZTest|[Ee]rror|[Ff]ail' | tail -120 > "$r/$kind-app.log" || true
+                grep -E 'TZTest|TZBridge|[Ee]rror|[Ff]ail' | grep -vE 'SecError|renderbox' | tail -300 > "$r/$kind-app.log" || true
               limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
             fi
 

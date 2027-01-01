@@ -25,10 +25,17 @@ struct TZTestHook: ViewModifier {
             let profiles = try await AuthService.shared.getProfiles()
             guard let first = profiles.first else { return note("failed: no profile") }
             try await AuthService.shared.selectProfile(profileId: first.id)
+            await skipProfileOffer()
             note("signed-in")
         } catch {
             note("failed: \(error)")
         }
+    }
+
+    /// A new Apple TV asks once whether to remember the profile; nobody is there to answer.
+    @MainActor
+    private static func skipProfileOffer() {
+        ProfileLaunchPreferences.shared.behavior = .automatic
     }
 
     @MainActor
@@ -36,6 +43,7 @@ struct TZTestHook: ViewModifier {
         guard let film = argument.string(forKey: "tzTestFilm"),
               let url = URL(string: "silo://\(what)/\(film)") else { return }
         try? await Task.sleep(for: .seconds(45))
+        skipProfileOffer()
         SiloDeepLinkCoordinator.shared.receive(url)
         note(what)
     }

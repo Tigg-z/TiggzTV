@@ -112,16 +112,36 @@ final class TZBridgeProtocol: URLProtocol, @unchecked Sendable {
         guard TZApple.bridge.answers(url) else { return forward(url) }
         let request = self.request
         let body = request.httpBody ?? request.httpBodyStream.map(Self.read)
+        let answer = onLoadingThread()
+        let started = Date()
+        #if DEBUG
+        NSLog("TZBridge asked %@ %@", request.httpMethod ?? "GET", url.path)
+        #endif
         Self.work.addOperation { [weak self] in
-            guard let reply = TZApple.bridge.handle(method: request.httpMethod ?? "GET", url: url,
-                                                    headers: request.allHTTPHeaderFields ?? [:], body: body),
-                  let self, !self.stopped.with({ $0 }),
-                  let response = HTTPURLResponse(url: url, statusCode: reply.status, httpVersion: "HTTP/1.1",
-                                                 headerFields: ["Content-Type": reply.type, "Content-Length": String(reply.body.count)])
-            else { return }
-            self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-            self.client?.urlProtocol(self, didLoad: reply.body)
-            self.client?.urlProtocolDidFinishLoading(self)
+            let reply = TZApple.bridge.handle(method: request.httpMethod ?? "GET", url: url,
+                                              headers: request.allHTTPHeaderFields ?? [:], body: body)
+            #if DEBUG
+            NSLog("TZBridge answered %@ %d after %.1f s", url.path, reply?.status ?? 0, Date().timeIntervalSince(started))
+            #endif
+            answer {
+                guard let self, !self.stopped.with({ $0 }) else { return }
+                guard let reply, let response = HTTPURLResponse(url: url, statusCode: reply.status, httpVersion: "HTTP/1.1",
+                    headerFields: ["Content-Type": reply.type, "Content-Length": String(reply.body.count)])
+                else { self.client?.urlProtocol(self, didFailWithError: URLError(.unsupportedURL)); return }
+                self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                self.client?.urlProtocol(self, didLoad: reply.body)
+                self.client?.urlProtocolDidFinishLoading(self)
+            }
+        }
+    }
+
+    /// The loading system wants its answers on the thread that asked.
+    private func onLoadingThread() -> (@escaping () -> Void) -> Void {
+        let loop: CFRunLoop = CFRunLoopGetCurrent()
+        let mode = RunLoop.current.currentMode?.rawValue ?? RunLoop.Mode.default.rawValue
+        return { work in
+            CFRunLoopPerformBlock(loop, mode as CFString, work)
+            CFRunLoopWakeUp(loop)
         }
     }
 
@@ -129,12 +149,15 @@ final class TZBridgeProtocol: URLProtocol, @unchecked Sendable {
         guard let copy = (request as NSURLRequest).mutableCopy() as? NSMutableURLRequest else { return }
         for (name, value) in TZApple.bridge.mediaHeaders(url) ?? [:] { copy.setValue(value, forHTTPHeaderField: name) }
         URLProtocol.setProperty(true, forKey: Self.handled, in: copy)
+        let answer = onLoadingThread()
         forwarded = Self.plain.dataTask(with: copy as URLRequest) { [weak self] data, response, error in
-            guard let self, !self.stopped.with({ $0 }) else { return }
-            if let error { self.client?.urlProtocol(self, didFailWithError: error); return }
-            if let response { self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .allowed) }
-            if let data { self.client?.urlProtocol(self, didLoad: data) }
-            self.client?.urlProtocolDidFinishLoading(self)
+            answer {
+                guard let self, !self.stopped.with({ $0 }) else { return }
+                if let error { self.client?.urlProtocol(self, didFailWithError: error); return }
+                if let response { self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .allowed) }
+                if let data { self.client?.urlProtocol(self, didLoad: data) }
+                self.client?.urlProtocolDidFinishLoading(self)
+            }
         }
         forwarded?.resume()
     }

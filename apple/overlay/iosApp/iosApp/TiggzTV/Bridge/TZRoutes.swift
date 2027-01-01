@@ -77,7 +77,8 @@ final class TZRoutes {
         case "collections": return get && p.count == 1 ? empty(["page": tzEnd]) : nil
         case "images":
             let slots = ["poster", "backdrop", "logo", "still", "photo"]
-            return ok(tzMade(["state": "available", "delivery": "direct", "sizes": [Any](),
+            return ok(tzMade(["state": "available", "delivery": "direct", "param": "", "sizes": [Any](), "widths": TZObject(),
+                            "original_max_width_px": 3840,
                             "slot_width_params": Dictionary(uniqueKeysWithValues: slots.map { ($0, "\($0)_width") })]))
         case "notifications": return get && p[tzAt: 1] == "unread-count" ? ok(["count": 0, "unread_count": 0]) : nil
         default: return nil

@@ -129,7 +129,13 @@ struct TZNet {
             out.with { $0 = (data, response, error) }
             done.signal()
         }.resume()
+        let started = Date()
         done.wait()
+        #if DEBUG
+        if Date().timeIntervalSince(started) > 2 {
+            NSLog("TZBridge slow server call %@ %.0f s", request.url?.path ?? "", Date().timeIntervalSince(started))
+        }
+        #endif
         let (data, response, error) = out.with { $0 }
         if let error { throw error }
         guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }

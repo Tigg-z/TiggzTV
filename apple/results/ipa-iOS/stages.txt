@@ -1,4 +1,4 @@
-15:35:10 start
-16:11:32 ipa built
-TiggzTV-iOS-9.ipa 39337691 bytes
-16:11:46 job success, run 9
+16:23:57 start
+16:55:03 ipa built
+TiggzTV-iOS-10.ipa 39332714 bytes
+16:55:18 job success, run 10

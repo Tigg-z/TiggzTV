@@ -52,6 +52,31 @@ text = (ROOT / start).read_text("utf-8")
 edit(start, "rootContent\n                .onOpenURL", "rootContent\n                .modifier(TZTestHook())\n                .onOpenURL",
      count=text.count("rootContent\n                .onOpenURL"))
 
+# Jellyfin and Plex: the bridge (overlay TiggzTV/Bridge) answers Silo's API for them.
+# A typed address is looked at before the app asks it anything.
+edit("iosApp/iosApp/Screens/Auth/AuthService.swift",
+     "        try Task.checkCancellation()\n        let id = ServerRegistry.serverId(for: normalized)\n",
+     "        _ = await TZApple.learn(normalized)\n"
+     "        try Task.checkCancellation()\n        let id = ServerRegistry.serverId(for: normalized)\n")
+edit("iosApp/iosApp/Networking/HTTPClient.swift",
+     "        config.requestCachePolicy = .reloadIgnoringLocalCacheData\n",
+     "        config.requestCachePolicy = .reloadIgnoringLocalCacheData\n        TZApple.protocols(config)\n")
+edit("iosApp/iosApp/Components/Images/PosterImageCache.swift",
+     "                session.urlCache = nil\n",
+     "                session.urlCache = nil\n                TZApple.protocols(session)\n")
+# Their films and subtitles are addresses of their own, signed their own way.
+edit("iosApp/iosApp/Screens/Player/StreamRequest.swift",
+     "        if raw.hasPrefix(\"file://\") {\n",
+     "        if let headers = TZApple.mediaHeaders(raw, serverURL: normalizedServer, token: accessToken),\n"
+     "           let url = URL(string: raw) {\n"
+     "            return StreamRequest(url: url, headers: headers, serverUrl: normalizedServer, capturedAuth: capturedAuth)\n"
+     "        }\n\n"
+     "        if raw.hasPrefix(\"file://\") {\n")
+edit("iosApp/iosApp/Screens/Player/PlayerViewModel.swift",
+     "                && !v3.isForReceiver\n                && v3.serverFeatures.contains(PlaybackProtocolV3.headerAuthenticatedMediaFeature)\n",
+     "                && !v3.isForReceiver\n                && !TZApple.isBridged(streamRequest.serverUrl)\n"
+     "                && v3.serverFeatures.contains(PlaybackProtocolV3.headerAuthenticatedMediaFeature)\n")
+
 # Own app id, so it installs beside Silo's app.
 for config in (ROOT / "iosApp" / "Signing").glob("*.xcconfig"):
     body = config.read_text("utf-8")

@@ -17,7 +17,8 @@ struct TZTestHook: ViewModifier {
         try? (before + text + "\n").write(to: file, atomically: true, encoding: .utf8)
     }
 
-    private static func signIn(_ server: String) async {
+    /// `tries`: the build server's simulators can take longer than the app waits for an answer.
+    private static func signIn(_ server: String, tries: Int = 3) async {
         do {
             _ = try await AuthService.shared.checkServer(url: server)
             try await AuthService.shared.login(username: argument.string(forKey: "tzTestUser") ?? "",
@@ -30,6 +31,9 @@ struct TZTestHook: ViewModifier {
             await check()
         } catch {
             note("failed: \(error)")
+            guard tries > 1 else { return }
+            try? await Task.sleep(for: .seconds(20))
+            await signIn(server, tries: tries - 1)
         }
     }
 

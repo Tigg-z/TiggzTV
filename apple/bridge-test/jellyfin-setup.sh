@@ -6,12 +6,15 @@ J=$1; media=$2; here=$3; ffmpeg=${4:-ffmpeg}
 film="$here/Movies/Big Buck Bunny (2008)"; show="$here/Shows/Pioneer One (2010)"
 mkdir -p "$film" "$show/Season 01"
 "$ffmpeg" -nostdin -loglevel error -y -f lavfi -i testsrc=size=1280x720:rate=24 -f lavfi -i sine=frequency=440 \
-  -t 400 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac "$film/Big Buck Bunny (2008).mp4"
+  -t 400 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac "$here/plain.mp4"
+printf ';FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1\nSTART=0\nEND=200\ntitle=One\n[CHAPTER]\nTIMEBASE=1/1\nSTART=200\nEND=400\ntitle=Two\n' > "$here/chapters.txt"
+"$ffmpeg" -nostdin -loglevel error -y -i "$here/plain.mp4" -i "$here/chapters.txt" -map 0 -map_metadata 1 -map_chapters 1 -c copy "$film/Big Buck Bunny (2008).mp4"
+rm "$here/plain.mp4" "$here/chapters.txt"
 "$ffmpeg" -nostdin -loglevel error -y -f lavfi -i smptebars=size=400x600 -frames:v 1 "$film/poster.jpg"
 "$ffmpeg" -nostdin -loglevel error -y -f lavfi -i testsrc2=size=1280x720 -frames:v 1 "$film/backdrop.jpg"
 printf '1\n00:00:01,000 --> 00:05:00,000\nTiggzTV test subtitle\n' > "$film/Big Buck Bunny (2008).en.srt"
 cat > "$film/movie.nfo" <<'X'
-<movie><title>Big Buck Bunny</title><year>2008</year><genre>Animation</genre><mpaa>G</mpaa><rating>6.4</rating><premiered>2008-04-10</premiered><plot>A large rabbit takes revenge.</plot><uniqueid type="tmdb" default="true">10378</uniqueid><uniqueid type="imdb">tt1254207</uniqueid><actor><name>Test Actor</name><role>Bunny</role></actor><director>Sacha Goedegebure</director></movie>
+<movie><title>Big Buck Bunny</title><year>2008</year><genre>Animation</genre><mpaa>G</mpaa><rating>6.4</rating><premiered>2008-04-10</premiered><plot>A large rabbit takes revenge.</plot><uniqueid type="tmdb" default="true">10378</uniqueid><uniqueid type="imdb">tt1254207</uniqueid><actor><name>Test Actor</name><role>Bunny</role></actor><director>Sacha Goedegebure</director><trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=aqz-KE-bpKQ</trailer></movie>
 X
 printf '<tvshow><title>Pioneer One</title><year>2010</year><genre>Drama</genre><plot>A test show.</plot><uniqueid type="tvdb" default="true">170551</uniqueid></tvshow>\n' > "$show/tvshow.nfo"
 for e in 1 2 3; do cp "$film/Big Buck Bunny (2008).mp4" "$show/Season 01/Pioneer One (2010) - S01E0$e.mp4"; done

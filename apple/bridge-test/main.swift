@@ -135,6 +135,7 @@ for (name, containers) in [("direct", ["mp4", "mov"]), ("converted", ["mov"])] {
     fetch("\(name) stream", stream)
     if let subtitle = plan?.obj("subtitle")?.obj("artifact")?.text("url") { fetch("\(name) subtitle", subtitle) }
     let session = start.text("session_id") ?? ""
+    check("\(name) session name is a UUID", UUID(uuidString: session)?.uuidString.lowercased() == session, session)
     call("progress-\(name)", "POST", "playback/\(session)/progress", ["sequence": 1, "position": 350.0, "is_paused": false])
     call("progress2-\(name)", "POST", "playback/\(session)/progress", ["sequence": 2, "position": 100.0, "is_paused": false])
     call("stop-\(name)", "DELETE", "playback/\(session)", ["position": 100.0, "stop_id": "s"])

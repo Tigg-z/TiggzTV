@@ -84,7 +84,7 @@ struct TZSiloWire {
 
     private func trailer(_ url: String) -> TZObject? {
         guard let found = url.range(of: "(?:v=|youtu\\.be/|embed/)[A-Za-z0-9_-]{11}", options: .regularExpression) else { return nil }
-        return tzMade(["kind": "trailer", "site": "youtube", "site_key": String(url[found].suffix(11))])
+        return tzMade(["kind": "trailer", "is_official": false, "site": "youtube", "site_key": String(url[found].suffix(11))])
     }
 
     /// What the player reads before a start: like `detail`, with the markers named as the watch route does.
@@ -120,7 +120,7 @@ struct TZSiloWire {
                       "default": s.isDefault, "external": s.external, "hearing_impaired": s.hearingImpaired])
             },
             "chapters": v.chapters.enumerated().map { i, chapter in
-                tzMade(["index": i, "title": chapter.0, "start_seconds": chapter.1,
+                tzMade(["index": i, "title": chapter.0, "source": "embedded", "start_seconds": chapter.1,
                       "end_seconds": v.chapters[tzAt: i + 1]?.1 ?? max(v.seconds, chapter.1)])
             },
             "edition_raw": many ? v.name : nil, "edition_key": many ? v.name : nil,

@@ -15,7 +15,8 @@ private let tzRungs = [
     TZRung(label: "360p", name: "360p", height: 360, kbps: 300),
 ]
 
-private func tzNewId() -> String { UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased() }
+/// The Apple app accepts a playback session only when its name is a lower-case UUID.
+private func tzNewId() -> String { UUID().uuidString.lowercased() }
 
 /// Silo's playback plans for a file on another server. The device plays the file
 /// as it is when it can; if not, the other server converts it. A plan that failed

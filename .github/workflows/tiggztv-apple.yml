@@ -157,7 +157,7 @@ jobs:
                 http://127.0.0.1:8096/Users/Me > "$r/$kind-jellyfin.txt" || true
               cat /tmp/jf/log/*.log 2>/dev/null | grep -E '\[(WRN|ERR)\]|Slow HTTP' | tail -40 >> "$r/$kind-jellyfin.txt" || true
               limit 120 xcrun simctl spawn "$udid" log show --last 15m --style compact --predicate 'process BEGINSWITH "Silo"' 2>/dev/null |
-                grep -E 'TZTest|TZBridge|[Ee]rror|[Ff]ail' | grep -vE 'SecError|renderbox' | tail -300 > "$r/$kind-app.log" || true
+                grep -E 'TZTest|TZBridge|tech\.tiggz|AetherEngine.*[Ee]rror' | grep -v 'events/ws-ticket' | head -700 > "$r/$kind-app.log" || true
               limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
             fi
 

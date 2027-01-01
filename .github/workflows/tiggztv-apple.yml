@@ -90,19 +90,48 @@ jobs:
             -destination 'generic/platform=${{ matrix.sim }}' -derivedDataPath /tmp/dd build > /tmp/sim.log 2>&1 || {
             grep -E 'error:' /tmp/sim.log | sort -u | head -60 > "$GITHUB_WORKSPACE/results/errors.txt"; tail -60 /tmp/sim.log >> "$GITHUB_WORKSPACE/results/errors.txt"; exit 1; }
           echo "$(date -u +%T) built" >> "$GITHUB_WORKSPACE/results/stages.txt"
-      - name: Play a test channel in the simulator
+      - name: Start a Jellyfin test server
         if: matrix.kind == 'sim'
-        timeout-minutes: 50
+        timeout-minutes: 30
+        continue-on-error: true
+        run: |
+          r="$GITHUB_WORKSPACE/results"
+          say() { echo "$(date -u +%T) $*" >> "$r/stages.txt"; }
+          command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
+          brew install --cask jellyfin >/dev/null
+          server=$(find /Applications/Jellyfin*.app -type f -name jellyfin | head -1)
+          [ -n "$server" ] || { say "no Jellyfin server in the download"; exit 1; }
+          xattr -dr com.apple.quarantine /Applications/Jellyfin*.app || true
+          mkdir -p /tmp/jf/media
+          nohup "$server" --datadir /tmp/jf/data --cachedir /tmp/jf/cache --configdir /tmp/jf/config --logdir /tmp/jf/log \
+            --ffmpeg "$(command -v ffmpeg)" --nowebclient > /tmp/jf.log 2>&1 &
+          sleep 20
+          apple/bridge-test/jellyfin-setup.sh http://127.0.0.1:8096 /tmp/jf/media /tmp/jf/media > /tmp/jf.token || { say "Jellyfin setup failed"; tail -40 /tmp/jf.log > "$r/jellyfin.log"; exit 1; }
+          say "Jellyfin ready"
+      - name: Try the app in the simulator
+        if: matrix.kind == 'sim'
+        timeout-minutes: 60
         run: |
           r="$GITHUB_WORKSPACE/results"; mkdir -p /tmp/tv
           say() { echo "$(date -u +%T) $*" >> "$r/stages.txt"; }
           limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          app=tech.tiggz.tiggztv
           command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
           ffmpeg -nostdin -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440 \
             -t 240 -c:v libx264 -preset veryfast -g 50 -pix_fmt yuv420p -c:a aac -f mpegts /tmp/tv/one.ts || say "ffmpeg failed"
           say "test stream made"
           printf '#EXTM3U\n#EXTINF:-1 group-title="Test",Test pattern\nhttp://127.0.0.1:8765/one.ts\n#EXTINF:-1 group-title="Test",Second test channel\nhttp://127.0.0.1:8765/one.ts\n' > /tmp/tv/list.m3u
           nohup python3 -I -m http.server 8765 --bind 127.0.0.1 --directory /tmp/tv > /tmp/http.log 2>&1 &
+          shot() { limit 60 xcrun simctl io "$udid" screenshot "$r/$kind-$1.png" && sips -Z 1200 "$r/$kind-$1.png" >/dev/null || say "$kind no $1 screenshot"; }
+          start() { limit 180 xcrun simctl launch "$udid" $app "$@" || { say "$kind launch failed, trying again"; sleep 90; limit 180 xcrun simctl launch "$udid" $app "$@" || say "$kind launch failed"; }; }
+          # Waits for the app to say that it got somewhere.
+          reached() {
+            for i in $(seq 1 60); do
+              grep -q "^$1$" "$(xcrun simctl get_app_container "$udid" $app data)/tmp/tz-test.txt" 2>/dev/null && return 0
+              sleep 5
+            done
+            say "$kind never reached: $1"; return 1
+          }
           for kind in ${{ matrix.devices }}; do
             case $kind in TV) match='Apple TV';; iPad) match='iPad (mini|\(A16\))';; *) match=$kind;; esac
             udid=$(xcrun simctl list devices available | grep -E "^ +$match" | head -1 | grep -oE '[0-9A-F-]{36}')
@@ -111,14 +140,30 @@ jobs:
             limit 420 xcrun simctl bootstatus "$udid" -b >/dev/null || say "$kind boot did not finish"
             say "$kind install"
             limit 600 xcrun simctl install "$udid" "/tmp/dd/Build/Products/Debug-${{ matrix.sdk }}/${{ matrix.app }}" || say "$kind install failed"
-            limit 180 xcrun simctl launch "$udid" tech.tiggz.tiggztv -tzTestPlaylist http://127.0.0.1:8765/list.m3u || { say "$kind first launch failed, trying again"; sleep 90; limit 180 xcrun simctl launch "$udid" tech.tiggz.tiggztv -tzTestPlaylist http://127.0.0.1:8765/list.m3u || say "$kind launch failed"; }
+
+            if [ -s /tmp/jf.token ]; then
+              start -tzTestServer http://127.0.0.1:8096 -tzTestUser tester -tzTestPassword testpass -tzTestFilm movie-tmdb-10378
+              if reached signed-in; then
+                sleep 25; shot home
+                reached item && { sleep 20; shot film; }
+                reached play && { sleep 40; shot playing-film
+                  # What the server says is playing, and how far it is.
+                  curl -s -H "Authorization: MediaBrowser Token=\"$(tail -1 /tmp/jf.token)\"" http://127.0.0.1:8096/Sessions |
+                    python3 -I -c 'import sys,json;[print(s.get("Client"), s.get("NowPlayingItem",{}).get("Name"), s.get("PlayState",{})) for s in json.load(sys.stdin)]' > "$r/$kind-sessions.txt"; }
+              fi
+              cp "$(xcrun simctl get_app_container "$udid" $app data)/tmp/tz-test.txt" "$r/$kind-signin.txt" || true
+              limit 120 xcrun simctl spawn "$udid" log show --last 15m --style compact --predicate 'process BEGINSWITH "Silo"' 2>/dev/null |
+                grep -E 'TZTest|[Ee]rror|[Ff]ail' | tail -120 > "$r/$kind-app.log" || true
+              limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
+            fi
+
+            start -tzTestPlaylist http://127.0.0.1:8765/list.m3u
             sleep 45
-            limit 60 xcrun simctl io "$udid" screenshot "$r/$kind-playing.png" || say "$kind no screenshot"
-            limit 30 xcrun simctl terminate "$udid" tech.tiggz.tiggztv || say "$kind the app was not running: it may have crashed"
+            shot playing
+            limit 30 xcrun simctl terminate "$udid" $app || say "$kind the app was not running: it may have crashed"
             limit 120 xcrun simctl shutdown "$udid" || say "$kind shutdown timed out"
             # A crash leaves a report here; a slow runner does not.
             for c in ~/Library/Logs/DiagnosticReports/Silo*.ips; do [ -f "$c" ] && head -c 20000 "$c" > "$r/$kind-crash.txt"; done
-            [ -f "$r/$kind-playing.png" ] && sips -Z 1200 "$r/$kind-playing.png" >/dev/null
           done
           cp /tmp/http.log "$r/http.log"
       # On the branch, where the results can be read without signing in to Actions.

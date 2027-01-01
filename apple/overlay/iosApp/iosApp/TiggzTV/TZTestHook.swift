@@ -1,11 +1,61 @@
 import SwiftUI
 
-/// Debug builds only: the build server opens a test playlist without a Silo
-/// server, to check that Live TV plays. Release builds do not hold this.
+/// Debug builds only, for the build server: opens a test playlist without a
+/// server, or signs in to a test Jellyfin server and opens a film there.
+/// Release builds do not hold this.
 struct TZTestHook: ViewModifier {
+    #if DEBUG && (os(iOS) || os(tvOS))
+    @State private var signedIn = false
+
+    private static let argument = UserDefaults.standard
+
+    /// What happened, in a file the build server reads from the app's folder.
+    private static func note(_ text: String) {
+        NSLog("TZTest %@", text)
+        let file = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("tz-test.txt")
+        let before = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+        try? (before + text + "\n").write(to: file, atomically: true, encoding: .utf8)
+    }
+
+    private static func signIn(_ server: String) async {
+        do {
+            _ = try await AuthService.shared.checkServer(url: server)
+            try await AuthService.shared.login(username: argument.string(forKey: "tzTestUser") ?? "",
+                                               password: argument.string(forKey: "tzTestPassword") ?? "")
+            let profiles = try await AuthService.shared.getProfiles()
+            guard let first = profiles.first else { return note("failed: no profile") }
+            try await AuthService.shared.selectProfile(profileId: first.id)
+            note("signed-in")
+        } catch {
+            note("failed: \(error)")
+        }
+    }
+
+    @MainActor
+    private static func open(_ what: String) async {
+        guard let film = argument.string(forKey: "tzTestFilm"),
+              let url = URL(string: "silo://\(what)/\(film)") else { return }
+        try? await Task.sleep(for: .seconds(45))
+        SiloDeepLinkCoordinator.shared.receive(url)
+        note(what)
+    }
+    #endif
+
     func body(content: Content) -> some View {
         #if DEBUG && (os(iOS) || os(tvOS))
-        if let address = UserDefaults.standard.string(forKey: "tzTestPlaylist") {
+        if let server = Self.argument.string(forKey: "tzTestServer") {
+            if signedIn {
+                content.task {
+                    await Self.open("item")
+                    await Self.open("play")
+                }
+            } else {
+                ProgressView().task {
+                    await Self.signIn(server)
+                    signedIn = true
+                }
+            }
+        } else if let address = Self.argument.string(forKey: "tzTestPlaylist") {
             TZLiveTVView(playsFirstChannel: true)
                 .onAppear {
                     TZLiveTVModel.shared.address = address
